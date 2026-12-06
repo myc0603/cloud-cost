@@ -238,6 +238,8 @@ export async function parseEc2OfferCsv(
     if (family === 'Storage') {
       if (get('Volume API Name') !== 'gp3') return;
       if (get('Unit') !== 'GB-Mo') return;
+      // 일반 gp3만 — 같은 CSV에 Multi-AZ gp3(EBS:VolumeUsage.MULTI_AZ_1.gp3, 2배 단가)가 섞여 있다
+      if (!/^(?:[A-Z]+\d-)?EBS:VolumeUsage\.gp3$/.test(get('usageType'))) return;
       const price = Number(get('PricePerUnit'));
       if (price > 0 && gp3PerGbMonth === null) gp3PerGbMonth = +price.toFixed(6);
       return;

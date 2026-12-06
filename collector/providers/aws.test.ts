@@ -91,7 +91,8 @@ test('parseEc2OfferCsv: gp3 블록 스토리지 추출', async () => {
     row({ 'Product Family': 'Storage', Unit: 'GB-Mo', 'Instance Type': '', ...over });
   const lines = [
     HEADER,
-    storageRow({ 'Volume API Name': 'gp3', PricePerUnit: '0.0912' }), // ✔ gp3
+    storageRow({ 'Volume API Name': 'gp3', PricePerUnit: '0.1824', usageType: 'APN2-EBS:VolumeUsage.MULTI_AZ_1.gp3' }), // ✘ Multi-AZ gp3 (2배 단가)
+    storageRow({ 'Volume API Name': 'gp3', PricePerUnit: '0.0912', usageType: 'APN2-EBS:VolumeUsage.gp3' }), // ✔ gp3
     storageRow({ 'Volume API Name': 'gp2', PricePerUnit: '0.114' }), // ✘ gp2
   ];
   const { storage } = await parseEc2OfferCsv(lines, 'seoul');

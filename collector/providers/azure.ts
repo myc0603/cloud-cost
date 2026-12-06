@@ -73,10 +73,18 @@ function commitOf(rates: CommitPrices<number> | undefined, scale: number, onDema
 /** 정가·예약 아이템을 함께 받는 필터 (예약가는 같은 미터의 기간 총액) */
 const PRICE_TYPES = `(priceType eq 'Consumption' or priceType eq 'Reservation')`;
 
-/** 429(요청 과다)는 잠깐 기다렸다 재시도 — 리전당 병렬 요청이 여럿이라 간헐적으로 걸린다 */
-async function fetchWithRetry(url: string, attempts = 4): Promise<Response> {
+/** 429(요청 과다)·네트워크 오류(fetch failed)는 잠깐 기다렸다 재시도 — 리전당 병렬 요청이 여럿이라 간헐적으로 걸린다 */
+async function fetchWithRetry(url: string, attempts = 6): Promise<Response> {
   for (let i = 1; ; i++) {
-    const res = await fetch(url);
+    let res: Response;
+    try {
+      res = await fetch(url);
+    } catch (e) {
+      if (i >= attempts) throw e;
+      console.warn(`⚠ azure 네트워크 오류 — ${5 * i}초 후 재시도 (${i}/${attempts - 1})`);
+      await new Promise((r) => setTimeout(r, 5 * i * 1000));
+      continue;
+    }
     if (res.status !== 429 || i >= attempts) return res;
     const retryAfter = Number(res.headers.get('retry-after'));
     const waitMs = (retryAfter > 0 ? retryAfter : 5 * i) * 1000;

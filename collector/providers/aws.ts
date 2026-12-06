@@ -32,6 +32,7 @@ import type {
   VmSku,
 } from '../../src/lib/schema';
 import { regionCodes } from '../../src/lib/regions';
+import { type Candidate, pickOne } from '../pick';
 
 export const AWS_REGION = regionCodes('aws');
 
@@ -184,9 +185,9 @@ export async function parseEc2OfferCsv(
   region: Region,
 ): Promise<AwsEc2Offer> {
   const byType = new Map<string, VmSku>();
-  let gp3PerGbMonth: number | null = null;
-  let natPerHour: number | null = null;
-  let natPerGb: number | null = null;
+  const gp3: Candidate[] = [];
+  const natHours: Candidate[] = [];
+  const natBytes: Candidate[] = [];
 
   await scanOfferCsv(lines, (get, preInstalledKey) => {
     if (get('TermType') !== 'OnDemand' || get('Currency') !== 'USD') return;
@@ -241,7 +242,7 @@ export async function parseEc2OfferCsv(
       // 일반 gp3만 — 같은 CSV에 Multi-AZ gp3(EBS:VolumeUsage.MULTI_AZ_1.gp3, 2배 단가)가 섞여 있다
       if (!/^(?:[A-Z]+\d-)?EBS:VolumeUsage\.gp3$/.test(get('usageType'))) return;
       const price = Number(get('PricePerUnit'));
-      if (price > 0 && gp3PerGbMonth === null) gp3PerGbMonth = +price.toFixed(6);
+      if (price > 0) gp3.push({ price: +price.toFixed(6), source: get('usageType') });
       return;
     }
 
@@ -250,19 +251,22 @@ export async function parseEc2OfferCsv(
       const m = get('usageType').match(/^(?:[A-Z]+\d-)?NatGateway-(Hours|Bytes)$/);
       const price = Number(get('PricePerUnit'));
       if (!m || !(price > 0)) return;
-      if (m[1] === 'Hours' && natPerHour === null) natPerHour = +price.toFixed(6);
-      if (m[1] === 'Bytes' && natPerGb === null) natPerGb = +price.toFixed(6);
+      (m[1] === 'Hours' ? natHours : natBytes).push({ price: +price.toFixed(6), source: get('usageType') });
     }
   });
+
+  const gp3PerGbMonth = pickOne(`aws/${region} gp3`, gp3)?.price;
+  const natPerHour = pickOne(`aws/${region} NAT 시간당`, natHours)?.price;
+  const natPerGb = pickOne(`aws/${region} NAT GB당`, natBytes)?.price;
 
   return {
     vms: [...byType.values()].sort((a, b) => a.sku.localeCompare(b.sku)),
     storage:
-      gp3PerGbMonth !== null
+      gp3PerGbMonth !== undefined
         ? [{ provider: 'aws', region, kind: 'block-ssd', pricePerGbMonth: gp3PerGbMonth }]
         : [],
     nat:
-      natPerHour !== null && natPerGb !== null
+      natPerHour !== undefined && natPerGb !== undefined
         ? { provider: 'aws', region, hourly: { per: 'gateway', usd: natPerHour }, perGb: natPerGb }
         : null,
   };
@@ -401,7 +405,7 @@ export async function parseS3OfferCsv(
   lines: AsyncIterable<string> | Iterable<string>,
   region: Region,
 ): Promise<StorageSku | null> {
-  let price: number | null = null;
+  const candidates: Candidate[] = [];
 
   await scanOfferCsv(lines, (get) => {
     if (get('TermType') !== 'OnDemand' || get('Currency') !== 'USD') return;
@@ -410,10 +414,11 @@ export async function parseS3OfferCsv(
     if (get('Unit') !== 'GB-Mo') return;
     if (Number(get('StartingRange')) !== 0) return;
     const p = Number(get('PricePerUnit'));
-    if (p > 0 && price === null) price = +p.toFixed(6);
+    if (p > 0) candidates.push({ price: +p.toFixed(6), source: get('usageType') });
   });
 
-  return price !== null ? { provider: 'aws', region, kind: 'object-standard', pricePerGbMonth: price } : null;
+  const price = pickOne(`aws/${region} S3 Standard`, candidates)?.price;
+  return price !== undefined ? { provider: 'aws', region, kind: 'object-standard', pricePerGbMonth: price } : null;
 }
 
 /**
@@ -424,17 +429,18 @@ export async function parseEksCsv(
   lines: AsyncIterable<string> | Iterable<string>,
   region: Region,
 ): Promise<K8sClusterPrice | null> {
-  let price: number | null = null;
+  const candidates: Candidate[] = [];
 
   await scanOfferCsv(lines, (get) => {
     if (get('TermType') !== 'OnDemand' || get('Currency') !== 'USD') return;
     if (get('Location') !== AWS_LOCATION[region]) return;
     if (!/^[A-Z0-9]+-AmazonEKS-Hours:perCluster$/.test(get('usageType'))) return;
     const p = Number(get('PricePerUnit'));
-    if (p > 0 && price === null) price = +p.toFixed(6);
+    if (p > 0) candidates.push({ price: +p.toFixed(6), source: get('usageType') });
   });
 
-  return price !== null ? { provider: 'aws', region, clusterPerHour: price } : null;
+  const price = pickOne(`aws/${region} EKS`, candidates)?.price;
+  return price !== undefined ? { provider: 'aws', region, clusterPerHour: price } : null;
 }
 
 /**
@@ -445,8 +451,8 @@ export async function parseAlbCsv(
   lines: AsyncIterable<string> | Iterable<string>,
   region: Region,
 ): Promise<LbPrice | null> {
-  let perHour: number | null = null;
-  let perGb: number | null = null;
+  const hours: Candidate[] = [];
+  const lcus: Candidate[] = [];
 
   await scanOfferCsv(lines, (get) => {
     if (get('TermType') !== 'OnDemand' || get('Currency') !== 'USD') return;
@@ -455,11 +461,12 @@ export async function parseAlbCsv(
     const m = get('usageType').match(/^(?:[A-Z]+\d-)?(LoadBalancerUsage|LCUUsage)$/);
     const price = Number(get('PricePerUnit'));
     if (!m || !(price > 0)) return;
-    if (m[1] === 'LoadBalancerUsage' && perHour === null) perHour = +price.toFixed(6);
-    if (m[1] === 'LCUUsage' && perGb === null) perGb = +price.toFixed(6);
+    (m[1] === 'LoadBalancerUsage' ? hours : lcus).push({ price: +price.toFixed(6), source: get('usageType') });
   });
 
-  return perHour !== null && perGb !== null ? { provider: 'aws', region, perHour, perGb } : null;
+  const perHour = pickOne(`aws/${region} ALB 시간당`, hours)?.price;
+  const perGb = pickOne(`aws/${region} ALB LCU`, lcus)?.price;
+  return perHour !== undefined && perGb !== undefined ? { provider: 'aws', region, perHour, perGb } : null;
 }
 
 const RDS_ENGINES: Record<string, DbEngine> = { MySQL: 'mysql', PostgreSQL: 'postgres' };
@@ -622,17 +629,18 @@ const CLOUDFRONT_PLANS: CdnPrice['plans'] = [
 export async function parseCloudFrontCsv(lines: AsyncIterable<string> | Iterable<string>, region: Region): Promise<CdnPrice | null> {
   const zone = CLOUDFRONT_ZONE[region];
   const tiers: { start: number; end: number | null; price: number }[] = [];
-  let perRequest: number | null = null;
+  const requests: Candidate[] = [];
   await scanOfferCsv(lines, (get) => {
     if (get('TermType') !== 'OnDemand' || get('Currency') !== 'USD') return;
     const price = Number(get('PricePerUnit'));
     if (get('usageType') === `${zone}-DataTransfer-Out-Bytes` && get('Unit') === 'GB') {
       tiers.push({ start: Number(get('StartingRange')), end: get('EndingRange') === 'Inf' ? null : Number(get('EndingRange')), price: +price.toFixed(6) });
     } else if (get('usageType') === `${zone}-Requests-Tier2-HTTPS` && price > 0) {
-      perRequest ??= price;
+      requests.push({ price, source: get('usageType') });
     }
   });
-  if (tiers.length === 0 || perRequest === null) return null;
+  const perRequest = pickOne(`aws/${region} CloudFront 요청`, requests)?.price;
+  if (tiers.length === 0 || perRequest === undefined) return null;
   tiers.sort((a, b) => a.start - b.start);
   return {
     provider: 'aws',
@@ -653,17 +661,18 @@ const CLOUDWATCH_COMPRESSION = 0.15;
  * Global 무료 행·Infrequent Access·벤더 로그 행은 usageType이 달라 제외. us-east-1은 리전 접두사 없음.
  */
 export async function parseCloudWatchLogsCsv(lines: AsyncIterable<string> | Iterable<string>, region: Region): Promise<LogPrice | null> {
-  let ingest: number | null = null;
-  let storage: number | null = null;
+  const ingests: Candidate[] = [];
+  const storages: Candidate[] = [];
   await scanOfferCsv(lines, (get) => {
     if (get('TermType') !== 'OnDemand' || get('Currency') !== 'USD') return;
     const price = Number(get('PricePerUnit'));
     if (!(price > 0)) return;
     const m = get('usageType').match(/^(?:[A-Z]+\d-)?(DataProcessing-Bytes|TimedStorage-ByteHrs)$/);
-    if (m?.[1] === 'DataProcessing-Bytes') ingest ??= +price.toFixed(6);
-    if (m?.[1] === 'TimedStorage-ByteHrs') storage ??= +price.toFixed(6);
+    if (m) (m[1] === 'DataProcessing-Bytes' ? ingests : storages).push({ price: +price.toFixed(6), source: get('usageType') });
   });
-  return ingest !== null && storage !== null
+  const ingest = pickOne(`aws/${region} CloudWatch Logs 수집`, ingests)?.price;
+  const storage = pickOne(`aws/${region} CloudWatch Logs 보관`, storages)?.price;
+  return ingest !== undefined && storage !== undefined
     ? { provider: 'aws', region, ingestPerGb: ingest, storagePerGbMonth: storage, includedDays: 0, storedRatio: CLOUDWATCH_COMPRESSION, commitmentTiers: [] }
     : null;
 }

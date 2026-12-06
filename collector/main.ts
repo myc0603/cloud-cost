@@ -5,9 +5,9 @@
  *   - --force: 검증 실패를 무시하고 기록 (실제 대규모 가격 개편일 때만)
  * 산출: data/{provider}/{region}/vm.json · storage.json · egress.json · k8s.json · lb.json · nat.json · db.json · cache.json · container.json · cdn.json · logs.json + data/meta.json
  *
- * 흐름: 전부 수집 → 기존 스냅샷과 검증 → 하나라도 이상하면 아무것도 쓰지 않고
- * 실패 종료(exit 1) → CI가 실패하면 커밋이 없고 GitHub이 알림을 보낸다.
- * 수집 자체가 실패한 플랫폼(응답 오류·페이지 개편)은 건너뛰고 나머지를 기록한 뒤 실패 종료한다.
+ * 흐름: 전부 수집 → 기존 스냅샷과 검증 → 기록. 수집이 실패했거나(응답 오류·응답 형식 변경)
+ * 검증에 걸린 플랫폼은 그 플랫폼만 쓰지 않고(기존 데이터 유지) 나머지를 기록한 뒤
+ * 실패 종료(exit 1) → CI가 실패하면 GitHub이 알림을 보낸다.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -310,20 +310,25 @@ for (const [name, run] of COLLECTORS) {
   }
 }
 
-// 2) 검증 — 하나라도 이상하면 아무것도 쓰지 않는다
-const allErrors = jobs.flatMap((j) => validateSnapshot(`${j.provider}/${j.region}`, readOldSnapshot(j.provider, j.region), j.snap));
-if (allErrors.length > 0) {
-  console.error('\n✖ 검증 실패 — 수집기 버그 가능성. 기존 데이터를 유지합니다.');
-  for (const e of allErrors) console.error(`  - ${e}`);
-  if (!force) {
+// 2) 검증 — 플랫폼 단위: 리전 하나라도 이상하면 그 플랫폼은 아무것도 쓰지 않는다 (나머지 플랫폼은 기록)
+const invalid = new Set<string>();
+for (const j of jobs) {
+  const errors = validateSnapshot(`${j.provider}/${j.region}`, readOldSnapshot(j.provider, j.region), j.snap);
+  if (errors.length === 0) continue;
+  if (!invalid.has(j.provider)) console.error(`\n✖ ${j.provider} 검증 실패 — 수집기 버그 가능성. 이 플랫폼은 기존 데이터를 유지합니다.`);
+  invalid.add(j.provider);
+  for (const e of errors) console.error(`  - ${e}`);
+}
+if (invalid.size > 0) {
+  if (force) console.warn('--force 지정됨 — 검증 실패를 무시하고 기록합니다.');
+  else {
     console.error('실제 가격 개편이 맞다면 --force로 재실행하세요.');
-    process.exit(1);
+    failed.push(...invalid);
   }
-  console.warn('--force 지정됨 — 검증 실패를 무시하고 기록합니다.');
 }
 
 // 3) 기록
-for (const job of jobs) writeSnapshot(job);
+for (const job of jobs) if (force || !invalid.has(job.provider)) writeSnapshot(job);
 const meta: Meta = { collectedAt: new Date().toISOString(), usdKrw };
 writeFileSync('data/meta.json', JSON.stringify(meta, null, 2) + '\n');
 console.log(`\nmeta.json 갱신 — 수집 시각 ${meta.collectedAt}, USD/KRW ${meta.usdKrw?.rate ?? '없음'}`);

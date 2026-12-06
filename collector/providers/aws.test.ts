@@ -97,6 +97,10 @@ test('parseEc2OfferCsv: gp3 블록 스토리지 추출', async () => {
   ];
   const { storage } = await parseEc2OfferCsv(lines, 'seoul');
   assert.deepEqual(storage, [{ provider: 'aws', region: 'seoul', kind: 'block-ssd', pricePerGbMonth: 0.0912 }]);
+
+  // 필터에 걸리는 gp3 행의 가격이 둘 이상 = 응답 형식 변경 → 첫 행을 고르지 않고 실패
+  const ambiguous = [...lines, storageRow({ 'Volume API Name': 'gp3', PricePerUnit: '0.1', usageType: 'APN2-EBS:VolumeUsage.gp3' })];
+  await assert.rejects(parseEc2OfferCsv(ambiguous, 'seoul'), /aws\/seoul gp3 후보 2개/);
 });
 
 test('parseEc2OfferCsv: NAT 게이트웨이 시간당·GB당 (Regional NAT·다른 리전 제외)', async () => {

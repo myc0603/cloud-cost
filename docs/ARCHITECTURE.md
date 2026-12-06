@@ -48,17 +48,18 @@ sequenceDiagram
     API-->>GA: 원본 SKU 데이터
     GA->>GA: 정규화 → 공통 스키마
     GA->>GA: 검증 (전일 대비 급변·건수 급감 감지)
-    alt 검증 통과 & 변경 있음
-        GA->>Repo: data/*.json 커밋 & push
-        Repo->>V: push 웹훅
-        V->>V: next build (JSON → 정적 페이지)
-        V-->>U: CDN에서 최신 가격 서빙
-    else 검증 실패
-        GA->>GA: 커밋 중단 + 알림 (기존 데이터 유지)
+    alt 검증 실패한 플랫폼
+        GA->>GA: 그 플랫폼만 기록 안 함 (기존 데이터 유지) + 잡 실패 알림
     end
+    GA->>Repo: 통과한 플랫폼의 변경분 data/*.json 커밋 & push
+    Repo->>V: push 웹훅
+    V->>V: next build (JSON → 정적 페이지)
+    V-->>U: CDN에서 최신 가격 서빙
 ```
 
 - 검증은 갱신 조건이 아니라 **안전장치**다. 가격 ±30% 급변, SKU 건수 급감은 실제 가격 변동이 아니라 수집기 버그(API 응답 형식 변경, 페이지네이션 누락 등)일 확률이 높으므로, 오염된 데이터가 배포되기 전에 차단하고 어제 데이터를 유지한다.
+- 실패는 **플랫폼 단위**로 격리한다. 한 플랫폼의 수집 실패·검증 실패가 다른 플랫폼 갱신을 막지 않는다 (2026-12: AWS 검증 실패 하나로 전 플랫폼이 6일간 멈춘 뒤 변경).
+- 단가 하나를 고르는 곳은 필터에 걸린 후보가 **정확히 하나**여야 한다(`pickOne`). 가격이 다른 후보가 둘 이상이면 응답 형식이 바뀐 것으로 보고 그 플랫폼 수집을 실패시킨다 — 첫 행을 고르면 결과가 행 순서에 달리고, 급변 검증(±30%)에 안 걸리는 차이는 조용히 배포된다 (2026-12: AWS Multi-AZ gp3 SKU 추가).
 - 알림 = 검증 실패 시 Actions 잡을 실패 처리 → **GitHub 기본 실패 알림(이메일)**. 성공 시엔 알림 없음(알림 피로 방지) — 정상 동작은 봇 커밋 히스토리와 사이트의 수집 시각 배지로 확인.
 
 ## 3. 레포 구조
@@ -82,6 +83,7 @@ cloud-cost/
 │   │   ├── nhn.ts           # 서비스 → 콘텐츠 ID 조회 후 리전별 요금표 HTML 파싱(내용 패턴으로 읽음), 원화 → USD
 │   │   └── kt.ts            # 상품 페이지 API의 요금 문서(편집기 HTML 표) 파싱, 원화 → USD
 │   ├── validate.ts          # 급변·누락 감지
+│   ├── pick.ts              # 단가 하나 고르기 — 후보가 여럿이면 실패 (pickOne)
 │   └── main.ts
 ├── data/                    # 봇이 갱신하는 요금 스냅샷 (사람이 편집 금지)
 │   ├── meta.json            # 수집 시각, USD/KRW 환율
@@ -112,7 +114,7 @@ cloud-cost/
 └── docs/
 ```
 
-- **collector 실행 구조**: 워크플로우는 `npm run collect`(= `collector/main.ts`) 하나만 실행. main.ts가 환율을 먼저 받고 플랫폼 순서대로(GCP → AWS → Azure → OCI → NCP → SCP → NHN → KT, 플랫폼 하나의 수집 실패는 그 플랫폼만 건너뜀, 플랫폼 안에서는 API 요청 병렬) 수집 → validate → `data/` 기록. 리전 목록은 `src/lib/regions.ts`. 커밋은 워크플로우의 다음 스텝. 로컬에서도 같은 명령으로 실행 가능(그냥 Node 스크립트).
+- **collector 실행 구조**: 워크플로우는 `npm run collect`(= `collector/main.ts`) 하나만 실행. main.ts가 환율을 먼저 받고 플랫폼 순서대로(GCP → AWS → Azure → OCI → NCP → SCP → NHN → KT, 플랫폼 하나의 수집 실패는 그 플랫폼만 건너뜀, 플랫폼 안에서는 API 요청 병렬) 수집 → validate(검증 실패도 그 플랫폼만 건너뜀) → `data/` 기록. 리전 목록은 `src/lib/regions.ts`. 커밋은 워크플로우의 다음 스텝. 로컬에서도 같은 명령으로 실행 가능(그냥 Node 스크립트).
 - **모듈 관계**: `data/*.json` → `pricing.ts`(경로·타입을 아는 유일한 로더) → `estimator/`(순수 함수 계산) → `components/`(표시).
 - **요금 데이터 전달**: 페이지에는 기본 리전(서울)만 넣고, 다른 리전은 빌드 시 정적 생성되는 `/pricing/{region}.json`(`app/pricing/[file]/route.ts`, 역시 `loadPricing`)을 고를 때 받는다(`use-region-pricing.ts`, 모듈 캐시). 전 리전을 페이지에 넣으면 리전 수만큼 첫 로딩이 커진다 — 2리전 기준 홈 gzip 91KB → 41KB.
 

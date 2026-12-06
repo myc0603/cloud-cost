@@ -27,6 +27,7 @@ import type {
 import { AZURE_CACHE_SIZES } from './azure-cache-sizes';
 import { AZURE_DB_SIZES } from './azure-db-sizes';
 import { regionCodes } from '../../src/lib/regions';
+import { pickOne } from '../pick';
 import { AZURE_VM_SIZES } from './azure-vm-sizes';
 
 export const AZURE_REGION = regionCodes('azure');
@@ -45,6 +46,8 @@ export interface AzurePriceItem {
   type: string;
   /** 예약(type === 'Reservation') 아이템만: '1 Year' | '3 Years'. retailPrice는 기간 총액 */
   reservationTerm?: string;
+  /** 같은 미터가 다른 skuName으로 중복 게시될 때 false인 쪽은 비기준 사본 (가격이 조금 다를 수 있다) */
+  isPrimaryMeterRegion?: boolean;
   /** Savings Plan 단가(정가와 같은 단위) — 미리보기 api-version으로 조회할 때만 온다 */
   savingsPlan?: { term: string; retailPrice: number }[];
 }
@@ -69,6 +72,9 @@ function commitOf(rates: CommitPrices<number> | undefined, scale: number, onDema
   }
   return Object.keys(out).length > 0 ? out : undefined;
 }
+
+/** 단가 하나를 고를 후보 — pickOne으로 고르고 .item으로 원래 아이템을 꺼낸다 */
+const cand = (i: AzurePriceItem) => ({ price: i.retailPrice, source: `${i.productName} / ${i.skuName} / ${i.meterName}`, item: i });
 
 /** 정가·예약 아이템을 함께 받는 필터 (예약가는 같은 미터의 기간 총액) */
 const PRICE_TYPES = `(priceType eq 'Consumption' or priceType eq 'Reservation')`;
@@ -186,19 +192,19 @@ export function buildAzureStorage(
 ): StorageSku[] {
   const out: StorageSku[] = [];
 
-  const cap = ssdItems.find(
+  const cap = pickOne(`azure/${region} Premium SSD v2 용량`, ssdItems.filter(
     (i) =>
       i.skuName === 'Premium LRS' &&
       i.meterName === 'Premium LRS Provisioned Capacity' &&
       i.unitOfMeasure === '1 GiB/Hour' &&
       i.type === 'Consumption' &&
       i.retailPrice > 0,
-  );
+  ).map(cand))?.item;
   if (cap) {
     out.push({ provider: 'azure', region, kind: 'block-ssd', pricePerGbMonth: +(cap.retailPrice * HOURS_PER_MONTH).toFixed(6) });
   }
 
-  const stored = blobItems.find(
+  const stored = pickOne(`azure/${region} Blob Hot LRS`, blobItems.filter(
     (i) =>
       i.productName === 'Blob Storage' &&
       i.meterName === 'Hot LRS Data Stored' &&
@@ -206,7 +212,7 @@ export function buildAzureStorage(
       i.type === 'Consumption' &&
       i.tierMinimumUnits === 0 &&
       i.retailPrice > 0,
-  );
+  ).map(cand))?.item;
   if (stored) {
     out.push({ provider: 'azure', region, kind: 'object-standard', pricePerGbMonth: +stored.retailPrice.toFixed(6) });
   }
@@ -265,14 +271,14 @@ export async function collectAzureEgress(region: Region): Promise<EgressTier | n
  * Free 티어(SLA 없음)·LTS·Automatic 모드는 비교 대상 아님.
  */
 export function buildAzureK8s(items: AzurePriceItem[], region: Region): K8sClusterPrice | null {
-  const sla = items.find(
+  const sla = pickOne(`azure/${region} AKS SLA`, items.filter(
     (i) =>
       i.productName === 'Azure Kubernetes Service' &&
       i.meterName === 'Standard Uptime SLA' &&
       i.unitOfMeasure === '1 Hour' &&
       i.type === 'Consumption' &&
       i.retailPrice > 0,
-  );
+  ).map(cand))?.item;
   return sla ? { provider: 'azure', region, clusterPerHour: +sla.retailPrice.toFixed(6) } : null;
 }
 
@@ -283,25 +289,25 @@ export async function collectAzureK8s(region: Region): Promise<K8sClusterPrice |
   return buildAzureK8s(items, region);
 }
 
-const hourlyMeter = (items: AzurePriceItem[], productName: string, meterName: string, unit: string) =>
-  items.find(
+const hourlyMeter = (region: Region, items: AzurePriceItem[], productName: string, meterName: string, unit: string) =>
+  pickOne(`azure/${region} ${meterName}`, items.filter(
     (i) => i.productName === productName && i.meterName === meterName && i.unitOfMeasure === unit && i.type === 'Consumption' && i.retailPrice > 0,
-  )?.retailPrice;
+  ).map(cand))?.price;
 
 /**
  * Application Gateway Standard v2 — 고정 시간당 + 용량 단위(CU) 시간당.
  * CU는 공식 정의상 "시간당 1GB(2.22Mbps) 처리"라 GB당 단가로 쓴다. WAF·Basic·컨테이너용은 제외.
  */
 export function buildAzureLb(items: AzurePriceItem[], region: Region): LbPrice | null {
-  const perHour = hourlyMeter(items, 'Application Gateway Standard v2', 'Standard Fixed Cost', '1/Hour');
-  const perGb = hourlyMeter(items, 'Application Gateway Standard v2', 'Standard Capacity Units', '1/Hour');
+  const perHour = hourlyMeter(region, items, 'Application Gateway Standard v2', 'Standard Fixed Cost', '1/Hour');
+  const perGb = hourlyMeter(region, items, 'Application Gateway Standard v2', 'Standard Capacity Units', '1/Hour');
   return perHour && perGb ? { provider: 'azure', region, perHour: +perHour.toFixed(6), perGb: +perGb.toFixed(6) } : null;
 }
 
 /** NAT Gateway Standard — 게이트웨이 시간당 + 처리 GB당 (전 세계 단일 가격, armRegionName 'Global') */
 export function buildAzureNat(items: AzurePriceItem[], region: Region): NatPrice | null {
-  const perHour = hourlyMeter(items, 'NAT Gateway', 'Standard Gateway', '1 Hour');
-  const perGb = hourlyMeter(items, 'NAT Gateway', 'Standard Data Processed', '1 GB');
+  const perHour = hourlyMeter(region, items, 'NAT Gateway', 'Standard Gateway', '1 Hour');
+  const perGb = hourlyMeter(region, items, 'NAT Gateway', 'Standard Data Processed', '1 GB');
   return perHour && perGb
     ? { provider: 'azure', region, hourly: { per: 'gateway', usd: +perHour.toFixed(6) }, perGb: +perGb.toFixed(6) }
     : null;
@@ -336,8 +342,9 @@ export function buildAzureDbEngine(items: AzurePriceItem[]): DbEnginePricing | n
   const flex = items.filter((i) => /Flex(ible)? Server/.test(i.productName) && i.type === 'Consumption' && i.retailPrice > 0);
   const hourly = flex.filter((i) => i.unitOfMeasure === '1 Hour');
 
+  // 같은 vCore 미터가 '1 vCore'(기준)·'vCore'(비기준 사본)로 두 번 온다 — 리전에 따라 가격이 다르므로 기준만 (예: uksouth Eadsv5 0.1375 vs 0.138)
   const perVcore = (series: string) =>
-    hourly.find((i) => i.productName.endsWith(`${series} Series Compute`) && (i.skuName === 'vCore' || i.skuName === '1 vCore'))?.retailPrice;
+    pickOne(`azure DB ${series} vCore`, hourly.filter((i) => i.productName.endsWith(`${series} Series Compute`) && (i.skuName === 'vCore' || i.skuName === '1 vCore') && i.isPrimaryMeterRegion !== false).map(cand))?.price;
   const tierRate = { general: perVcore('Dadsv5'), memory: perVcore('Eadsv5') };
 
   const reserved = items.filter((i) => i.productName.includes('Flexible Server') && (i.skuName === 'vCore' || i.skuName === '1 vCore'));
@@ -377,9 +384,9 @@ export function buildAzureDbEngine(items: AzurePriceItem[]): DbEnginePricing | n
     }];
   });
 
-  const storage = flex.find(
+  const storage = pickOne('azure DB 스토리지', flex.filter(
     (i) => i.productName.includes('Storage') && i.meterName === 'Storage Data Stored' && i.unitOfMeasure === '1 GB/Month',
-  )?.retailPrice;
+  ).map(cand))?.price;
   if (instances.length === 0 || !storage) return null;
   return { instances, custom: null, storageGbMonth: +storage.toFixed(6), haStorageGbMonth: +(storage * 2).toFixed(6) };
 }
@@ -407,7 +414,7 @@ export function buildAzureCache(items: AzurePriceItem[], region: Region): CacheP
         i.meterName === `${size.sku} Cache Instance` &&
         i.unitOfMeasure === '1 Hour',
     );
-    const price = meter.find((i) => i.type === 'Consumption' && i.retailPrice > 0)?.retailPrice;
+    const price = pickOne(`azure/${region} 캐시 ${size.sku}`, meter.filter((i) => i.type === 'Consumption' && i.retailPrice > 0).map(cand))?.price;
     if (!price) return [];
     const reserved: CommitPrices<number> = {};
     for (const i of meter) {
@@ -444,9 +451,9 @@ export async function collectAzureCache(region: Region): Promise<CachePrice | nu
  */
 export function buildAzureContainer(items: AzurePriceItem[], region: Region): ContainerPrice | null {
   const meter = (name: string, unit: string) =>
-    items.find(
+    pickOne(`azure/${region} ${name}`, items.filter(
       (i) => i.productName === 'Azure Container Apps' && i.skuName === 'Standard' && i.meterName === name && i.unitOfMeasure === unit && i.type === 'Consumption' && i.retailPrice > 0,
-    );
+    ).map(cand))?.item;
   const cpu = meter('Standard vCPU Active Usage', '1 Second');
   const mem = meter('Standard Memory Active Usage', '1 GiB Second');
   if (!cpu || !mem) return null;
@@ -501,7 +508,7 @@ export function buildAzureCdn(items: AzurePriceItem[], region: Region): CdnPrice
     );
   const out = meter('Standard Data Transfer Out', '1 GB');
   const requests = meter('Standard Requests', '10K');
-  const base = meter('Standard Base Fees', '1/Month')[0]?.retailPrice;
+  const base = pickOne(`azure/${region} Front Door 기본료`, meter('Standard Base Fees', '1/Month').map(cand))?.price;
   if (out.length === 0 || requests.length === 0 || base === undefined) return null;
   return { provider: 'azure', region, gbTiers: toTiers(out), requestTiers: toTiers(requests), monthlyBase: base, fillPerGb: 0, plans: [] };
 }
@@ -521,8 +528,8 @@ const LOG_ANALYTICS_INCLUDED_DAYS = 31;
  * Basic·Auxiliary Logs(저가 등급)는 비교 대상 아님.
  */
 export function buildAzureLogs(laItems: AzurePriceItem[], monitorItems: AzurePriceItem[], region: Region): LogPrice | null {
-  const ingest = laItems.find((i) => i.meterName === 'Analytics Logs Data Ingestion' && i.unitOfMeasure === '1 GB' && i.type === 'Consumption' && i.retailPrice > 0)?.retailPrice;
-  const storage = laItems.find((i) => i.meterName === 'Analytics Logs Data Retention' && i.unitOfMeasure === '1 GB/Month' && i.type === 'Consumption' && i.retailPrice > 0)?.retailPrice;
+  const ingest = pickOne(`azure/${region} Log Analytics 수집`, laItems.filter((i) => i.meterName === 'Analytics Logs Data Ingestion' && i.unitOfMeasure === '1 GB' && i.type === 'Consumption' && i.retailPrice > 0).map(cand))?.price;
+  const storage = pickOne(`azure/${region} Log Analytics 보관`, laItems.filter((i) => i.meterName === 'Analytics Logs Data Retention' && i.unitOfMeasure === '1 GB/Month' && i.type === 'Consumption' && i.retailPrice > 0).map(cand))?.price;
   if (!ingest || !storage) return null;
   const commitmentTiers = monitorItems
     .flatMap((i) => {

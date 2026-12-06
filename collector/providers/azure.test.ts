@@ -99,6 +99,8 @@ test('buildAzureK8s: Standard 티어(SLA) 미터만 — Free 인프라·LTS·Aut
   ];
   assert.deepEqual(buildAzureK8s(items, 'seoul'), { provider: 'azure', region: 'seoul', clusterPerHour: 0.1 });
   assert.equal(buildAzureK8s([], 'seoul'), null);
+  // 같은 미터에 가격이 다른 아이템 = 응답 형식 변경 → 실패
+  assert.throws(() => buildAzureK8s([...items, k('Azure Kubernetes Service', 'Standard Uptime SLA', 0.2)], 'seoul'), /azure\/seoul AKS SLA 후보 2개/);
 });
 
 test('buildAzureLb: Application Gateway Standard v2 고정비 + CU(=GB당) — WAF·Basic 제외', () => {
@@ -135,6 +137,7 @@ test('buildAzureDbEngine: 버스트(사이즈별 미터·HA 없음) + 범용·�
     pg('Flexible Server General Purpose Dadsv5 Series Compute', 'vCore', 'vCore', 0.123),
     pg('Flexible Server General Purpose Dadsv5 Series Compute', '2 vCore', 'vCore', 0.246), // vCore당 미터만 사용
     pg('Flexible Server Memory Optimized Eadsv5 Series Compute', '1 vCore', 'vCore', 0.15),
+    { ...pg('Flexible Server Memory Optimized Eadsv5 Series Compute', 'vCore', 'vCore', 0.151), isPrimaryMeterRegion: false }, // 같은 미터의 비기준 사본 제외
     pg('Flex Server Storage', 'Storage', 'Storage Data Stored', 0.131, '1 GB/Month'), // PG는 "Flex Server"
     pg('Single Server General Purpose - Compute Gen5', 'vCore', 'vCore', 9), // Single Server 제외
   ];

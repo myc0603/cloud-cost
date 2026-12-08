@@ -891,7 +891,7 @@
         {
           "sku": "db.m8g.12xlarge",
           "vcpu": 48,
-          "ramGb": 256,
+          "ramGb": 192,
           "burstable": false,
           "perHour": 5.6256,
           "haPerHour": 11.252,
@@ -909,7 +909,7 @@
         {
           "sku": "db.m8g.16xlarge",
           "vcpu": 64,
-          "ramGb": 384,
+          "ramGb": 256,
           "burstable": false,
           "perHour": 7.5008,
           "haPerHour": 15.002,
@@ -927,7 +927,7 @@
         {
           "sku": "db.m8g.24xlarge",
           "vcpu": 96,
-          "ramGb": 512,
+          "ramGb": 384,
           "burstable": false,
           "perHour": 11.2512,
           "haPerHour": 22.502,
@@ -3222,7 +3222,7 @@
         {
           "sku": "db.m8g.12xlarge",
           "vcpu": 48,
-          "ramGb": 256,
+          "ramGb": 192,
           "burstable": false,
           "perHour": 5.6256,
           "haPerHour": 11.252,
@@ -3240,7 +3240,7 @@
         {
           "sku": "db.m8g.16xlarge",
           "vcpu": 64,
-          "ramGb": 384,
+          "ramGb": 256,
           "burstable": false,
           "perHour": 7.5008,
           "haPerHour": 15.002,
@@ -3258,7 +3258,7 @@
         {
           "sku": "db.m8g.24xlarge",
           "vcpu": 96,
-          "ramGb": 512,
+          "ramGb": 384,
           "burstable": false,
           "perHour": 11.2512,
           "haPerHour": 22.502,

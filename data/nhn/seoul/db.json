@@ -9,141 +9,141 @@
           "vcpu": 1,
           "ramGb": 2,
           "burstable": false,
-          "perHour": 0.058843,
-          "haPerHour": 0.117686
+          "perHour": 0.058846,
+          "haPerHour": 0.117692
         },
         {
           "sku": "m2.c2m4",
           "vcpu": 2,
           "ramGb": 4,
           "burstable": false,
-          "perHour": 0.112406,
-          "haPerHour": 0.224812
+          "perHour": 0.112411,
+          "haPerHour": 0.224822
         },
         {
           "sku": "m2.c4m8",
           "vcpu": 4,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.221795,
-          "haPerHour": 0.44359
+          "perHour": 0.221805,
+          "haPerHour": 0.44361
         },
         {
           "sku": "m2.c8m16",
           "vcpu": 8,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.406624,
-          "haPerHour": 0.813248
+          "perHour": 0.406642,
+          "haPerHour": 0.813284
         },
         {
           "sku": "m2.c16m32",
           "vcpu": 16,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 1.035042,
-          "haPerHour": 2.070084
+          "perHour": 1.035089,
+          "haPerHour": 2.070178
         },
         {
           "sku": "c2.c2m2",
           "vcpu": 2,
           "ramGb": 2,
           "burstable": false,
-          "perHour": 0.077704,
-          "haPerHour": 0.155408
+          "perHour": 0.077707,
+          "haPerHour": 0.155414
         },
         {
           "sku": "c2.c4m4",
           "vcpu": 4,
           "ramGb": 4,
           "burstable": false,
-          "perHour": 0.16446,
-          "haPerHour": 0.32892
+          "perHour": 0.164467,
+          "haPerHour": 0.328934
         },
         {
           "sku": "c2.c8m8",
           "vcpu": 8,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.340236,
-          "haPerHour": 0.680472
+          "perHour": 0.340252,
+          "haPerHour": 0.680504
         },
         {
           "sku": "c2.c16m16",
           "vcpu": 16,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.692543,
-          "haPerHour": 1.385086
+          "perHour": 0.692574,
+          "haPerHour": 1.385148
         },
         {
           "sku": "r2.c2m8",
           "vcpu": 2,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.174267,
-          "haPerHour": 0.348534
+          "perHour": 0.174275,
+          "haPerHour": 0.34855
         },
         {
           "sku": "r2.c4m16",
           "vcpu": 4,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.359096,
-          "haPerHour": 0.718192
+          "perHour": 0.359112,
+          "haPerHour": 0.718224
         },
         {
           "sku": "r2.c8m32",
           "vcpu": 8,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.726491,
-          "haPerHour": 1.452982
+          "perHour": 0.726524,
+          "haPerHour": 1.453048
         },
         {
           "sku": "r2.c8m64",
           "vcpu": 8,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 0.843423,
-          "haPerHour": 1.686846
+          "perHour": 0.843462,
+          "haPerHour": 1.686924
         },
         {
           "sku": "x1.c16m64",
           "vcpu": 16,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.395647,
-          "haPerHour": 2.791294
+          "perHour": 1.39571,
+          "haPerHour": 2.79142
         },
         {
           "sku": "x1.c16m128",
           "vcpu": 16,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.716269,
-          "haPerHour": 3.432538
+          "perHour": 1.716346,
+          "haPerHour": 3.432692
         },
         {
           "sku": "x1.c32m128",
           "vcpu": 32,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 2.700766,
-          "haPerHour": 5.401532
+          "perHour": 2.700888,
+          "haPerHour": 5.401776
         },
         {
           "sku": "x1.c32m256",
           "vcpu": 32,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 3.53061,
-          "haPerHour": 7.06122
+          "perHour": 3.53077,
+          "haPerHour": 7.06154
         }
       ],
       "custom": null,
-      "storageGbMonth": 0.088114,
-      "haStorageGbMonth": 0.176228
+      "storageGbMonth": 0.088118,
+      "haStorageGbMonth": 0.176236
     },
     "postgres": {
       "instances": [
@@ -152,141 +152,141 @@
           "vcpu": 1,
           "ramGb": 2,
           "burstable": false,
-          "perHour": 0.058843,
-          "haPerHour": 0.117686
+          "perHour": 0.058846,
+          "haPerHour": 0.117692
         },
         {
           "sku": "m2.c2m4",
           "vcpu": 2,
           "ramGb": 4,
           "burstable": false,
-          "perHour": 0.112406,
-          "haPerHour": 0.224812
+          "perHour": 0.112411,
+          "haPerHour": 0.224822
         },
         {
           "sku": "m2.c4m8",
           "vcpu": 4,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.221795,
-          "haPerHour": 0.44359
+          "perHour": 0.221805,
+          "haPerHour": 0.44361
         },
         {
           "sku": "m2.c8m16",
           "vcpu": 8,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.406624,
-          "haPerHour": 0.813248
+          "perHour": 0.406642,
+          "haPerHour": 0.813284
         },
         {
           "sku": "m2.c16m32",
           "vcpu": 16,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 1.035042,
-          "haPerHour": 2.070084
+          "perHour": 1.035089,
+          "haPerHour": 2.070178
         },
         {
           "sku": "c2.c2m2",
           "vcpu": 2,
           "ramGb": 2,
           "burstable": false,
-          "perHour": 0.077704,
-          "haPerHour": 0.155408
+          "perHour": 0.077707,
+          "haPerHour": 0.155414
         },
         {
           "sku": "c2.c4m4",
           "vcpu": 4,
           "ramGb": 4,
           "burstable": false,
-          "perHour": 0.16446,
-          "haPerHour": 0.32892
+          "perHour": 0.164467,
+          "haPerHour": 0.328934
         },
         {
           "sku": "c2.c8m8",
           "vcpu": 8,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.340236,
-          "haPerHour": 0.680472
+          "perHour": 0.340252,
+          "haPerHour": 0.680504
         },
         {
           "sku": "c2.c16m16",
           "vcpu": 16,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.692543,
-          "haPerHour": 1.385086
+          "perHour": 0.692574,
+          "haPerHour": 1.385148
         },
         {
           "sku": "r2.c2m8",
           "vcpu": 2,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.174267,
-          "haPerHour": 0.348534
+          "perHour": 0.174275,
+          "haPerHour": 0.34855
         },
         {
           "sku": "r2.c4m16",
           "vcpu": 4,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.359096,
-          "haPerHour": 0.718192
+          "perHour": 0.359112,
+          "haPerHour": 0.718224
         },
         {
           "sku": "r2.c8m32",
           "vcpu": 8,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.726491,
-          "haPerHour": 1.452982
+          "perHour": 0.726524,
+          "haPerHour": 1.453048
         },
         {
           "sku": "r2.c8m64",
           "vcpu": 8,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 0.843423,
-          "haPerHour": 1.686846
+          "perHour": 0.843462,
+          "haPerHour": 1.686924
         },
         {
           "sku": "x1.c16m64",
           "vcpu": 16,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.395647,
-          "haPerHour": 2.791294
+          "perHour": 1.39571,
+          "haPerHour": 2.79142
         },
         {
           "sku": "x1.c16m128",
           "vcpu": 16,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.716269,
-          "haPerHour": 3.432538
+          "perHour": 1.716346,
+          "haPerHour": 3.432692
         },
         {
           "sku": "x1.c32m128",
           "vcpu": 32,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 2.700766,
-          "haPerHour": 5.401532
+          "perHour": 2.700888,
+          "haPerHour": 5.401776
         },
         {
           "sku": "x1.c32m256",
           "vcpu": 32,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 3.53061,
-          "haPerHour": 7.06122
+          "perHour": 3.53077,
+          "haPerHour": 7.06154
         }
       ],
       "custom": null,
-      "storageGbMonth": 0.088114,
-      "haStorageGbMonth": 0.176228
+      "storageGbMonth": 0.088118,
+      "haStorageGbMonth": 0.176236
     }
   }
 }

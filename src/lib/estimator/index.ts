@@ -12,7 +12,7 @@ import { CACHE } from './cache';
 import { CDN } from './cdn';
 import { CONTAINER } from './container';
 import { DB } from './db';
-import { EGRESS } from './egress';
+import { EGRESS, egressLine, pooledFromLines } from './egress';
 import { K8S } from './k8s';
 import { LB } from './lb';
 import { LOGS } from './logs';
@@ -69,11 +69,15 @@ export function estimate(
       return { provider, available: false, lines: [], totalMonthlyUsd: null, partial: false };
     }
 
-    const lines: EstimateLine[] = scenario.resources.flatMap((r, index): EstimateLine[] =>
+    let lines: EstimateLine[] = scenario.resources.flatMap((r, index): EstimateLine[] =>
       notOffered(provider, scenario.region, r.type)
         ? [{ resourceIndex: index, kind: 'not-offered', resourceType: r.type, limit: null, monthlyUsd: null }]
         : resourceDef(r).estimate(r, { index, pricing: p, opts, pick: overrides[provider]?.[index], scenario }),
     );
+    if (p.egress?.pooledFromVms) {
+      const pooled = pooledFromLines(p.egress, lines);
+      lines = lines.map((l) => (l.kind === 'egress' ? egressLine(l.resourceIndex, l.gb, pooled) : l));
+    }
 
     const priced = lines.filter((l) => l.kind !== 'not-offered');
     const complete = priced.length > 0 && priced.every((l) => l.monthlyUsd !== null);

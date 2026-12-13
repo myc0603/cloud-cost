@@ -691,3 +691,19 @@ test('트래픽: 서버당 무료량(KT) — VM 대수·K8s 노드별 무료량(
   const big = line([vmRes(4, 16, 12), { type: 'egress', gb: 15000 }]);
   assert.equal(big.monthlyUsd, +((15000 - 12288) * 0.08).toFixed(2));
 });
+
+test('트래픽: 플랜별 포함량 합산(Hetzner·DO) — 매칭된 VM·K8s 노드의 includedEgressGb × 대수만큼 앞 구간 무료', () => {
+  const egress: EgressTier = { provider: 'gcp', region: 'seoul', freeGb: 0, tiers: [{ upToGb: null, pricePerGb: 0.01 }], pooledFromVms: true };
+  const vm = [
+    sku({ sku: 'small', vcpu: 2, ramGb: 4, pricePerHour: 0.03, includedEgressGb: 4000 }),
+    sku({ sku: 'big', vcpu: 4, ramGb: 16, pricePerHour: 0.1, includedEgressGb: 6000 }),
+  ];
+  const line = (resources: Resource[]) =>
+    estimate(scenario(resources), { ...PRICING, gcp: { ...PRICING.gcp, vm, egress } }, { includeBurstable: true }).find((e) => e.provider === 'gcp')!.lines.find((l) => l.kind === 'egress')!;
+  // small 2대 4000 × 2 + 노드 big 1 × 3대 6000 × 3 = 26000GB 무료 → 30000GB면 4000GB × 0.01
+  const l = line([vmRes(2, 4, 2), { type: 'k8s', clusters: 1, node: { vcpu: 4, ramGb: 16, count: 3 } }, { type: 'egress', gb: 30000 }]);
+  assert.ok(l.kind === 'egress' && l.freeGb === 26000);
+  assert.equal(l.monthlyUsd, 40);
+  // VM이 없으면 포함량 0 — 전부 과금
+  assert.equal(line([{ type: 'egress', gb: 100 }]).monthlyUsd, 1);
+});

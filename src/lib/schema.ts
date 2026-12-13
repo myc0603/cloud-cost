@@ -35,6 +35,8 @@ export interface VmSku {
   pricePerHour: number;
   /** 약정 시간당 */
   commit?: CommitPrices<number>;
+  /** 플랜에 포함된 월 무료 전송량(GB) — EgressTier.pooledFromVms인 플랫폼(Hetzner·DO)에서 매칭된 VM·노드만큼 합산 */
+  includedEgressGb?: number;
 }
 
 /** 스토리지 — GB·월 단가 */
@@ -61,6 +63,11 @@ export interface EgressTier {
    * 메모리가 largeFromRamGb 이상인 서버는 largeGb, 그 외 gb. 있으면 tiers는 무료 구간 없는 유료 구간(누적 사용량 기준)
    */
   perServerFree?: { gb: number; largeGb: number; largeFromRamGb: number };
+  /**
+   * 플랜별 포함 전송량을 계정 단위로 합산 (Hetzner·DO) — 시나리오에서 매칭된 VM·K8s 노드의 VmSku.includedEgressGb × 대수를
+   * tiers 앞에 무료로 둔다. 있으면 tiers는 무료 구간 없는 유료 구간(누적 사용량 기준)
+   */
+  pooledFromVms?: true;
 }
 
 /**

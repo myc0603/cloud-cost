@@ -32,3 +32,9 @@ test('formatMoney: 값이 작아지면 소수 자리를 늘린다', () => {
 test('formatMoney: KRW는 원 기호에 큰 값은 정수', () => {
   assert.equal(formatMoney(100, 'krw', 'month', RATE), '₩149,048');
 });
+
+test('formatMoney: 0원은 소수 자리를 늘리지 않는다 (포함 트래픽 안이라 0원인 줄)', () => {
+  assert.equal(formatMoney(0, 'usd', 'month', RATE), '$0.00');
+  assert.equal(formatMoney(0, 'usd', 'hour', RATE), '$0.00');
+  assert.equal(formatMoney(0, 'krw', 'month', RATE), '₩0');
+});

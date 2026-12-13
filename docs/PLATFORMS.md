@@ -4,6 +4,8 @@ AWS·Azure·GCP 외 플랫폼을 넣기 위한 조사 기록. 결정은 [ARCHITE
 
 **순서(합의)**: OCI → NCP → (KT·NHN·삼성 SCP 등 다시 논의).
 
+**해외 플랫폼(2026-12-14 합의)**: Hetzner → DigitalOcean → Vultr·Akamai(Linode). 아래 Hetzner·DO 행은 2026-12-14 공식 페이지로 다시 확인했다.
+
 ## 1. 가격 데이터 수집 방법
 
 수집기는 GitHub Actions(미국 러너)에서 매일 돈다. 그래서 "해외 IP에서, 사람 손 없이" 받을 수 있는지가 기준이다.
@@ -12,9 +14,9 @@ AWS·Azure·GCP 외 플랫폼을 넣기 위한 조사 기록. 결정은 [ARCHITE
 |---|---|---|---|
 | OCI | 공개 API `apexapps.oracle.com/pls/apex/cetools/api/v1/products/?currencyCode=USD` | 없음 | 668개 품목. **리전 무관 단일가**(트래픽만 지역별) |
 | Akamai(Linode) | 공개 API `api.linode.com/v4/{linode,lke,databases,nodebalancers,volumes,object-storage,network-transfer}/types` | 없음 | 리전 예외가(`region_prices`)만 따로 |
-| Vultr | `api.vultr.com/v2/plans`·`regions` 공개, DB·LB는 401 | 무료 계정 API 키 | |
-| Hetzner | `api.hetzner.cloud/v1/pricing` | 토큰 | |
-| DigitalOcean | `/v2/sizes` | 토큰 | Droplet 가격만 있음. LB·NAT·DB 가격은 API에 없음 |
+| Vultr | `api.vultr.com/v2/plans`·`regions` 공개(인증 없이 200 확인, 2026-12-14), DB·LB는 401 | 무료 계정 API 키 | |
+| Hetzner | `api.hetzner.cloud/v1/pricing` | 읽기 토큰 (인증 없이 401 확인) | 유로. 서버 타입·위치별 월 상한·포함 트래픽·초과 단가. 오브젝트 스토리지 포함 여부는 미확인 |
+| DigitalOcean | `/v2/sizes` | 토큰 (인증 없이 401 확인) | Droplet 가격만 있음. LB·NAT·DB·Spaces·로그 가격은 API에 없음 → 요금 페이지 |
 | NCP | ① 공식: List Price API `billingapi.apigw.ntruss.com/billing/v1/product/getProductPriceList?regionCode=` ② **사용 중**: 요금 계산기 API `www.ncloud.com/api-usage/charge/price/{1 KR·7 SGN·8 JPN}` | ① Access/Secret 키 + HMAC 서명 ② 없음 | ②는 미문서화 내부 경로, 원화. 막히면 ①로 전환 |
 | NHN Cloud | ① 공식: 프레임워크 API "종량제 서비스 가격 조회"(User Access Key) ② **사용 중**: 가격 페이지가 부르는 `www.nhncloud.com/xcms-api/v1/contents/{id}?languageCode=KO&countryCode=KR&templateContext={"isPricingPage":true,"tab":"pricing","pricingRegionCode":"KR1"}` | ② 없음 | ②는 서비스별 HTML 표 조각(예: m2.c2m4 93원/시간), 콘텐츠 ID는 `homepage/v2/content-maps`로 찾음. 리전 목록 API 기준 KR1·KR2·KR3·JP1(US1 없음). robots.txt 전체 허용 |
 | 삼성 SCP | **사용 중**: 가격 페이지가 import하는 정적 JS `cloud.samsungsds.com/serviceportal/assets/js/data/price/{서비스}Price.js` | 없음 | `[리전][표][통화] = [[사이즈, vCPU, GB, 원/시간…]]` 배열 — 코드 실행 없이 배열 리터럴만 파싱. KRW·USD(USD는 고정 환율), 약정형(`*CostSavings`·`*PlannedCompute`) 별도 파일. 리전 데이터는 KR_WEST·KR_WEST_2·KR_SOUTH(US_WEST 데이터 없음) |
@@ -34,7 +36,7 @@ AWS·Azure·GCP 외 플랫폼을 넣기 위한 조사 기록. 결정은 [ARCHITE
 | NHN | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | 삼성 SCP | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | KT | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Hetzner | ✗ | ✗ | ✓ | ✓ | ✓ | △ 뉘른베르크 | ✗ |
+| Hetzner | ✗ | ✗ | ✓ sin | ✓ ash(애시번) | ✓ hil(힐스버러) | △ 뉘른베르크 nbg1 (팔켄슈타인·헬싱키도 있음) | ✗ |
 
 NCP 미국 서부·독일·홍콩은 리전별 요금 페이지에 VPC 서버 요금표가 없어 미제공으로 봤다 (2026-10-17).
 
@@ -46,9 +48,9 @@ NCP 미국 서부·독일·홍콩은 리전별 요금 페이지에 VPC 서버 �
 | NCP | 서버리스 컨테이너 (Cloud Functions는 FaaS) | 공개 상품 없음 (요금 API의 약정 필드 비어 있음) |
 | NHN | 서울은 없음. 도쿄는 NKS·NAT·EasyCache·NCS·PostgreSQL 요금표가 비어 있음 | 고객센터 문의(공개 약정 없음) |
 | 삼성 SCP | 서버리스 컨테이너 (로그는 ServiceWatch, 보관 요금 미공개) | 있음 — Planned Compute(인스턴스 타입 고정)를 사용, Cost Savings(금액 약정)는 미사용 |
-| DigitalOcean | 로그 | 없음 |
+| DigitalOcean | 없음 — 2026-12-14 재확인: NAT Gateway($40/노드)·Insights 로그($0.50/GB)·Valkey·App Platform·Spaces CDN 있음 | 없음 (GPU만) |
 | Vultr | 로그, 서버리스 컨테이너 | 없음 |
 | Linode | NAT, 캐시, CDN(셀프서브 없음), 로그, 컨테이너 | 없음 |
-| Hetzner | K8s, DB, 캐시, NAT, CDN, 로그, 컨테이너 | 없음 |
+| Hetzner | K8s, DB, 캐시, NAT, CDN, 로그, 컨테이너 (2026-12-14 재확인: 공식 상품 페이지 없음). 오브젝트는 EU만 | 없음 |
 
-Vultr·Linode·DO는 VM 요금에 트래픽 무료량이 들어 있고 계정 단위로 합산(pool)된다 → egress 계산 방식을 따로 정해야 한다.
+Vultr·Linode·DO는 VM 요금에 트래픽 무료량이 들어 있고 계정 단위로 합산(pool)된다 → egress 계산 방식을 따로 정해야 한다. → 결정: ARCHITECTURE §7 "VM별 포함 트래픽"(2026-12-14). Hetzner도 서버 타입·위치별 포함량이 있다.

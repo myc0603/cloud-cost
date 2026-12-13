@@ -16,7 +16,7 @@ AWS·Azure·GCP 외 플랫폼을 넣기 위한 조사 기록. 결정은 [ARCHITE
 | Akamai(Linode) | 공개 API `api.linode.com/v4/{linode,lke,databases,nodebalancers,volumes,object-storage,network-transfer}/types` | 없음 | 리전 예외가(`region_prices`)만 따로 |
 | Vultr | `api.vultr.com/v2/plans`·`regions` 공개(인증 없이 200 확인, 2026-12-14), DB·LB는 401 | 무료 계정 API 키 | |
 | Hetzner | `api.hetzner.cloud/v1/pricing` | 읽기 토큰 (인증 없이 401 확인) | 유로. 서버 타입·위치별 월 상한·포함 트래픽·초과 단가. 오브젝트 스토리지 포함 여부는 미확인 |
-| DigitalOcean | `/v2/sizes` | 토큰 (인증 없이 401 확인) | Droplet 가격만 있음. LB·NAT·DB·Spaces·로그 가격은 API에 없음 → 요금 페이지 |
+| DigitalOcean | **사용 중**: 공식 요금 페이지의 Next.js 페이지 데이터(`{"data": …}`) + `docs.digitalocean.com/facts/v1/availability.json`(리전별 제공) | 없음 | `/v2/sizes`는 토큰이 필요하고 Droplet만 있어 미사용. 로그(Insights)만 본문 문구. 요청 10건/일 |
 | NCP | ① 공식: List Price API `billingapi.apigw.ntruss.com/billing/v1/product/getProductPriceList?regionCode=` ② **사용 중**: 요금 계산기 API `www.ncloud.com/api-usage/charge/price/{1 KR·7 SGN·8 JPN}` | ① Access/Secret 키 + HMAC 서명 ② 없음 | ②는 미문서화 내부 경로, 원화. 막히면 ①로 전환 |
 | NHN Cloud | ① 공식: 프레임워크 API "종량제 서비스 가격 조회"(User Access Key) ② **사용 중**: 가격 페이지가 부르는 `www.nhncloud.com/xcms-api/v1/contents/{id}?languageCode=KO&countryCode=KR&templateContext={"isPricingPage":true,"tab":"pricing","pricingRegionCode":"KR1"}` | ② 없음 | ②는 서비스별 HTML 표 조각(예: m2.c2m4 93원/시간), 콘텐츠 ID는 `homepage/v2/content-maps`로 찾음. 리전 목록 API 기준 KR1·KR2·KR3·JP1(US1 없음). robots.txt 전체 허용 |
 | 삼성 SCP | **사용 중**: 가격 페이지가 import하는 정적 JS `cloud.samsungsds.com/serviceportal/assets/js/data/price/{서비스}Price.js` | 없음 | `[리전][표][통화] = [[사이즈, vCPU, GB, 원/시간…]]` 배열 — 코드 실행 없이 배열 리터럴만 파싱. KRW·USD(USD는 고정 환율), 약정형(`*CostSavings`·`*PlannedCompute`) 별도 파일. 리전 데이터는 KR_WEST·KR_WEST_2·KR_SOUTH(US_WEST 데이터 없음) |

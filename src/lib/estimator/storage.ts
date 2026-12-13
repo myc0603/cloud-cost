@@ -13,7 +13,7 @@ function storageLine(index: number, storageKind: StorageSku['kind'], sizeGb: num
     storageKind,
     sizeGb,
     pricePerGbMonth: sku?.pricePerGbMonth ?? null,
-    monthlyUsd: sku ? round2(sizeGb * sku.pricePerGbMonth) : null,
+    monthlyUsd: sku ? round2((sku.monthlyBase ?? 0) + Math.max(0, sizeGb - (sku.includedGb ?? 0)) * sku.pricePerGbMonth) : null,
   };
 }
 

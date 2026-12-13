@@ -96,6 +96,7 @@ const MAX: Partial<Record<Provider, Shape>> = {
 
 /** 요구 스펙 이상인 허용 조합 × 아키텍처 중 최저가. 동가면 작은 조합 */
 export function fitContainer(price: ContainerPrice, spec: Shape, opts: MatchOptions): ContainerMatch | NoMatchReason {
+  if (price.plans) return fitPlan(price.plans, spec, opts);
   const arches = (Object.keys(price.rates) as Arch[]).filter((a) => !opts.arch || opts.arch === 'both' || opts.arch === a);
   if (arches.length === 0) return { reason: 'arch', arch: opts.arch === 'x86' ? 'x86' : 'arm', scope: 'platform' };
   let best: ContainerMatch | null = null;
@@ -111,6 +112,16 @@ export function fitContainer(price: ContainerPrice, spec: Shape, opts: MatchOpti
   if (best) return best;
   const max = MAX[price.provider]!; // 컨테이너 미제공 플랫폼(NOT_OFFERED)은 여기 오지 않는다
   return { reason: 'size', maxVcpu: max.vcpu, maxRamGb: max.ramGb };
+}
+
+/** 정해진 플랜(DO App Platform, x86) — 요구 스펙 이상인 최저가. 약정 없음 */
+function fitPlan(plans: NonNullable<ContainerPrice['plans']>, spec: Shape, opts: MatchOptions): ContainerMatch | NoMatchReason {
+  if (opts.arch === 'arm') return { reason: 'arch', arch: 'arm', scope: 'platform' };
+  const best = plans
+    .filter((p) => p.vcpu >= spec.vcpu && p.ramGb >= spec.ramGb)
+    .sort((a, b) => a.perHour - b.perHour || a.vcpu - b.vcpu)[0];
+  if (best) return { vcpu: best.vcpu, ramGb: best.ramGb, arch: 'x86', perHour: best.perHour, committed: false };
+  return { reason: 'size', maxVcpu: Math.max(...plans.map((p) => p.vcpu)), maxRamGb: Math.max(...plans.map((p) => p.ramGb)) };
 }
 
 /** URL 본문: 0.5c1g:2 (vCPU c 메모리 GB g : 컨테이너 수). vCPU는 CONTAINER_VCPUS 중 하나 */

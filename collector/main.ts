@@ -1,6 +1,6 @@
 /**
  * 수집기 진입점 — 플랫폼별 수집을 오케스트레이션한다.
- * 실행: tsx collector/main.ts [all|gcp|aws|azure|oci|ncp|scp|nhn|kt] [--force]
+ * 실행: tsx collector/main.ts [all|gcp|aws|azure|oci|ncp|scp|nhn|kt|do] [--force]
  *   - gcp: GCP_API_KEY 환경변수 또는 .env 필요
  *   - --force: 검증 실패를 무시하고 기록 (실제 대규모 가격 개편일 때만)
  * 산출: data/{provider}/{region}/vm.json · storage.json · egress.json · k8s.json · lb.json · nat.json · db.json · cache.json · container.json · cdn.json · logs.json + data/meta.json
@@ -11,7 +11,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { REGIONS, offeredIn } from '../src/lib/regions';
+import { REGIONS, REGION_CODES, offeredIn } from '../src/lib/regions';
 import type { Meta, Provider, Region } from '../src/lib/schema';
 import { collectAws } from './providers/aws';
 import {
@@ -54,6 +54,7 @@ import {
 import { buildNcpSnapshot, fetchNcpPriceList, NCP_REGION } from './providers/ncp';
 import { buildKtSnapshot, fetchKtDocs } from './providers/kt';
 import { buildNhnSnapshot, fetchNhnContentIds, fetchNhnPages, NHN_REGION } from './providers/nhn';
+import { buildDoSnapshot, fetchDoPages } from './providers/do';
 import { buildOciSnapshot, fetchOciPriceList } from './providers/oci';
 import { buildScpSnapshot, fetchScpPriceFiles } from './providers/scp';
 import { validateSnapshot, type Snapshot } from './validate';
@@ -117,7 +118,8 @@ function writeSnapshot({ provider, region, snap, vmSamples }: Job) {
   const c = snap.cache;
   console.log(`  ${'cache'.padEnd(16)} ${!c ? '없음' : c.gbTiers ? `${c.engine} GB 구간 ${c.gbTiers.length}개 (첫 구간 $${c.gbTiers[0].perGbHour}/GB·h)` : `${c.engine} 노드 ${c.nodes.length}종`}`);
   const x86 = snap.container?.rates.x86;
-  console.log(`  ${'container'.padEnd(16)} ${x86 ? `vCPU $${x86.vcpuPerHour}/h + $${x86.gbPerHour}/GB·h${snap.container?.rates.arm ? ' (+ARM)' : ''}` : '없음'}`);
+  const plans = snap.container?.plans;
+  console.log(`  ${'container'.padEnd(16)} ${plans ? `플랜 ${plans.length}종` : x86 ? `vCPU $${x86.vcpuPerHour}/h + $${x86.gbPerHour}/GB·h${snap.container?.rates.arm ? ' (+ARM)' : ''}` : '없음'}`);
   const cdn = snap.cdn;
   const logs = snap.logs;
   console.log(`  ${'logs'.padEnd(16)} ${logs ? `수집 $${logs.ingestPerGb}/GB + 보관 $${logs.storagePerGbMonth}/GB·월(${logs.includedDays}일 포함)${logs.commitmentTiers.length ? ` · 약정 등급 ${logs.commitmentTiers.length}종` : ''}` : '없음'}`);
@@ -218,6 +220,18 @@ async function collectAzureJobs(): Promise<Job[]> {
   return jobs;
 }
 
+/** DigitalOcean — 공식 요금 페이지의 가격 데이터(USD, 리전 무관) + 상품별 제공 데이터센터(availability JSON) */
+async function collectDoJobs(): Promise<Job[]> {
+  console.log('[do] 요금 페이지 9개 + availability JSON 수집 중...');
+  const pages = await fetchDoPages();
+  return regionsOf('do').map((region) => ({
+    provider: 'do',
+    region,
+    snap: buildDoSnapshot(pages, region, REGION_CODES[region].do!),
+    vmSamples: ['s-2vcpu-4gb', 'g-2vcpu-8gb', 'c-4'],
+  }));
+}
+
 async function collectOciJobs(): Promise<Job[]> {
   console.log('[oci] 가격 목록 API 수집 중...');
   const items = await fetchOciPriceList();
@@ -279,8 +293,8 @@ async function collectKtJobs(usdKrw: Meta['usdKrw']): Promise<Job[]> {
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const target = args.find((a) => !a.startsWith('--')) ?? 'all';
-if (!['gcp', 'aws', 'azure', 'oci', 'ncp', 'scp', 'nhn', 'kt', 'all'].includes(target)) {
-  console.error(`알 수 없는 대상: ${target} (all | gcp | aws | azure | oci | ncp | scp | nhn | kt)`);
+if (!['gcp', 'aws', 'azure', 'oci', 'ncp', 'scp', 'nhn', 'kt', 'do', 'all'].includes(target)) {
+  console.error(`알 수 없는 대상: ${target} (all | gcp | aws | azure | oci | ncp | scp | nhn | kt | do)`);
   process.exit(1);
 }
 
@@ -297,6 +311,7 @@ const COLLECTORS: [name: string, run: () => Promise<Job[]>][] = [
   ['scp', () => collectScpJobs(usdKrw)],
   ['nhn', () => collectNhnJobs(usdKrw)],
   ['kt', () => collectKtJobs(usdKrw)],
+  ['do', collectDoJobs],
 ];
 const jobs: Job[] = [];
 const failed: string[] = [];

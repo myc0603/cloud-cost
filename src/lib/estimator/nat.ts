@@ -33,7 +33,7 @@ export const NAT: ResourceDef<Extract<Resource, { type: 'nat' }>> = {
         count: r.count,
         gb: r.gb,
         billedVms,
-        monthlyUsd: nat && hourlyUsd !== null ? round2(hourlyUsd * HOURS_PER_MONTH + nat.perGb * r.gb) : null,
+        monthlyUsd: nat && hourlyUsd !== null ? round2(hourlyUsd * HOURS_PER_MONTH + nat.perGb * Math.max(0, r.gb - (nat.includedGbPerGateway ?? 0) * r.count)) : null,
       },
     ];
   },

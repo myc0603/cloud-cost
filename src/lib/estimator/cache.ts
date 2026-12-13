@@ -38,13 +38,13 @@ export const CACHE: ResourceDef<Extract<Resource, { type: 'cache' }>> = {
         candidates = [{ sku: `${r.ha ? 'Standard' : 'Basic'} M${i + 1} ${gb}GB`, memoryGb: gb, perHour, committed }];
       }
     } else if (cache) {
-      const pool = cache.nodes.filter((n) => opts.includeBurstable || !n.burstable);
+      const pool = cache.nodes.filter((n) => (opts.includeBurstable || !n.burstable) && (!r.ha || n.haPerHour !== null));
       const seen = new Set<number>(); // 같은 메모리 크기는 최저가 1개만 (드롭다운 노이즈 제거, VM의 cheapestPerSize와 같은 취지)
       candidates = pool
         .filter((n) => n.memoryGb >= r.memoryGb)
         .map((n) => {
           const { price, committed } = priceAt(n, n.commit, opts.term);
-          return { sku: n.sku, memoryGb: n.memoryGb, perHour: r.ha ? price.haPerHour : price.perHour, committed };
+          return { sku: n.sku, memoryGb: n.memoryGb, perHour: r.ha ? price.haPerHour! : price.perHour, committed };
         })
         .sort((a, b) => a.perHour - b.perHour || a.memoryGb - b.memoryGb)
         .filter((c) => !seen.has(c.memoryGb) && !!seen.add(c.memoryGb));

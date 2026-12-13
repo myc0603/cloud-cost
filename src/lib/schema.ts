@@ -4,7 +4,7 @@
  */
 
 /** 플랫폼 목록·라벨·미제공 구성 요소는 providers.ts */
-export type Provider = 'aws' | 'azure' | 'gcp' | 'oci' | 'ncp' | 'scp' | 'nhn' | 'kt';
+export type Provider = 'aws' | 'azure' | 'gcp' | 'oci' | 'ncp' | 'scp' | 'nhn' | 'kt' | 'do';
 
 /** CPU 아키텍처. arm = Graviton(AWS)·Ampere(Azure/GCP) 계열 */
 export type Arch = 'x86' | 'arm';
@@ -45,6 +45,9 @@ export interface StorageSku {
   region: Region;
   kind: 'block-ssd' | 'object-standard';
   pricePerGbMonth: number;
+  /** 월 기본료 (DO Spaces 구독) — 있으면 includedGb까지는 기본료에 포함, 넘는 용량만 pricePerGbMonth */
+  monthlyBase?: number;
+  includedGb?: number;
 }
 
 /**
@@ -101,6 +104,8 @@ export interface NatPrice {
   region: Region;
   hourly: { per: 'gateway'; usd: number } | { per: 'vm'; usd: number; maxVms: number };
   perGb: number;
+  /** 게이트웨이마다 포함된 처리 GB (DO 100GB) — 넘는 분량만 perGb */
+  includedGbPerGateway?: number;
 }
 
 /** 관리형 DB 엔진 */
@@ -116,6 +121,9 @@ export interface DbInstance {
   /** 이중화(대기 서버 포함) 시간당. null = 이중화 미지원 (Azure 버스트 등급) */
   haPerHour: number | null;
   commit?: CommitPrices<{ perHour: number; haPerHour: number | null }>;
+  /** 플랜에 묶인 디스크 범위 (DO) — 최소치 미만을 요구해도 최소치만큼 스토리지 요금, 최대치를 넘는 요구엔 후보에서 빠짐 */
+  minStorageGb?: number;
+  maxStorageGb?: number;
 }
 
 /** 커스텀 사이즈 단가 한 벌 */
@@ -155,9 +163,9 @@ export interface CacheNode {
   memoryGb: number;
   burstable: boolean;
   perHour: number;
-  /** 이중화(주 + 복제 노드) 시간당 */
-  haPerHour: number;
-  commit?: CommitPrices<{ perHour: number; haPerHour: number }>;
+  /** 이중화(주 + 복제 노드) 시간당. null = 이중화 미지원 (DO Valkey 1GB) */
+  haPerHour: number | null;
+  commit?: CommitPrices<{ perHour: number; haPerHour: number | null }>;
 }
 
 /** 용량 구간 단가 — GCP Memorystore. 인스턴스 용량이 속한 구간의 단가가 용량 전체에 적용된다 (누적 아님) */
@@ -199,6 +207,8 @@ export interface ContainerPrice {
   region: Region;
   /** 아키텍처별 단가 — ARM은 Fargate만 */
   rates: Partial<Record<Arch, ContainerRate & { commit?: CommitPrices<ContainerRate> }>>;
+  /** 정해진 플랜 목록 (DO App Platform, x86) — 있으면 rates 대신 요구 스펙 이상인 최저가 플랜 */
+  plans?: { sku: string; vcpu: number; ramGb: number; perHour: number }[];
 }
 
 /** 구간 단가 — upTo는 0부터의 누적 상한(null = 무제한), 단위는 쓰는 곳이 정한다 */
@@ -233,6 +243,8 @@ export interface CdnPrice {
   fillPerGb: number;
   /** 정액 요금제 (CloudFront). 없으면 빈 배열 */
   plans: CdnPlan[];
+  /** 기본료가 오브젝트 스토리지 구독과 같은 것 (DO Spaces CDN) — 시나리오에 오브젝트 카드가 있으면 CDN 쪽 기본료는 0 */
+  baseSharedWithObject?: true;
 }
 
 /** Azure Log Analytics Commitment Tier — 하루 약정 GB와 일 요금 (31일 단위, 초과분은 등급 실효 단가) */

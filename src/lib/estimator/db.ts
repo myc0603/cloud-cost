@@ -44,15 +44,16 @@ export function fitCloudSqlShape(spec: VmSpec, rates: DbRateSet, ha: boolean, co
 }
 
 /** 정해진 사이즈 목록에서 후보 — 버스트 옵션·HA 지원 여부 필터 후 스펙 만족, 가격 오름차순(동가면 vCPU 작은 것) */
-function instanceCandidates(instances: DbInstance[], spec: VmSpec, opts: MatchOptions, ha: boolean) {
-  const pool = instances.filter((i) => (opts.includeBurstable || !i.burstable) && (!ha || i.haPerHour !== null));
+function instanceCandidates(instances: DbInstance[], spec: VmSpec, opts: MatchOptions, ha: boolean, storageGb: number) {
+  const pool = instances.filter(
+    (i) => (opts.includeBurstable || !i.burstable) && (!ha || i.haPerHour !== null) && (i.maxStorageGb === undefined || storageGb <= i.maxStorageGb),
+  );
   const toMatch = (i: DbInstance): DbMatch => {
     // 약정가가 있어도 이중화 약정가가 없으면(RDS Multi-AZ 3년 일부) 정가
     const c = opts.term ? i.commit?.[opts.term] : undefined;
     const committedPrice = c && (ha ? c.haPerHour : c.perHour);
-    return committedPrice
-      ? { sku: i.sku, vcpu: i.vcpu, ramGb: i.ramGb, perHour: committedPrice, committed: true }
-      : { sku: i.sku, vcpu: i.vcpu, ramGb: i.ramGb, perHour: ha ? i.haPerHour! : i.perHour, committed: false };
+    const base = { sku: i.sku, vcpu: i.vcpu, ramGb: i.ramGb, ...(i.minStorageGb !== undefined && { minStorageGb: i.minStorageGb }) };
+    return committedPrice ? { ...base, perHour: committedPrice, committed: true } : { ...base, perHour: ha ? i.haPerHour! : i.perHour, committed: false };
   };
   const candidates = cheapestPerSize(
     pool
@@ -97,7 +98,7 @@ export const DB: ResourceDef<Extract<Resource, { type: 'db' }>> = {
       candidates = fit ? [fit] : [];
       if (!fit) noMatch = { reason: 'size', maxVcpu: GCP_SQL.maxVcpu, maxRamGb: GCP_SQL.maxVcpu * GCP_SQL.maxRamPerVcpu };
     } else if (p) {
-      ({ candidates, noMatch } = instanceCandidates(p.instances, spec, opts, r.ha));
+      ({ candidates, noMatch } = instanceCandidates(p.instances, spec, opts, r.ha, r.storageGb));
     }
     // 고른 SKU가 후보에 있으면 그걸, 아니면 최저가로 self-heal (VM과 동일)
     const matched = candidates.find((c) => c.sku === pick) ?? candidates[0] ?? null;
@@ -122,7 +123,7 @@ export const DB: ResourceDef<Extract<Resource, { type: 'db' }>> = {
         count: r.count,
         ha: r.ha,
         perGbMonth,
-        monthlyUsd: perGbMonth === null ? null : round2(perGbMonth * r.storageGb * r.count),
+        monthlyUsd: perGbMonth === null ? null : round2(perGbMonth * Math.max(r.storageGb, matched?.minStorageGb ?? 0) * r.count),
       },
     ];
   },

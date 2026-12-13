@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { loadPricing } from '../pricing';
 import { calcEgressUsd, cheapestTotal, cdnMonthly, logsMonthly, cheapestPerSize, estimate, findVmSku, fitContainer, gcpSustainedUseMax, matchVm, qualifyingVms, HOURS_PER_MONTH, type ArchFilter, type Scenario } from './index';
 import { fitCloudSqlShape } from './db';
+import { offeredIn } from '../regions';
 import type { CdnPrice, LogPrice, ContainerPrice, DbInstance, EgressTier, Provider, ProviderPricing, VmSku } from '../schema';
 import type { MatchOptions, Resource } from './types';
 
@@ -45,6 +46,7 @@ const PRICING: Record<Provider, ProviderPricing> = {
   scp: { vm: [], storage: [], egress: null, k8s: null, lb: null, nat: null, db: null, cache: null, container: null, cdn: null, logs: null },
   nhn: { vm: [], storage: [], egress: null, k8s: null, lb: null, nat: null, db: null, cache: null, container: null, cdn: null, logs: null },
   kt: { vm: [], storage: [], egress: null, k8s: null, lb: null, nat: null, db: null, cache: null, container: null, cdn: null, logs: null },
+  do: { vm: [], storage: [], egress: null, k8s: null, lb: null, nat: null, db: null, cache: null, container: null, cdn: null, logs: null },
   gcp: {
     vm: FIXTURE,
     storage: [
@@ -573,14 +575,15 @@ test('로그: 수집 + 포함 기간 넘는 보관(쌓인 양 × 배율), Commit
   assert.deepEqual(line, { resourceIndex: 0, kind: 'logs', gb: 100, retentionDays: 30, commitmentGbPerDay: null, plan: null, monthlyUsd: 300 });
 });
 
-test('실데이터 스모크: 전 플랫폼 스냅샷에서 통합 시나리오 견적', () => {
-  const s = scenario([vmRes(2, 4, 2), { type: 'block', gb: 100 }, { type: 'object', gb: 500 }, { type: 'egress', gb: 1024 }]);
-  const results = estimate(s, loadPricing('seoul'), { includeBurstable: true });
-
-  for (const r of results) {
-    assert.equal(r.available, true, `${r.provider} 데이터가 있어야 함`);
-    assert.equal(r.lines.length, 4);
-    assert.ok(r.totalMonthlyUsd !== null && r.totalMonthlyUsd > 0, `${r.provider} 총액이 계산되어야 함`);
+test('실데이터 스모크: 리전을 제공하는 전 플랫폼 스냅샷에서 통합 시나리오 견적 (서울·미국 동부)', () => {
+  for (const region of ['seoul', 'us-east'] as const) {
+    const s: Scenario = { region, resources: [vmRes(2, 4, 2), { type: 'block', gb: 100 }, { type: 'object', gb: 500 }, { type: 'egress', gb: 1024 }] };
+    const results = estimate(s, loadPricing(region), { includeBurstable: true });
+    for (const r of results.filter((e) => offeredIn(region, e.provider))) {
+      assert.equal(r.available, true, `${region}/${r.provider} 데이터가 있어야 함`);
+      assert.equal(r.lines.length, 4);
+      assert.ok(r.totalMonthlyUsd !== null && r.totalMonthlyUsd > 0, `${region}/${r.provider} 총액이 계산되어야 함`);
+    }
   }
 });
 
@@ -706,4 +709,83 @@ test('트래픽: 플랜별 포함량 합산(Hetzner·DO) — 매칭된 VM·K8s �
   assert.equal(l.monthlyUsd, 40);
   // VM이 없으면 포함량 0 — 전부 과금
   assert.equal(line([{ type: 'egress', gb: 100 }]).monthlyUsd, 1);
+});
+
+/** DO 같은 구조의 요금을 GCP 자리에 넣고 한 줄 견적을 꺼낸다 */
+const doLine = (over: Partial<ProviderPricing>, resources: Resource[], kind: string, opts: MatchOptions = { includeBurstable: true }) =>
+  estimate(scenario(resources), { ...PRICING, gcp: { ...PRICING.gcp, ...over } }, opts).find((e) => e.provider === 'gcp')!.lines.filter((l) => l.kind === kind);
+
+test('오브젝트: 월 기본료 + 포함 용량(DO Spaces) — 포함량까지는 기본료만, 넘는 용량만 GB 단가', () => {
+  const storage = [{ provider: 'gcp' as const, region: 'seoul' as const, kind: 'object-standard' as const, pricePerGbMonth: 0.02, monthlyBase: 5, includedGb: 250 }];
+  assert.equal(doLine({ storage }, [{ type: 'object', gb: 100 }], 'storage')[0].monthlyUsd, 5);
+  assert.equal(doLine({ storage }, [{ type: 'object', gb: 500 }], 'storage')[0].monthlyUsd, 10); // 5 + 250 × 0.02
+});
+
+test('NAT: 게이트웨이당 포함 GB(DO 100GB) — 넘는 분량만 GB 단가', () => {
+  const nat = { provider: 'gcp' as const, region: 'seoul' as const, hourly: { per: 'gateway' as const, usd: 40 / HOURS_PER_MONTH }, perGb: 0.01, includedGbPerGateway: 100 };
+  assert.equal(doLine({ nat }, [{ type: 'nat', count: 2, gb: 150 }], 'nat')[0].monthlyUsd, 80); // 200GB 포함
+  assert.equal(doLine({ nat }, [{ type: 'nat', count: 1, gb: 600 }], 'nat')[0].monthlyUsd, 45); // 40 + 500 × 0.01
+});
+
+test('DB: 플랜 디스크 범위(DO) — 최소 디스크까지 과금, 최대치를 넘는 요구는 큰 플랜으로', () => {
+  const inst = (sku: string, perHour: number, min: number, max: number): DbInstance => ({ sku, vcpu: 2, ramGb: 4, burstable: false, perHour, haPerHour: perHour * 2, minStorageGb: min, maxStorageGb: max });
+  const engine = { instances: [inst('small', 0.06, 60, 120), inst('big-disk', 0.08, 100, 500)], custom: null, storageGbMonth: 0.2, haStorageGbMonth: 0.4 };
+  const db = { provider: 'gcp' as const, region: 'seoul' as const, engines: { mysql: engine, postgres: engine } };
+  const lines = (storageGb: number) => doLine({ db }, [{ type: 'db', engine: 'postgres', vcpu: 2, ramGb: 4, storageGb, ha: false, count: 1 }], 'db').concat(
+    doLine({ db }, [{ type: 'db', engine: 'postgres', vcpu: 2, ramGb: 4, storageGb, ha: false, count: 1 }], 'db-storage'),
+  );
+  const [compute, disk] = lines(20);
+  assert.ok(compute.kind === 'db' && compute.matched?.sku === 'small');
+  assert.equal(disk.monthlyUsd, 12); // 최소 60GB × 0.2
+  const [compute2, disk2] = lines(200);
+  assert.ok(compute2.kind === 'db' && compute2.matched?.sku === 'big-disk'); // small은 최대 120GB
+  assert.equal(disk2.monthlyUsd, 40);
+});
+
+test('캐시: 이중화 미지원 노드(haPerHour null)는 이중화 요구 시 후보에서 빠진다', () => {
+  const cache = {
+    provider: 'gcp' as const,
+    region: 'seoul' as const,
+    engine: 'Valkey',
+    gbTiers: null,
+    nodes: [
+      { sku: 'one', memoryGb: 1, burstable: false, perHour: 0.02, haPerHour: null },
+      { sku: 'two', memoryGb: 2, burstable: false, perHour: 0.04, haPerHour: 0.08 },
+    ],
+  };
+  const pick = (ha: boolean) => doLine({ cache }, [{ type: 'cache', memoryGb: 1, ha, count: 1 }], 'cache')[0];
+  const [single, ha] = [pick(false), pick(true)];
+  assert.ok(single.kind === 'cache' && single.matched?.sku === 'one');
+  assert.ok(ha.kind === 'cache' && ha.matched?.sku === 'two');
+});
+
+test('컨테이너: 정해진 플랜(DO App Platform) — 요구 스펙 이상 최저가, ARM 요구는 미지원, 초과는 최대 플랜 안내', () => {
+  const price: ContainerPrice = {
+    provider: 'gcp',
+    region: 'seoul',
+    rates: {},
+    plans: [
+      { sku: 'd-1-1', vcpu: 1, ramGb: 1, perHour: 0.05 },
+      { sku: 'd-1-2', vcpu: 1, ramGb: 2, perHour: 0.06 },
+      { sku: 'd-2-4', vcpu: 2, ramGb: 4, perHour: 0.11 },
+    ],
+  };
+  assert.deepEqual(fitContainer(price, { vcpu: 0.5, ramGb: 1.5 }, { includeBurstable: true }), { vcpu: 1, ramGb: 2, arch: 'x86', perHour: 0.06, committed: false });
+  assert.deepEqual(fitContainer(price, { vcpu: 1, ramGb: 1 }, { includeBurstable: true, arch: 'arm' }), { reason: 'arch', arch: 'arm', scope: 'platform' });
+  assert.deepEqual(fitContainer(price, { vcpu: 4, ramGb: 8 }, { includeBurstable: true }), { reason: 'size', maxVcpu: 2, maxRamGb: 4 });
+});
+
+test('CDN: 기본료가 오브젝트 구독과 같은 것(DO Spaces CDN)은 오브젝트 카드가 있으면 기본료 0', () => {
+  const cdn: CdnPrice = {
+    provider: 'gcp',
+    region: 'seoul',
+    gbTiers: [{ upTo: 1024, price: 0 }, { upTo: null, price: 0.01 }],
+    requestTiers: [{ upTo: null, price: 0 }],
+    monthlyBase: 5,
+    fillPerGb: 0,
+    plans: [],
+    baseSharedWithObject: true,
+  };
+  assert.equal(doLine({ cdn }, [{ type: 'cdn', gb: 2048, requestsM: 10 }], 'cdn')[0].monthlyUsd, 15.24); // 5 + 1024 × 0.01
+  assert.equal(doLine({ cdn }, [{ type: 'object', gb: 10 }, { type: 'cdn', gb: 2048, requestsM: 10 }], 'cdn')[0].monthlyUsd, 10.24);
 });

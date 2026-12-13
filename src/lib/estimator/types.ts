@@ -191,6 +191,8 @@ export interface DbMatch {
   ramGb: number;
   perHour: number;
   committed: boolean;
+  /** 플랜 최소 디스크 (DO) — 스토리지 요금은 max(요구, 최소치) */
+  minStorageGb?: number;
 }
 
 export interface ProviderEstimate {

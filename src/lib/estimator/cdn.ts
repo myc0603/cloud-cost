@@ -12,9 +12,9 @@ import { parsePositiveInt, round2, tieredCost, type Resource, type ResourceDef }
 export const CDN_MISS_RATIO = 0.1;
 
 /** 월 비용과 적용 요금제 (정액제면 이름, 종량제면 null) */
-export function cdnMonthly(price: CdnPrice, gb: number, requests: number): { usd: number; plan: string | null } {
+export function cdnMonthly(price: CdnPrice, gb: number, requests: number, baseWaived = false): { usd: number; plan: string | null } {
   const payg =
-    price.monthlyBase +
+    (baseWaived ? 0 : price.monthlyBase) +
     tieredCost(price.gbTiers, gb) +
     tieredCost(price.requestTiers, requests / 10_000) +
     gb * CDN_MISS_RATIO * price.fillPerGb;
@@ -34,8 +34,9 @@ export const CDN: ResourceDef<Extract<Resource, { type: 'cdn' }>> = {
     const [gb, requestsM] = body.split(':').map(parsePositiveInt);
     return gb && requestsM && body.split(':').length === 2 ? { type: 'cdn', gb, requestsM } : null;
   },
-  estimate: (r, { index, pricing: { cdn } }) => {
-    const m = cdn ? cdnMonthly(cdn, r.gb, r.requestsM * 1_000_000) : null;
+  estimate: (r, { index, pricing: { cdn }, scenario }) => {
+    const waived = !!cdn?.baseSharedWithObject && scenario.resources.some((x) => x.type === 'object');
+    const m = cdn ? cdnMonthly(cdn, r.gb, r.requestsM * 1_000_000, waived) : null;
     return [{ resourceIndex: index, kind: 'cdn', gb: r.gb, requestsM: r.requestsM, plan: m?.plan ?? null, monthlyUsd: m ? round2(m.usd) : null }];
   },
 };

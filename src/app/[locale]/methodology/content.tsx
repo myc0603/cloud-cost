@@ -18,6 +18,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>Azure — Retail Prices API</li>
         <li className={LI}>GCP — Cloud Billing Catalog API</li>
         <li className={LI}>OCI — 가격 목록 API (전 품목, 리전과 무관한 단일가)</li>
+        <li className={LI}>DigitalOcean — 공식 요금 페이지가 쓰는 가격 데이터 (리전과 무관한 단일가) + 공식 리전별 제공 현황</li>
         <li className={LI}>NCP(네이버 클라우드) — 공식 요금 계산기가 쓰는 요금 API (원화, 리전별)</li>
         <li className={LI}>삼성 SCP — 공식 요금 페이지가 쓰는 요금 데이터 파일 (원화)</li>
         <li className={LI}>NHN Cloud — 공식 요금 페이지가 서비스별로 불러오는 요금표 (원화, 리전별)</li>
@@ -175,6 +176,47 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>CDN은 OCI 자체 상품이 없어 미제공입니다. 로그는 OCI Logging(수집 무료, 저장 GB·월)이며 보관은 최대 180일이라 365·730일은 미제공입니다.</li>
       </ul>
 
+      <h2 className={H2}>DigitalOcean 비교 기준</h2>
+      <p className={P}>
+        서울·도쿄에는 데이터센터가 없어 미제공입니다. 싱가포르 SGP1, 미국 동부 NYC3(뉴욕), 미국 서부 SFO3(샌프란시스코), 프랑크푸르트 FRA1,
+        런던 LON1로 비교합니다. 요금은 리전과 무관하게 같습니다.
+      </p>
+      <ul className="mt-2 list-disc pl-5">
+        <li className={LI}>
+          VM은 Droplet 전 계열입니다. 월 상한(672시간)이 있어 한 달 내내 쓰면 월 요금이므로 <b>월 요금 ÷ 730</b>으로 계산합니다(상한이 없는 v5는
+          시간 요금 그대로, 미국 서부에만 있음). <b>부트 디스크가 포함된 가격</b>입니다 — 다른 플랫폼은 디스크를 블록 스토리지 카드로 따로
+          넣으니 같은 디스크를 두 번 세지 않도록 유의하세요. ARM은 없습니다.
+        </li>
+        <li className={LI}>
+          <b>Basic(공유 vCPU)은 버스트로 분류</b>합니다. CPU 크레딧 방식은 아니지만 CPU 성능이 보장되지 않아서입니다. 기본 화면에는 포함되고,
+          &ldquo;버스트 인스턴스 포함&rdquo;을 끄거나 Kubernetes 노드를 계산할 때는 빠집니다. DB·캐시의 Basic 플랜도 같습니다.
+        </li>
+        <li className={LI}>
+          트래픽은 Droplet·Kubernetes 노드마다 플랜에 포함된 무료량이 있고 <b>계정 전체로 합산</b>되므로, 매칭된 VM·노드의 포함량 × 대수를
+          무료로 빼고 넘는 분량만 $0.01/GB로 계산합니다. App Platform의 별도 전송 허용량은 넣지 않습니다.
+        </li>
+        <li className={LI}>
+          블록 스토리지는 Volume($0.10/GB), 오브젝트는 Spaces(월 $5에 250GB 포함, 넘는 용량 GB당). Kubernetes는 SLA가 있는 <b>HA 컨트롤
+          플레인</b>(월 $40)으로 계산합니다(기본 컨트롤 플레인은 무료). 로드밸런서는 노드당 월 요금이고 처리량 요금이 없습니다. NAT
+          게이트웨이는 월 $40에 100GB가 포함되고 넘는 분량은 GB당 요금입니다.
+        </li>
+        <li className={LI}>
+          관리형 DB는 MySQL·PostgreSQL Standard 플랜입니다. 플랜마다 디스크 범위가 정해져 있어 <b>최소 디스크까지는 요구량이 작아도 과금</b>되고,
+          최대치를 넘는 스토리지를 넣으면 디스크가 큰 플랜으로 올라갑니다. 이중화는 대기 노드 1대(컴퓨트·스토리지 2배)이며, 가장 작은
+          플랜은 이중화를 지원하지 않습니다. 캐시는 Valkey(Redis 호환)이고 이중화 규칙은 DB와 같습니다.
+        </li>
+        <li className={LI}>
+          서버리스 컨테이너는 App Platform의 <b>Dedicated</b> 인스턴스(전용 vCPU, 오토스케일 지원) 플랜 중 요구 스펙 이상 최저가입니다.
+          더 싼 Shared 인스턴스는 CPU가 보장되지 않아 다른 플랫폼의 컨테이너와 조건이 달라 쓰지 않습니다.
+        </li>
+        <li className={LI}>
+          CDN은 Spaces에 포함된 <b>Spaces CDN</b>입니다. 별도 CDN 요금이 없고 Spaces 전송량으로 과금되므로, Spaces 구독(월 $5, 1TB 전송
+          포함) + 넘는 전송량 GB당으로 계산하고 요청 요금은 없습니다. 오브젝트 카드가 있으면 구독료를 한 번만 셉니다. Spaces CDN은 Spaces
+          버킷의 콘텐츠를 전송하는 기능입니다.
+        </li>
+        <li className={LI}>로그는 Insights 로그 수집(GB당)이며 기본 30일 보관 이후 GB·월 보관 요금이 붙습니다. 약정 상품은 없어(GPU 제외) 1·3년 약정 기준에서도 정가입니다.</li>
+      </ul>
+
       <h2 className={H2}>NCP(네이버 클라우드) 비교 기준</h2>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
@@ -315,6 +357,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         <li className={LI}>Azure — Retail Prices API</li>
         <li className={LI}>GCP — Cloud Billing Catalog API</li>
         <li className={LI}>OCI — price list API (every product; one price for all regions)</li>
+        <li className={LI}>DigitalOcean — the pricing data behind its official pricing pages (one price for all regions), plus its official regional availability data</li>
         <li className={LI}>NCP (NAVER Cloud) — the pricing API behind the official cost calculator (KRW, per region)</li>
         <li className={LI}>Samsung SCP — the price data files behind the official pricing page (KRW)</li>
         <li className={LI}>NHN Cloud — the per-service price tables loaded by the official pricing page (KRW, per region)</li>
@@ -484,6 +527,52 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           container service.
         </li>
         <li className={LI}>OCI has no CDN of its own, so CDN is not offered. Logs use OCI Logging (ingestion free, storage per GB-month); retention tops out at 180 days, so 365 and 730 days are not offered.</li>
+      </ul>
+
+      <h2 className={H2}>DigitalOcean comparison basis</h2>
+      <p className={P}>
+        DigitalOcean has no datacenter in Seoul or Tokyo, so it is not offered there. Other regions use Singapore SGP1, US East NYC3 (New
+        York), US West SFO3 (San Francisco), Frankfurt FRA1 and London LON1. Prices are the same in every region.
+      </p>
+      <ul className="mt-2 list-disc pl-5">
+        <li className={LI}>
+          VMs cover every Droplet family. Droplets are capped at a monthly price (672 hours), so running all month costs the monthly price:
+          we use <b>monthly price ÷ 730</b> (v5 Droplets have no cap and use the hourly price; they exist only in US West). Prices{' '}
+          <b>include a boot disk</b> — other platforms add disks through the block storage card, so avoid counting the same disk twice. No
+          Arm.
+        </li>
+        <li className={LI}>
+          <b>Basic (shared vCPU) counts as burstable</b>: it isn&rsquo;t credit-based, but CPU performance isn&rsquo;t guaranteed. It is
+          included by default, and excluded when &ldquo;include burstable&rdquo; is off and for Kubernetes nodes. Basic database and cache
+          plans are treated the same way.
+        </li>
+        <li className={LI}>
+          Each Droplet and Kubernetes node plan includes free transfer, <b>pooled across the account</b>. We subtract the matched VMs&rsquo;
+          and nodes&rsquo; allowance × count and charge $0.01/GB beyond it. App Platform&rsquo;s separate transfer allowance isn&rsquo;t
+          included.
+        </li>
+        <li className={LI}>
+          Block storage is Volumes ($0.10/GB); object storage is Spaces ($5/month including 250 GB, then per GB). Kubernetes uses the{' '}
+          <b>HA control plane</b> ($40/month), which carries an SLA (the basic control plane is free). Load balancers are a monthly price per
+          node with no processing fee. NAT gateways cost $40/month including 100 GB, then per GB.
+        </li>
+        <li className={LI}>
+          Managed databases are MySQL and PostgreSQL Standard plans. Each plan has a fixed disk range: <b>you pay for the minimum disk even
+          if you need less</b>, and storage above the maximum moves you to a plan with a larger disk. High availability adds one standby
+          node (2× compute and storage); the smallest plan doesn&rsquo;t support it. Caches use Valkey (Redis-compatible) with the same
+          high-availability rules.
+        </li>
+        <li className={LI}>
+          Serverless containers use App Platform <b>Dedicated</b> instances (dedicated vCPU, autoscaling) — the cheapest plan that meets
+          your specs. The cheaper Shared instances don&rsquo;t guarantee CPU, which wouldn&rsquo;t match the other platforms&rsquo;
+          containers.
+        </li>
+        <li className={LI}>
+          CDN is the <b>Spaces CDN</b> built into Spaces. It has no separate CDN fee and is billed as Spaces transfer: the Spaces
+          subscription ($5/month, 1 TB transfer included) plus per-GB transfer beyond that, with no request fees. With an object storage card
+          in the scenario, the subscription is counted once. Spaces CDN delivers content stored in Spaces buckets.
+        </li>
+        <li className={LI}>Logs use Insights log ingestion (per GB), with per-GB-month retention after the default 30 days. There are no commitment products (apart from GPUs), so 1- and 3-year commitments stay at on-demand prices.</li>
       </ul>
 
       <h2 className={H2}>NCP (NAVER Cloud) comparison basis</h2>

@@ -1,0 +1,99 @@
+{
+  "provider": "do",
+  "region": "us-east",
+  "engine": "Valkey",
+  "nodes": [
+    {
+      "sku": "1-1-8",
+      "memoryGb": 1,
+      "burstable": true,
+      "perHour": 0.020548,
+      "haPerHour": null
+    },
+    {
+      "sku": "1-2-30",
+      "memoryGb": 2,
+      "burstable": true,
+      "perHour": 0.041096,
+      "haPerHour": 0.082192
+    },
+    {
+      "sku": "2-4-80",
+      "memoryGb": 4,
+      "burstable": true,
+      "perHour": 0.082192,
+      "haPerHour": 0.164384
+    },
+    {
+      "sku": "4-8-175",
+      "memoryGb": 8,
+      "burstable": true,
+      "perHour": 0.164384,
+      "haPerHour": 0.328767
+    },
+    {
+      "sku": "6-16-350",
+      "memoryGb": 16,
+      "burstable": true,
+      "perHour": 0.328767,
+      "haPerHour": 0.657534
+    },
+    {
+      "sku": "8-32-700",
+      "memoryGb": 32,
+      "burstable": true,
+      "perHour": 0.657534,
+      "haPerHour": 1.315068
+    },
+    {
+      "sku": "16-64-1000",
+      "memoryGb": 64,
+      "burstable": true,
+      "perHour": 1.315068,
+      "haPerHour": 2.630137
+    },
+    {
+      "sku": "m-2-16-50",
+      "memoryGb": 16,
+      "burstable": false,
+      "perHour": 0.219178,
+      "haPerHour": 0.438356
+    },
+    {
+      "sku": "m-4-32-100",
+      "memoryGb": 32,
+      "burstable": false,
+      "perHour": 0.445205,
+      "haPerHour": 0.890411
+    },
+    {
+      "sku": "m-8-64-200",
+      "memoryGb": 64,
+      "burstable": false,
+      "perHour": 0.890411,
+      "haPerHour": 1.780822
+    },
+    {
+      "sku": "m-16-128-400",
+      "memoryGb": 128,
+      "burstable": false,
+      "perHour": 1.780822,
+      "haPerHour": 3.561644
+    },
+    {
+      "sku": "m-24-192-800",
+      "memoryGb": 192,
+      "burstable": false,
+      "perHour": 2.671233,
+      "haPerHour": 5.342466
+    },
+    {
+      "sku": "m-32-256-1000",
+      "memoryGb": 256,
+      "burstable": false,
+      "perHour": 3.561644,
+      "haPerHour": 7.123288
+    }
+  ],
+  "gbTiers": null
+}

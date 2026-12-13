@@ -1,0 +1,16 @@
+[
+  {
+    "provider": "do",
+    "region": "us-east",
+    "kind": "block-ssd",
+    "pricePerGbMonth": 0.1
+  },
+  {
+    "provider": "do",
+    "region": "us-east",
+    "kind": "object-standard",
+    "pricePerGbMonth": 0.02,
+    "monthlyBase": 5,
+    "includedGb": 250
+  }
+]

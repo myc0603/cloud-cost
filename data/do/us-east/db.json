@@ -1,0 +1,970 @@
+{
+  "provider": "do",
+  "region": "us-east",
+  "engines": {
+    "mysql": {
+      "instances": [
+        {
+          "sku": "1-1-8-dd",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.017808,
+          "haPerHour": null,
+          "minStorageGb": 10,
+          "maxStorageGb": 30
+        },
+        {
+          "sku": "1-2-30-dd",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.032877,
+          "haPerHour": 0.065753,
+          "minStorageGb": 30,
+          "maxStorageGb": 60
+        },
+        {
+          "sku": "2-4-80-dd",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.065753,
+          "haPerHour": 0.131507,
+          "minStorageGb": 60,
+          "maxStorageGb": 120
+        },
+        {
+          "sku": "4-8-175-dd",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.126027,
+          "haPerHour": 0.252055,
+          "minStorageGb": 140,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "6-16-350-dd",
+          "vcpu": 6,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.249315,
+          "haPerHour": 0.49863,
+          "minStorageGb": 290,
+          "maxStorageGb": 580
+        },
+        {
+          "sku": "intel-1-1-35-dd",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.021918,
+          "haPerHour": null,
+          "minStorageGb": 25,
+          "maxStorageGb": 125
+        },
+        {
+          "sku": "intel-1-2-70-dd",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.041096,
+          "haPerHour": 0.082192,
+          "minStorageGb": 50,
+          "maxStorageGb": 250
+        },
+        {
+          "sku": "intel-2-4-120-dd",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.087671,
+          "haPerHour": 0.175342,
+          "minStorageGb": 100,
+          "maxStorageGb": 500
+        },
+        {
+          "sku": "intel-2-8-160-dd",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.121918,
+          "haPerHour": 0.243836,
+          "minStorageGb": 125,
+          "maxStorageGb": 625
+        },
+        {
+          "sku": "intel-4-8-240-dd",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.175342,
+          "haPerHour": 0.350685,
+          "minStorageGb": 200,
+          "maxStorageGb": 1000
+        },
+        {
+          "sku": "intel-4-16-320-dd",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.243836,
+          "haPerHour": 0.487671,
+          "minStorageGb": 250,
+          "maxStorageGb": 1250
+        },
+        {
+          "sku": "intel-8-32-640-dd",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": true,
+          "perHour": 0.487671,
+          "haPerHour": 0.975342,
+          "minStorageGb": 500,
+          "maxStorageGb": 2500
+        },
+        {
+          "sku": "intel-16-64-1280-dd",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": true,
+          "perHour": 0.975342,
+          "haPerHour": 1.950685,
+          "minStorageGb": 1000,
+          "maxStorageGb": 5000
+        },
+        {
+          "sku": "amd-1-1-25-dd",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.020548,
+          "haPerHour": null,
+          "minStorageGb": 20,
+          "maxStorageGb": 100
+        },
+        {
+          "sku": "amd-1-2-50-dd",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.038356,
+          "haPerHour": 0.076712,
+          "minStorageGb": 40,
+          "maxStorageGb": 200
+        },
+        {
+          "sku": "amd-2-4-80-dd",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.082192,
+          "haPerHour": 0.164384,
+          "minStorageGb": 70,
+          "maxStorageGb": 350
+        },
+        {
+          "sku": "amd-2-8-100-dd",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.112329,
+          "haPerHour": 0.224658,
+          "minStorageGb": 90,
+          "maxStorageGb": 450
+        },
+        {
+          "sku": "amd-4-8-160-dd",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.158904,
+          "haPerHour": 0.317808,
+          "minStorageGb": 150,
+          "maxStorageGb": 750
+        },
+        {
+          "sku": "amd-4-16-200-dd",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.221918,
+          "haPerHour": 0.443836,
+          "minStorageGb": 190,
+          "maxStorageGb": 950
+        },
+        {
+          "sku": "amd-8-32-400-dd",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": true,
+          "perHour": 0.443836,
+          "haPerHour": 0.887671,
+          "minStorageGb": 390,
+          "maxStorageGb": 1950
+        },
+        {
+          "sku": "amd-16-64-800-dd",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": true,
+          "perHour": 0.871233,
+          "haPerHour": 1.742466,
+          "minStorageGb": 790,
+          "maxStorageGb": 3950
+        },
+        {
+          "sku": "g-2-8-50-dd",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.146575,
+          "haPerHour": 0.293151,
+          "minStorageGb": 40,
+          "maxStorageGb": 200
+        },
+        {
+          "sku": "g-4-16-100-dd",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.290411,
+          "haPerHour": 0.580822,
+          "minStorageGb": 90,
+          "maxStorageGb": 450
+        },
+        {
+          "sku": "g-8-32-200-dd",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.564384,
+          "haPerHour": 1.128767,
+          "minStorageGb": 190,
+          "maxStorageGb": 950
+        },
+        {
+          "sku": "g-16-64-400-dd",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.126027,
+          "haPerHour": 2.252055,
+          "minStorageGb": 390,
+          "maxStorageGb": 1950
+        },
+        {
+          "sku": "g-32-128-800-dd",
+          "vcpu": 32,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 2.276712,
+          "haPerHour": 4.553425,
+          "minStorageGb": 790,
+          "maxStorageGb": 3950
+        },
+        {
+          "sku": "g-40-160-1000-dd",
+          "vcpu": 40,
+          "ramGb": 160,
+          "burstable": false,
+          "perHour": 2.845205,
+          "haPerHour": 5.690411,
+          "minStorageGb": 990,
+          "maxStorageGb": 4950
+        },
+        {
+          "sku": "g-2-8-60-intel-dd",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.183562,
+          "haPerHour": 0.367123,
+          "minStorageGb": 40,
+          "maxStorageGb": 200
+        },
+        {
+          "sku": "g-4-16-120-intel-dd",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.367123,
+          "haPerHour": 0.734247,
+          "minStorageGb": 100,
+          "maxStorageGb": 500
+        },
+        {
+          "sku": "g-8-32-240-intel-dd",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.734247,
+          "haPerHour": 1.468493,
+          "minStorageGb": 200,
+          "maxStorageGb": 1000
+        },
+        {
+          "sku": "g-16-64-480-intel-dd",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.468493,
+          "haPerHour": 2.936986,
+          "minStorageGb": 390,
+          "maxStorageGb": 1950
+        },
+        {
+          "sku": "g-32-128-960-intel-dd",
+          "vcpu": 32,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 2.936986,
+          "haPerHour": 5.873973,
+          "minStorageGb": 600,
+          "maxStorageGb": 3000
+        },
+        {
+          "sku": "g-48-192-1440-intel-dd",
+          "vcpu": 48,
+          "ramGb": 192,
+          "burstable": false,
+          "perHour": 4.405479,
+          "haPerHour": 8.810959,
+          "minStorageGb": 1000,
+          "maxStorageGb": 5000
+        },
+        {
+          "sku": "so-2-16-450-dd",
+          "vcpu": 2,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.208219,
+          "haPerHour": 0.416438,
+          "minStorageGb": 300,
+          "maxStorageGb": 1500
+        },
+        {
+          "sku": "so-4-32-900-dd",
+          "vcpu": 4,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.413699,
+          "haPerHour": 0.827397,
+          "minStorageGb": 600,
+          "maxStorageGb": 3000
+        },
+        {
+          "sku": "so-8-64-1760-dd",
+          "vcpu": 8,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 0.835616,
+          "haPerHour": 1.671233,
+          "minStorageGb": 1200,
+          "maxStorageGb": 6000
+        },
+        {
+          "sku": "so-16-128-3520-dd",
+          "vcpu": 16,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 1.668493,
+          "haPerHour": 3.336986,
+          "minStorageGb": 2400,
+          "maxStorageGb": 7160
+        },
+        {
+          "sku": "so-24-192-5270-dd",
+          "vcpu": 24,
+          "ramGb": 192,
+          "burstable": false,
+          "perHour": 2.50411,
+          "haPerHour": 5.008219,
+          "minStorageGb": 3600,
+          "maxStorageGb": 7160
+        },
+        {
+          "sku": "so-32-256-7030-dd",
+          "vcpu": 32,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 3.323288,
+          "haPerHour": 6.646575,
+          "minStorageGb": 4800,
+          "maxStorageGb": 7160
+        },
+        {
+          "sku": "so-48-256-7030-dd",
+          "vcpu": 48,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 4.208219,
+          "haPerHour": 8.416438,
+          "minStorageGb": 4800,
+          "maxStorageGb": 7160
+        },
+        {
+          "sku": "so-48-384-9600-dd",
+          "vcpu": 48,
+          "ramGb": 384,
+          "burstable": false,
+          "perHour": 5.106849,
+          "haPerHour": 10.213699,
+          "minStorageGb": 9600,
+          "maxStorageGb": 20480
+        },
+        {
+          "sku": "so-2-16-450-intel-dd",
+          "vcpu": 2,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.260274,
+          "haPerHour": 0.520548,
+          "minStorageGb": 300,
+          "maxStorageGb": 1500
+        },
+        {
+          "sku": "so-4-32-900-intel-dd",
+          "vcpu": 4,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.520548,
+          "haPerHour": 1.041096,
+          "minStorageGb": 600,
+          "maxStorageGb": 3000
+        },
+        {
+          "sku": "so-8-64-1800-intel-dd",
+          "vcpu": 8,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.041096,
+          "haPerHour": 2.082192,
+          "minStorageGb": 1200,
+          "maxStorageGb": 6000
+        },
+        {
+          "sku": "so-16-128-3600-intel-dd",
+          "vcpu": 16,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 2.082192,
+          "haPerHour": 4.164384,
+          "minStorageGb": 2400,
+          "maxStorageGb": 7168
+        },
+        {
+          "sku": "so-24-192-5400-intel-dd",
+          "vcpu": 24,
+          "ramGb": 192,
+          "burstable": false,
+          "perHour": 3.123288,
+          "haPerHour": 6.246575,
+          "minStorageGb": 4800,
+          "maxStorageGb": 7168
+        },
+        {
+          "sku": "so-32-256-7200-intel-dd",
+          "vcpu": 32,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 4.164384,
+          "haPerHour": 8.328767,
+          "minStorageGb": 7020,
+          "maxStorageGb": 7168
+        }
+      ],
+      "custom": null,
+      "storageGbMonth": 0.215,
+      "haStorageGbMonth": 0.43
+    },
+    "postgres": {
+      "instances": [
+        {
+          "sku": "1-1-8-dd",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.017808,
+          "haPerHour": null,
+          "minStorageGb": 10,
+          "maxStorageGb": 30
+        },
+        {
+          "sku": "1-2-30-dd",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.032877,
+          "haPerHour": 0.065753,
+          "minStorageGb": 30,
+          "maxStorageGb": 60
+        },
+        {
+          "sku": "2-4-80-dd",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.065753,
+          "haPerHour": 0.131507,
+          "minStorageGb": 60,
+          "maxStorageGb": 120
+        },
+        {
+          "sku": "4-8-175-dd",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.126027,
+          "haPerHour": 0.252055,
+          "minStorageGb": 140,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "6-16-350-dd",
+          "vcpu": 6,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.249315,
+          "haPerHour": 0.49863,
+          "minStorageGb": 290,
+          "maxStorageGb": 580
+        },
+        {
+          "sku": "intel-1-1-35-dd",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.021918,
+          "haPerHour": null,
+          "minStorageGb": 20,
+          "maxStorageGb": 100
+        },
+        {
+          "sku": "intel-1-2-70-dd",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.041096,
+          "haPerHour": 0.082192,
+          "minStorageGb": 50,
+          "maxStorageGb": 250
+        },
+        {
+          "sku": "intel-2-4-120-dd",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.087671,
+          "haPerHour": 0.175342,
+          "minStorageGb": 80,
+          "maxStorageGb": 400
+        },
+        {
+          "sku": "intel-2-8-160-dd",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.121918,
+          "haPerHour": 0.243836,
+          "minStorageGb": 100,
+          "maxStorageGb": 500
+        },
+        {
+          "sku": "intel-4-8-240-dd",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.175342,
+          "haPerHour": 0.350685,
+          "minStorageGb": 160,
+          "maxStorageGb": 800
+        },
+        {
+          "sku": "intel-4-16-320-dd",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.243836,
+          "haPerHour": 0.487671,
+          "minStorageGb": 200,
+          "maxStorageGb": 1000
+        },
+        {
+          "sku": "intel-8-32-640-dd",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": true,
+          "perHour": 0.487671,
+          "haPerHour": 0.975342,
+          "minStorageGb": 400,
+          "maxStorageGb": 2000
+        },
+        {
+          "sku": "intel-16-64-1280-dd",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": true,
+          "perHour": 0.975342,
+          "haPerHour": 1.950685,
+          "minStorageGb": 800,
+          "maxStorageGb": 4000
+        },
+        {
+          "sku": "amd-1-1-25-dd",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.020548,
+          "haPerHour": null,
+          "minStorageGb": 15,
+          "maxStorageGb": 75
+        },
+        {
+          "sku": "amd-1-2-50-dd",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.038356,
+          "haPerHour": 0.076712,
+          "minStorageGb": 40,
+          "maxStorageGb": 200
+        },
+        {
+          "sku": "amd-2-4-80-dd",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.082192,
+          "haPerHour": 0.164384,
+          "minStorageGb": 60,
+          "maxStorageGb": 300
+        },
+        {
+          "sku": "amd-2-8-100-dd",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.112329,
+          "haPerHour": 0.224658,
+          "minStorageGb": 80,
+          "maxStorageGb": 400
+        },
+        {
+          "sku": "amd-4-8-160-dd",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.158904,
+          "haPerHour": 0.317808,
+          "minStorageGb": 140,
+          "maxStorageGb": 700
+        },
+        {
+          "sku": "amd-4-16-200-dd",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.221918,
+          "haPerHour": 0.443836,
+          "minStorageGb": 170,
+          "maxStorageGb": 850
+        },
+        {
+          "sku": "amd-8-32-400-dd",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": true,
+          "perHour": 0.443836,
+          "haPerHour": 0.887671,
+          "minStorageGb": 340,
+          "maxStorageGb": 1700
+        },
+        {
+          "sku": "amd-16-64-800-dd",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": true,
+          "perHour": 0.871233,
+          "haPerHour": 1.742466,
+          "minStorageGb": 680,
+          "maxStorageGb": 3400
+        },
+        {
+          "sku": "g-2-8-50-dd",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.146575,
+          "haPerHour": 0.293151,
+          "minStorageGb": 30,
+          "maxStorageGb": 150
+        },
+        {
+          "sku": "g-4-16-100-dd",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.290411,
+          "haPerHour": 0.580822,
+          "minStorageGb": 70,
+          "maxStorageGb": 350
+        },
+        {
+          "sku": "g-8-32-200-dd",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.564384,
+          "haPerHour": 1.128767,
+          "minStorageGb": 160,
+          "maxStorageGb": 800
+        },
+        {
+          "sku": "g-16-64-400-dd",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.126027,
+          "haPerHour": 2.252055,
+          "minStorageGb": 360,
+          "maxStorageGb": 1800
+        },
+        {
+          "sku": "g-32-128-800-dd",
+          "vcpu": 32,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 2.276712,
+          "haPerHour": 4.553425,
+          "minStorageGb": 760,
+          "maxStorageGb": 3800
+        },
+        {
+          "sku": "g-40-160-1000-dd",
+          "vcpu": 40,
+          "ramGb": 160,
+          "burstable": false,
+          "perHour": 2.845205,
+          "haPerHour": 5.690411,
+          "minStorageGb": 960,
+          "maxStorageGb": 4800
+        },
+        {
+          "sku": "g-2-8-60-intel-dd",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.183562,
+          "haPerHour": null,
+          "minStorageGb": 40,
+          "maxStorageGb": 200
+        },
+        {
+          "sku": "g-4-16-120-intel-dd",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.367123,
+          "haPerHour": null,
+          "minStorageGb": 80,
+          "maxStorageGb": 400
+        },
+        {
+          "sku": "g-8-32-240-intel-dd",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.734247,
+          "haPerHour": null,
+          "minStorageGb": 160,
+          "maxStorageGb": 800
+        },
+        {
+          "sku": "g-16-64-480-intel-dd",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.468493,
+          "haPerHour": null,
+          "minStorageGb": 360,
+          "maxStorageGb": 1800
+        },
+        {
+          "sku": "g-32-128-960-intel-dd",
+          "vcpu": 32,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 2.936986,
+          "haPerHour": null,
+          "minStorageGb": 600,
+          "maxStorageGb": 3000
+        },
+        {
+          "sku": "g-48-192-1440-intel-dd",
+          "vcpu": 48,
+          "ramGb": 192,
+          "burstable": false,
+          "perHour": 4.405479,
+          "haPerHour": null,
+          "minStorageGb": 1000,
+          "maxStorageGb": 5000
+        },
+        {
+          "sku": "so-2-16-450-dd",
+          "vcpu": 2,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.208219,
+          "haPerHour": 0.416438,
+          "minStorageGb": 300,
+          "maxStorageGb": 1500
+        },
+        {
+          "sku": "so-4-32-900-dd",
+          "vcpu": 4,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.413699,
+          "haPerHour": 0.827397,
+          "minStorageGb": 600,
+          "maxStorageGb": 3000
+        },
+        {
+          "sku": "so-8-64-1760-dd",
+          "vcpu": 8,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 0.835616,
+          "haPerHour": 1.671233,
+          "minStorageGb": 1200,
+          "maxStorageGb": 6000
+        },
+        {
+          "sku": "so-16-128-3520-dd",
+          "vcpu": 16,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 1.668493,
+          "haPerHour": 3.336986,
+          "minStorageGb": 2400,
+          "maxStorageGb": 12000
+        },
+        {
+          "sku": "so-24-192-5270-dd",
+          "vcpu": 24,
+          "ramGb": 192,
+          "burstable": false,
+          "perHour": 2.50411,
+          "haPerHour": 5.008219,
+          "minStorageGb": 3600,
+          "maxStorageGb": 15360
+        },
+        {
+          "sku": "so-32-256-7030-dd",
+          "vcpu": 32,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 3.323288,
+          "haPerHour": 6.646575,
+          "minStorageGb": 4800,
+          "maxStorageGb": 15360
+        },
+        {
+          "sku": "so-48-256-7030-dd",
+          "vcpu": 48,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 4.208219,
+          "haPerHour": 8.416438,
+          "minStorageGb": 4800,
+          "maxStorageGb": 15360
+        },
+        {
+          "sku": "so-48-384-9600-dd",
+          "vcpu": 48,
+          "ramGb": 384,
+          "burstable": false,
+          "perHour": 5.106849,
+          "haPerHour": 10.213699,
+          "minStorageGb": 9600,
+          "maxStorageGb": 30720
+        },
+        {
+          "sku": "so-48-384-8000-dd",
+          "vcpu": 48,
+          "ramGb": 384,
+          "burstable": false,
+          "perHour": 5.106849,
+          "haPerHour": 10.213699,
+          "minStorageGb": 8000,
+          "maxStorageGb": 30720
+        },
+        {
+          "sku": "so-2-16-450-intel-dd",
+          "vcpu": 2,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.260274,
+          "haPerHour": null,
+          "minStorageGb": 300,
+          "maxStorageGb": 1500
+        },
+        {
+          "sku": "so-4-32-900-intel-dd",
+          "vcpu": 4,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.520548,
+          "haPerHour": null,
+          "minStorageGb": 600,
+          "maxStorageGb": 3000
+        },
+        {
+          "sku": "so-8-64-1800-intel-dd",
+          "vcpu": 8,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.041096,
+          "haPerHour": null,
+          "minStorageGb": 1200,
+          "maxStorageGb": 6000
+        },
+        {
+          "sku": "so-16-128-3600-intel-dd",
+          "vcpu": 16,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 2.082192,
+          "haPerHour": null,
+          "minStorageGb": 2400,
+          "maxStorageGb": 12000
+        },
+        {
+          "sku": "so-24-192-5400-intel-dd",
+          "vcpu": 24,
+          "ramGb": 192,
+          "burstable": false,
+          "perHour": 3.123288,
+          "haPerHour": null,
+          "minStorageGb": 4800,
+          "maxStorageGb": 15360
+        },
+        {
+          "sku": "so-32-256-7200-intel-dd",
+          "vcpu": 32,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 4.164384,
+          "haPerHour": null,
+          "minStorageGb": 7020,
+          "maxStorageGb": 15360
+        }
+      ],
+      "custom": null,
+      "storageGbMonth": 0.215,
+      "haStorageGbMonth": 0.43
+    }
+  }
+}

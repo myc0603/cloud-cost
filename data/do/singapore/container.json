@@ -1,0 +1,61 @@
+{
+  "provider": "do",
+  "region": "singapore",
+  "rates": {},
+  "plans": [
+    {
+      "sku": "apps-d-1vcpu-0.5gb",
+      "vcpu": 1,
+      "ramGb": 0.5,
+      "perHour": 0.039726
+    },
+    {
+      "sku": "apps-d-1vcpu-1gb",
+      "vcpu": 1,
+      "ramGb": 1,
+      "perHour": 0.046575
+    },
+    {
+      "sku": "apps-d-1vcpu-2gb",
+      "vcpu": 1,
+      "ramGb": 2,
+      "perHour": 0.053425
+    },
+    {
+      "sku": "apps-d-1vcpu-4gb",
+      "vcpu": 1,
+      "ramGb": 4,
+      "perHour": 0.067123
+    },
+    {
+      "sku": "apps-d-2vcpu-4gb",
+      "vcpu": 2,
+      "ramGb": 4,
+      "perHour": 0.106849
+    },
+    {
+      "sku": "apps-d-2vcpu-8gb",
+      "vcpu": 2,
+      "ramGb": 8,
+      "perHour": 0.134247
+    },
+    {
+      "sku": "apps-d-4vcpu-8gb",
+      "vcpu": 4,
+      "ramGb": 8,
+      "perHour": 0.213699
+    },
+    {
+      "sku": "apps-d-4vcpu-16gb",
+      "vcpu": 4,
+      "ramGb": 16,
+      "perHour": 0.268493
+    },
+    {
+      "sku": "apps-d-8vcpu-32gb",
+      "vcpu": 8,
+      "ramGb": 32,
+      "perHour": 0.536986
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "provider": "do",
+  "region": "us-west",
+  "gbTiers": [
+    {
+      "upTo": 1024,
+      "price": 0
+    },
+    {
+      "upTo": null,
+      "price": 0.01
+    }
+  ],
+  "requestTiers": [
+    {
+      "upTo": null,
+      "price": 0
+    }
+  ],
+  "monthlyBase": 5,
+  "fillPerGb": 0,
+  "plans": [],
+  "baseSharedWithObject": true
+}

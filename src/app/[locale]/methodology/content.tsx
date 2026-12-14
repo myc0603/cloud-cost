@@ -10,8 +10,9 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
     <>
       <h2 className={H2}>데이터 출처</h2>
       <p className={P}>
-        가격은 각 클라우드의 공식 가격 API에서 자동 수집합니다. API에 없는 일부 값(Azure·GCP 인스턴스 스펙, CloudFront 정액 요금제,
-        Cloud SQL·Memorystore·Cloud Run 약정 할인율, Cloud CDN 캐시 채움 단가 등)은 공식 문서값을 확인 날짜와 함께 코드에 기록해 씁니다.
+        가격은 각 클라우드의 공식 가격 API나 공식 요금 페이지가 불러오는 가격 데이터에서 자동 수집합니다. 그 데이터에 없는 일부 값(Azure·GCP
+        인스턴스 스펙, CloudFront 정액 요금제, Cloud SQL·Memorystore·Cloud Run 약정 할인율, Cloud CDN 캐시 채움 단가, Vultr 정액 부가 상품
+        등)은 공식 문서값을 확인 날짜와 함께 코드에 기록해 씁니다.
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>AWS — Price List Bulk API (리전별 오퍼 파일)</li>
@@ -20,7 +21,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>OCI — 가격 목록 API (전 품목, 리전과 무관한 단일가)</li>
         <li className={LI}>DigitalOcean — 공식 요금 페이지가 쓰는 가격 데이터 (리전과 무관한 단일가) + 공식 리전별 제공 현황</li>
         <li className={LI}>Akamai(Linode) — 공개 가격 API (리전 예외가 포함)</li>
-        <li className={LI}>Vultr — 공식 API(VM은 공개, DB·스토리지·트래픽 단가는 API 키) + API에 없는 정액 상품은 공식 요금 페이지 값</li>
+        <li className={LI}>Vultr — 공식 API + API에 없는 정액 상품은 공식 요금 페이지 값</li>
         <li className={LI}>NCP(네이버 클라우드) — 공식 요금 계산기가 쓰는 요금 API (원화, 리전별)</li>
         <li className={LI}>삼성 SCP — 공식 요금 페이지가 쓰는 요금 데이터 파일 (원화)</li>
         <li className={LI}>NHN Cloud — 공식 요금 페이지가 서비스별로 불러오는 요금표 (원화, 리전별)</li>
@@ -35,26 +36,74 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         막기 위한 안전장치입니다. 화면의 &ldquo;가격 기준&rdquo; 날짜가 마지막 정상 수집 시각입니다.
       </p>
 
-      <h2 className={H2}>견적 계산 방식</h2>
+      <h2 className={H2}>공통 원칙 (모든 플랫폼)</h2>
       <ul className="mt-2 list-disc pl-5">
-        <li className={LI}>월 비용 = 시간당 가격 × <b>730시간</b> (3사 계산기 공통 관례)</li>
         <li className={LI}>
-          VM 자동 매칭: 요구 vCPU·RAM을 <b>모두 만족하는 인스턴스 중 최저가</b>를 선택합니다 (동가면
-          vCPU가 작은 것). 선택된 인스턴스는 항상 견적 화면에 표시합니다 — 어떤 근거로 비교했는지
-          숨기지 않습니다. 조건을 만족하는 다른 인스턴스로 직접 바꿀 수도 있고, 바꾼 선택은 공유 링크에 함께 저장됩니다.
+          월 비용 = 시간당 가격 × <b>730시간</b> (주요 클라우드 계산기 공통 관례). 월 요금이 따로 있는 상품은 한 달 내내 쓰는 기준이라 월
+          요금으로 계산합니다(월 상한이 있는 DigitalOcean·Linode·Vultr는 <b>월 요금 ÷ 730</b>, NCP·KT는 월 요금제).
         </li>
-        <li className={LI}>버스트 인스턴스(AWS t계열, Azure B계열, GCP E2 공유 코어)는 옵션으로 포함/제외할 수 있습니다.</li>
-        <li className={LI}>스토리지 = 용량 × GB·월 단가, 트래픽 = 무료 구간을 반영한 구간별 누적 계산.</li>
+        <li className={LI}>
+          자동 매칭: 요구 vCPU·RAM을 <b>모두 만족하는 인스턴스 중 최저가</b>를 선택합니다 (동가면 vCPU가 작은 것). 선택된 인스턴스는 항상
+          견적 화면에 표시합니다 — 어떤 근거로 비교했는지 숨기지 않습니다. 조건을 만족하는 다른 인스턴스로 직접 바꿀 수도 있고, 바꾼
+          선택은 공유 링크에 함께 저장됩니다.
+        </li>
+        <li className={LI}>
+          <b>버스트 인스턴스</b>: CPU 크레딧 방식(AWS t계열, Azure B계열, GCP E2 공유 코어)과 CPU 성능이 보장되지 않는 공유 vCPU
+          플랜(DigitalOcean Basic, Linode Shared, Vultr Cloud Compute)을 버스트로 분류합니다. 옵션으로 포함/제외할 수 있고, Kubernetes 워커
+          노드는 옵션과 관계없이 제외합니다(꾸준히 부하가 걸리는 노드엔 맞지 않음).
+        </li>
+        <li className={LI}>
+          <b>x86과 ARM</b>(AWS Graviton, Azure Dpsv6·Epsv6, GCP T2A·C4A, OCI A1)을 기본으로 함께 비교합니다. ARM은 대개 저렴하지만 앱 호환성
+          확인이 필요해 결과에 배지로 표시하며, 아키텍처 토글로 x86 또는 ARM만 볼 수 있습니다.
+        </li>
+        <li className={LI}>
+          <b>부트 디스크</b>: 다른 플랫폼은 디스크를 블록 스토리지 카드로 따로 넣으므로, 디스크가 서버 요금에 묶인 상품은 원칙적으로
+          뺐습니다(NCP 2세대, NHN u2). 묶이지 않은 대안이 없는 DigitalOcean·Linode·Vultr(VX1 제외)는 <b>부트 디스크가 포함된 가격</b>
+          그대로 쓰니, 같은 디스크를 블록 스토리지로 두 번 넣지 않도록 유의하세요.
+        </li>
+        <li className={LI}>
+          스토리지 = 용량 × GB·월 단가, 트래픽 = 무료 구간을 반영한 구간별 누적 계산. VM 플랜마다 무료 트래픽이 붙는 플랫폼(DigitalOcean·
+          Linode·Vultr·KT)은 포함량이 <b>계정 전체로 합산</b>되므로, 매칭된 VM·K8s 노드의 포함량 × 대수를 빼고 넘는 분량만 계산합니다.
+        </li>
+        <li className={LI}>Kubernetes 컨트롤 플레인은 제공되는 경우 <b>SLA가 있는 티어</b>끼리 비교합니다(무료 티어는 대개 SLA가 없음).</li>
+        <li className={LI}>
+          AWS·Azure·GCP는 결과 위쪽에, 나머지 플랫폼은 아래에 따로 보여줍니다. 플랫폼이 제공하지 않는 구성 요소는 견적 줄에{' '}
+          <b>미제공</b>으로 표시하고 총액은 나머지 항목의 합계로 보여주며, 이 경우 <b>최저가 비교에서 제외</b>합니다 — 빠진 항목 때문에 싸
+          보이는 것을 막기 위해서입니다. 리전에 데이터센터가 없거나 요금이 공개되지 않은 플랫폼은 &ldquo;이 리전 미제공&rdquo;으로
+          표시합니다.
+        </li>
+        <li className={LI}>
+          <b>약정</b>(요금 기준: 1년·3년 약정)은 각 플랫폼의 인스턴스 고정형 약정 기준이며(플랫폼별 내용은 아래), 약정가 기준으로 최저가
+          인스턴스를 다시 찾습니다. 약정은 컴퓨트(VM·K8s 노드·DB·캐시·컨테이너)에만 적용되고 스토리지·트래픽·CDN·로그·LB·NAT·K8s 컨트롤
+          플레인은 정가입니다. 약정 상품이 없는 플랫폼·SKU는 정가로 계산하고 &ldquo;약정가 없음&rdquo;으로 표시합니다 — OCI(계정 단위 연간
+          크레딧만 있음), DigitalOcean(GPU 제외), Linode, Vultr, NCP, NHN(공개 상품 없음, 고객센터 문의).
+        </li>
+        <li className={LI}>
+          <b>무료 사용량</b>: 계정당 한 번 주어지는 상시 무료분(CloudFront 종량제 월 1TB, Container Apps·Cloud Run 월 무료분, GKE 월
+          크레딧, AKS Free 티어, Vultr 무료 트래픽 크레딧 등)은 반영하지 않습니다. 실제 계정에선 다른 서비스가 이미 쓰고 있을 수 있어 구성
+          하나만 놓고 빼면 실제보다 싸게 나오기 때문입니다. 단, 요금표 자체에 들어 있는 트래픽 무료 구간과, 배포마다 고르는 정식
+          요금제(CloudFront Free 요금제)는 반영합니다.
+        </li>
+        <li className={LI}>
+          원화 요금 플랫폼(NCP·SCP·NHN·KT)은 수집 시점 환율로 달러로 바꿔 저장하고, 원화로 볼 때는 같은 환율로 되돌리므로 각 사의 원화 금액
+          그대로 표시됩니다.
+        </li>
+        <li className={LI}>캐시 용량을 따로 공개하지 않는 플랫폼(Linode·Vultr·SCP)은 노드 메모리를 캐시 용량으로 봅니다(추정 — 실제로 쓸 수 있는 양은 조금 작음).</li>
       </ul>
 
-      <h2 className={H2}>비교 기준 (공정성을 위한 통일)</h2>
+      <h2 className={H2}>AWS·Azure·GCP 비교 기준</h2>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}><b>Linux 온디맨드 정가</b>(기본, 약정가는 아래), 공유 테넌시, 현세대 인스턴스만.</li>
-        <li className={LI}><b>x86과 ARM</b>(AWS Graviton, Azure Dpsv6·Epsv6, GCP T2A·C4A)을 기본으로 함께 비교합니다. ARM은 대개 저렴하지만 앱 호환성 확인이 필요해 결과에 배지로 표시하며, 아키텍처 토글로 x86 또는 ARM만 볼 수 있습니다.</li>
         <li className={LI}>블록 스토리지는 3사의 <b>범용 SSD</b>끼리: AWS gp3 · GCP Balanced PD · Azure Premium SSD v2 (기본 성능 제공분 기준).</li>
+        <li className={LI}>오브젝트 스토리지는 표준 티어 첫 구간(50TB 이하) 단가.</li>
         <li className={LI}>
-          Kubernetes는 <b>SLA가 있는 표준 티어</b> 컨트롤 플레인끼리: EKS 기본 · AKS Standard · GKE Regional. 워커 노드는 일반 VM과
-          같은 방식으로 매칭하되, 버스트 옵션과 관계없이 버스트 인스턴스는 제외합니다(꾸준히 부하가 걸리는 노드엔 CPU 크레딧 방식이 맞지 않음). AKS Free 티어(SLA 없음, 컨트롤 플레인 무료)와 GKE 결제 계정당 월 크레딧(클러스터 1개분)은 반영하지 않습니다.
+          아웃바운드 트래픽은 3사 모두 <b>인터넷 라우팅 기준</b>으로 통일: GCP Standard 네트워크 티어,
+          Azure Routing Preference: Internet, AWS 기본. (GCP Premium 티어는 목적지별 요금이라 단일
+          비교가 불가능합니다.)
+        </li>
+        <li className={LI}>
+          Kubernetes는 <b>표준 티어</b> 컨트롤 플레인끼리: EKS 기본 · AKS Standard · GKE Regional. 워커 노드는 일반 VM과 같은 방식으로
+          매칭합니다. AKS Free 티어(SLA 없음, 컨트롤 플레인 무료)와 GKE 결제 계정당 월 크레딧(클러스터 1개분)은 반영하지 않습니다.
         </li>
         <li className={LI}>
           로드밸런서는 <b>L7(HTTP)</b>끼리: AWS ALB · Azure Application Gateway Standard v2 · GCP 리전 외부 애플리케이션 LB. 시간당 고정비 +
@@ -73,11 +122,9 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>
           캐시는 Redis 호환 관리형 캐시끼리 요구 메모리 이상인 최저가로 계산합니다: AWS ElastiCache는 <b>Valkey</b> 엔진 기준(Redis 호환,
           Redis OSS 엔진보다 약 20% 저렴한 AWS 기본 엔진), Azure는 <b>Azure Managed Redis</b>(기존 Azure Cache for Redis는 2028년 퇴역 예정),
-          GCP는 Memorystore for Redis(용량 GB당 요금, 용량 구간별 단가)입니다.
-        </li>
-        <li className={LI}>
-          캐시 이중화는 AWS 복제 노드 1개 추가, GCP Standard 등급 요금입니다. Azure Managed Redis는 가격 API가 노드 1개 요금만 제공해,
-          가격 페이지의 &quot;1노드 / 2노드(이중화)&quot; 구분에 따라 <b>2배로 추정</b>했습니다.
+          GCP는 Memorystore for Redis(용량 GB당 요금, 용량 구간별 단가)입니다. 이중화는 AWS 복제 노드 1개 추가, GCP Standard 등급
+          요금이며, Azure Managed Redis는 가격 API가 노드 1개 요금만 제공해 가격 페이지의 &quot;1노드 / 2노드(이중화)&quot; 구분에 따라{' '}
+          <b>2배로 추정</b>했습니다.
         </li>
         <li className={LI}>
           서버리스 컨테이너는 AWS <b>ECS Fargate</b> · Azure <b>Container Apps</b>(Consumption) · GCP <b>Cloud Run</b>(CPU 상시 할당)을
@@ -102,60 +149,40 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           포함하지 않습니다.
         </li>
         <li className={LI}>
-          <b>약정 할인</b>(요금 기준: 1년·3년 약정)은 3사 모두 <b>인스턴스 고정형 + 선결제 없음</b> 기준입니다: AWS EC2 Instance Savings
-          Plans(Standard RI와 같은 요율)·RDS/ElastiCache 예약 인스턴스, Azure 예약(월납·선납 총액 동일), GCP 리소스 기반 약정 사용
-          할인(CUD, 월납). 더 유연한 상품(AWS Compute Savings Plans·Azure Savings Plan)은 할인 폭이 작아 쓰지 않습니다. 단, 서버리스
-          컨테이너는 고정형 약정이 없어 각 사의 유일한 약정(Fargate Compute Savings Plans·Container Apps Savings Plan·Cloud Run 유연
-          CUD 1년 28%·3년 46%)을 적용합니다. 약정가 기준으로
-          최저가 인스턴스를 다시 찾으며, 약정 상품이 없는 SKU는 정가로 계산하고 &quot;약정가 없음&quot;으로 표시합니다.
+          <b>약정</b>은 3사 모두 <b>인스턴스 고정형 + 선결제 없음</b> 기준입니다: AWS EC2 Instance Savings Plans(Standard RI와 같은
+          요율)·RDS/ElastiCache 예약 인스턴스, Azure 예약(월납·선납 총액 동일), GCP 리소스 기반 약정 사용 할인(CUD, 월납). 더 유연한
+          상품(AWS Compute Savings Plans·Azure Savings Plan)은 할인 폭이 작아 쓰지 않습니다. 단, 서버리스 컨테이너는 고정형 약정이 없어 각
+          사의 유일한 약정(Fargate Compute Savings Plans·Container Apps Savings Plan·Cloud Run 유연 CUD 1년 28%·3년 46%)을 적용합니다.
         </li>
         <li className={LI}>
-          약정은 VM·K8s 노드·DB·캐시·컨테이너 컴퓨트에만 적용되고 스토리지·트래픽·CDN·로그·LB·NAT·K8s 컨트롤 플레인은 정가입니다. RDS 3년처럼 선결제 없음
-          상품이 없으면 부분 선결제액을 기간 시간으로 나눠 시간당에 더합니다. GCP Cloud SQL(1년 25%·3년 52%)과 Memorystore(1년 20%·3년
-          40%, 5GB 이상)는 지출 기반 약정이라 가격 API에 약정가가 없어 공식 문서의 할인율을 씁니다. Azure DB 이중화의 약정가는 대기 서버
-          vCore까지 예약한다고 보고 2배로 계산합니다.
-        </li>
-        <li className={LI}>
-          <b>무료 사용량</b>: 계정당 한 번 주어지는 상시 무료분(CloudFront 종량제 월 1TB, Container Apps·Cloud Run 월 무료분, GKE 월
-          크레딧, AKS Free 티어 등)은 반영하지 않습니다. 실제 계정에선 다른 서비스가 이미 쓰고 있을 수 있어 구성 하나만 놓고 빼면 실제보다
-          싸게 나오기 때문입니다. 단, 요금표 자체에 들어 있는 트래픽 무료 구간과, 배포마다 고르는 정식 요금제(CloudFront Free 요금제)는
-          반영합니다.
+          RDS 3년처럼 선결제 없음 상품이 없으면 부분 선결제액을 기간 시간으로 나눠 시간당에 더합니다. GCP Cloud SQL(1년 25%·3년 52%)과
+          Memorystore(1년 20%·3년 40%, 5GB 이상)는 지출 기반 약정이라 가격 API에 약정가가 없어 공식 문서의 할인율을 씁니다. Azure DB 이중화의
+          약정가는 대기 서버 vCore까지 예약한다고 보고 2배로 계산합니다.
         </li>
         <li className={LI}>
           GCP N1·N2·N2D·C2는 한 달 내내 쓰면 <b>지속 사용 할인</b>(최대 20~30%)이 자동으로 붙지만 정가 견적에는 반영하지 않습니다.
           해당 인스턴스가 선택되면 결과에 표시합니다. 기본 매칭되는 E2 등 신형 시리즈는 대상이 아닙니다.
         </li>
         <li className={LI}>공인 IP 주소 시간 요금(3사 모두 시간당 약 $0.005)은 포함하지 않습니다.</li>
-        <li className={LI}>오브젝트 스토리지는 표준 티어 첫 구간(50TB 이하) 단가.</li>
-        <li className={LI}>
-          아웃바운드 트래픽은 3사 모두 <b>인터넷 라우팅 기준</b>으로 통일: GCP Standard 네트워크 티어,
-          Azure Routing Preference: Internet, AWS 기본. (GCP Premium 티어는 목적지별 요금이라 단일
-          비교가 불가능합니다.)
-        </li>
       </ul>
 
       <h2 className={H2}>OCI 비교 기준</h2>
       <p className={P}>
-        OCI는 대표 3사 아래에 따로 보여줍니다. OCI가 제공하지 않는 구성 요소는 견적 줄에 <b>미제공</b>으로 표시하고 총액은 나머지 항목의
-        합계로 보여주며, 이 경우 <b>최저가 비교에서 제외</b>합니다 — 빠진 항목 때문에 싸 보이는 것을 막기 위해서입니다.
+        요금은 리전과 무관하게 같고, 리전별 차이는 트래픽 요금뿐입니다. CDN은 OCI 자체 상품이 없어 미제공입니다.
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
           VM은 크기를 자유롭게 고르는 <b>Flex 셰이프</b>(E4·E5·Standard3, ARM은 A1)를 대표 사이즈(vCPU × vCPU당 메모리 1·2·4·8·16GB)로
           펼쳐 비교합니다. OCI 단위인 OCPU는 x86에서 vCPU 2개, A1에서 vCPU 1개로 환산합니다. 신형 E6·A2·A4는 리전별 제공 여부를 공개
-          자료로 확인할 수 없어 뺐습니다. OCI 요금은 리전과 무관하게 같고, 리전별 차이는 트래픽 요금뿐입니다.
+          자료로 확인할 수 없어 뺐습니다.
         </li>
         <li className={LI}>
-          <b>버스트 셰이프 미수록</b>: OCI에도 기준 사용률(12.5%·50%)을 정해 그만큼 싸게 쓰는 버스트 옵션이 있지만, AWS·Azure·GCP의 CPU
-          크레딧 방식과 구조가 달라 지금 비교 방식에 넣지 않았습니다. &ldquo;버스트 인스턴스 포함&rdquo; 옵션은 OCI 결과에 영향이 없고, CPU를
-          가끔만 쓰는 서버라면 OCI에서 실제로는 더 싸게 쓸 수 있습니다.
-        </li>
-        <li className={LI}>
-          <b>약정 없음</b>: OCI는 리소스별 약정 상품이 없어(계정 단위 연간 크레딧만 있음) 1·3년 약정 기준에서도 정가로 계산하고
-          &ldquo;약정가 없음&rdquo;으로 표시합니다.
+          <b>버스트 셰이프 미수록</b>: OCI에도 기준 사용률(12.5%·50%)을 정해 그만큼 싸게 쓰는 버스트 옵션이 있지만, CPU 크레딧 방식과
+          구조가 달라 지금 비교 방식에 넣지 않았습니다. &ldquo;버스트 인스턴스 포함&rdquo; 옵션은 OCI 결과에 영향이 없고, CPU를 가끔만
+          쓰는 서버라면 OCI에서 실제로는 더 싸게 쓸 수 있습니다.
         </li>
         <li className={LI}>블록 스토리지는 Balanced 성능(GB당 10 VPU), 오브젝트는 Standard. 트래픽은 월 10TB까지 무료이고 이후 아시아 $0.025·북미/유럽 $0.0085/GB입니다.</li>
-        <li className={LI}>Kubernetes는 SLA가 있는 OKE Enhanced 클러스터(시간당 $0.10). 무료인 Basic 클러스터는 SLA가 없어 쓰지 않습니다.</li>
+        <li className={LI}>Kubernetes는 OKE Enhanced 클러스터(시간당 $0.10). 무료인 Basic 클러스터는 SLA가 없어 쓰지 않습니다.</li>
         <li className={LI}>
           로드밸런서는 Flexible Load Balancer(시간당 기본료 + 대역폭 Mbps당). 최소 대역폭 10Mbps를 시간당에 넣고, 처리 GB를 한 달 평균
           대역폭으로 환산합니다. 실제로는 설정한 최대 대역폭으로 과금되므로 트래픽이 몰리는 시간이 있으면 실제보다 낮게 나옵니다.
@@ -175,7 +202,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           서버리스 컨테이너는 Container Instances(같은 셰이프의 Compute 요금 그대로, OCPU 단위로 올림)입니다. 오토스케일·HTTPS 인그레스가
           없어 다른 3사 상품보다 기능이 적지만 OCI의 유일한 서버리스 컨테이너라 비교 대상으로 씁니다.
         </li>
-        <li className={LI}>CDN은 OCI 자체 상품이 없어 미제공입니다. 로그는 OCI Logging(수집 무료, 저장 GB·월)이며 보관은 최대 180일이라 365·730일은 미제공입니다.</li>
+        <li className={LI}>로그는 OCI Logging(수집 무료, 저장 GB·월)이며 보관은 최대 180일이라 365·730일은 미제공입니다.</li>
       </ul>
 
       <h2 className={H2}>DigitalOcean 비교 기준</h2>
@@ -185,20 +212,12 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          VM은 Droplet 전 계열입니다. 월 상한(672시간)이 있어 한 달 내내 쓰면 월 요금이므로 <b>월 요금 ÷ 730</b>으로 계산합니다(상한이 없는 v5는
-          시간 요금 그대로, 미국 서부에만 있음). <b>부트 디스크가 포함된 가격</b>입니다 — 다른 플랫폼은 디스크를 블록 스토리지 카드로 따로
-          넣으니 같은 디스크를 두 번 세지 않도록 유의하세요. ARM은 없습니다.
+          VM은 Droplet 전 계열입니다. 월 상한은 672시간이고, 상한이 없는 v5는 시간 요금 그대로입니다(미국 서부에만 있음). ARM은 없습니다.
+          Basic(공유 vCPU)은 버스트로 분류하며, DB·캐시의 Basic 플랜도 같습니다.
         </li>
+        <li className={LI}>트래픽 초과분은 $0.01/GB이며, App Platform의 별도 전송 허용량은 넣지 않습니다.</li>
         <li className={LI}>
-          <b>Basic(공유 vCPU)은 버스트로 분류</b>합니다. CPU 크레딧 방식은 아니지만 CPU 성능이 보장되지 않아서입니다. 기본 화면에는 포함되고,
-          &ldquo;버스트 인스턴스 포함&rdquo;을 끄거나 Kubernetes 노드를 계산할 때는 빠집니다. DB·캐시의 Basic 플랜도 같습니다.
-        </li>
-        <li className={LI}>
-          트래픽은 Droplet·Kubernetes 노드마다 플랜에 포함된 무료량이 있고 <b>계정 전체로 합산</b>되므로, 매칭된 VM·노드의 포함량 × 대수를
-          무료로 빼고 넘는 분량만 $0.01/GB로 계산합니다. App Platform의 별도 전송 허용량은 넣지 않습니다.
-        </li>
-        <li className={LI}>
-          블록 스토리지는 Volume($0.10/GB), 오브젝트는 Spaces(월 $5에 250GB 포함, 넘는 용량 GB당). Kubernetes는 SLA가 있는 <b>HA 컨트롤
+          블록 스토리지는 Volume($0.10/GB), 오브젝트는 Spaces(월 $5에 250GB 포함, 넘는 용량 GB당). Kubernetes는 <b>HA 컨트롤
           플레인</b>(월 $40)으로 계산합니다(기본 컨트롤 플레인은 무료). 로드밸런서는 노드당 월 요금이고 처리량 요금이 없습니다. NAT
           게이트웨이는 월 $40에 100GB가 포함되고 넘는 분량은 GB당 요금입니다.
         </li>
@@ -212,59 +231,51 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           더 싼 Shared 인스턴스는 CPU가 보장되지 않아 다른 플랫폼의 컨테이너와 조건이 달라 쓰지 않습니다.
         </li>
         <li className={LI}>
-          CDN은 Spaces에 포함된 <b>Spaces CDN</b>입니다. 별도 CDN 요금이 없고 Spaces 전송량으로 과금되므로, Spaces 구독(월 $5, 1TB 전송
-          포함) + 넘는 전송량 GB당으로 계산하고 요청 요금은 없습니다. 오브젝트 카드가 있으면 구독료를 한 번만 셉니다. Spaces CDN은 Spaces
-          버킷의 콘텐츠를 전송하는 기능입니다.
+          CDN은 Spaces 버킷의 콘텐츠를 전송하는 <b>Spaces CDN</b>입니다. 별도 CDN 요금 없이 Spaces 전송량으로 과금되므로, Spaces 구독(월
+          $5, 1TB 전송 포함) + 넘는 전송량 GB당으로 계산하고 요청 요금은 없습니다. 오브젝트 카드가 있으면 구독료를 한 번만 셉니다.
         </li>
-        <li className={LI}>로그는 Insights 로그 수집(GB당)이며 기본 30일 보관 이후 GB·월 보관 요금이 붙습니다. 약정 상품은 없어(GPU 제외) 1·3년 약정 기준에서도 정가입니다.</li>
+        <li className={LI}>로그는 Insights 로그 수집(GB당)이며 기본 30일 보관 이후 GB·월 보관 요금이 붙습니다.</li>
       </ul>
 
       <h2 className={H2}>Akamai(Linode) 비교 기준</h2>
       <p className={P}>
         서울에는 데이터센터가 없어 미제공입니다. 도쿄 Tokyo 3, 싱가포르 Singapore 2, 미국 동부 Washington 2(워싱턴 DC), 미국 서부 Seattle,
-        프랑크푸르트 Frankfurt 2, 런던 London 2로 비교합니다. 가격은 공개 API로 받고, 이 6개 리전은 기본 가격이 같습니다. NAT 게이트웨이·CDN·로그·서버리스
-        컨테이너는 셀프서브 상품이 없어 미제공입니다.
+        프랑크푸르트 Frankfurt 2, 런던 London 2로 비교하며, 이 6개 리전은 기본 가격이 같습니다. NAT 게이트웨이·CDN·로그·서버리스 컨테이너는
+        셀프서브 상품이 없어 미제공입니다.
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          VM은 Shared(Nanode·Linode), Dedicated(G6·G7·G8), High Memory입니다. 월 상한이 있어 <b>월 요금 ÷ 730</b>으로 계산하고, 상한이 없는
-          G8은 시간 요금 그대로입니다. <b>부트 디스크가 포함된 가격</b>입니다. <b>Shared는 버스트로 분류</b>합니다(CPU 성능 비보장). High Memory는 전용 CPU입니다.
+          VM은 Shared(Nanode·Linode), Dedicated(G6·G7·G8), High Memory입니다. 상한이 없는 G8은 시간 요금 그대로입니다. Shared는 버스트로
+          분류하고, High Memory는 전용 CPU입니다.
         </li>
         <li className={LI}>
-          트래픽은 플랜마다 포함된 무료량(G8은 없음)과 오브젝트 스토리지가 보태는 1TB가 <b>계정 전체로 합산</b>되므로, 매칭된 VM·노드의 포함량 × 대수(+ 오브젝트
-          카드가 있으면 1TB)를 빼고 넘는 분량만 GB당 $0.005로 계산합니다.
+          트래픽 포함량은 G8에는 없고, 오브젝트 스토리지가 있으면 1TB가 더해집니다. 넘는 분량은 GB당 $0.005입니다.
         </li>
         <li className={LI}>
-          블록 스토리지는 Volume($0.10/GB), 오브젝트는 월 $5에 250GB 포함(요금 페이지 문구, 2026-12-14 확인) + 넘는 용량 GB당. Kubernetes는 SLA가 있는{' '}
+          블록 스토리지는 Volume($0.10/GB), 오브젝트는 월 $5에 250GB 포함(요금 페이지 문구, 2026-12-14 확인) + 넘는 용량 GB당. Kubernetes는{' '}
           <b>HA 컨트롤 플레인</b>(월 $60)으로 계산합니다(기본 컨트롤 플레인은 무료·SLA 없음). 로드밸런서는 NodeBalancer 월 요금이고 처리량 요금이 없습니다.
         </li>
         <li className={LI}>
           관리형 DB는 MySQL·PostgreSQL이고 <b>스토리지는 플랜 디스크에 포함</b>돼 별도 요금이 없습니다. 넣은 스토리지가 플랜 디스크보다 크면 디스크가 큰 플랜으로
-          올라갑니다. 이중화는 공식 고가용성 정의인 <b>3노드 클러스터</b>(약 3배)입니다. 캐시는 관리형 Valkey이며 노드 메모리를 캐시 용량으로 봅니다(추정 — 공개된
-          가용 메모리 값 없음). 캐시 이중화는 노드 2개입니다.
+          올라갑니다. 이중화는 공식 고가용성 정의인 <b>3노드 클러스터</b>(약 3배)입니다. 캐시는 관리형 Valkey이며 이중화는 노드 2개입니다.
         </li>
-        <li className={LI}>약정 상품이 없어 1·3년 약정 기준에서도 정가입니다.</li>
       </ul>
 
       <h2 className={H2}>Vultr 비교 기준</h2>
       <p className={P}>
         7개 리전을 모두 제공합니다(서울 icn, 도쿄 nrt, 싱가포르 sgp, 미국 동부 ewr(뉴저지), 미국 서부 sea(시애틀), 프랑크푸르트 fra, 런던 lhr). VM·DB·캐시·블록·오브젝트
         가격과 트래픽 초과 단가는 공식 API에서 받고, API에 요금표가 없는 로드밸런서·Kubernetes·NAT·CDN은 공식 요금 페이지 값(2026-12-14 확인)을 씁니다.
-        로그·서버리스 컨테이너는 상품이 없어 미제공입니다(Audit Logs는 계정 활동 기록용이라 다른 상품).
+        로그·서버리스 컨테이너는 상품이 없어 미제공이고(Audit Logs는 계정 활동 기록용이라 다른 상품), 서울·프랑크푸르트는 오브젝트 스토리지가 없어 미제공입니다.
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          VM은 Cloud Compute(Regular·High Frequency·High Performance), Optimized Cloud, VX1입니다. 월 상한이 있는 플랜은 <b>월 요금 ÷ 730</b>, VX1은 시간 요금
-          그대로입니다. Cloud Compute는 공유 vCPU라 <b>버스트로 분류</b>합니다(요금 페이지 표현도 &ldquo;Burstable vCPU&rdquo;). VX1을 뺀 플랜은 부트 디스크가 포함된
-          가격이고, VX1은 부트 디스크를 블록 스토리지로 따로 씁니다.
-        </li>
-        <li className={LI}>
-          트래픽은 플랜 포함량을 <b>계정 전체로 합산</b>해 빼고 넘는 분량만 GB당 계산합니다. 계정에 주는 무료 트래픽 크레딧은 계정당 무료분이라 넣지 않습니다.
+          VM은 Cloud Compute(Regular·High Frequency·High Performance), Optimized Cloud, VX1입니다. VX1은 시간 요금 그대로이고 부트 디스크를
+          블록 스토리지로 따로 씁니다. Cloud Compute는 공유 vCPU라 버스트로 분류합니다(요금 페이지 표현도 &ldquo;Burstable vCPU&rdquo;).
         </li>
         <li className={LI}>
           블록 스토리지는 gp3 기본 성능(3,000 IOPS)에 가까운 <b>Performance 등급</b>(3,200 IOPS)이고, 이 등급이 없는 서울·프랑크푸르트는 한 단계 낮은 Premium
           등급(1,500 IOPS)으로 계산합니다. 오브젝트 스토리지는 리전에서 가장 싼 등급(싱가포르·미국 동부 Standard, 도쿄·미국 서부·런던 Performance)이며 기본료에
-          1TB 저장이 포함됩니다. <b>서울·프랑크푸르트는 오브젝트 스토리지가 없어 미제공</b>입니다.
+          1TB 저장이 포함됩니다.
         </li>
         <li className={LI}>
           로드밸런서(월 $10)·NAT 게이트웨이(시간당 $0.03)·CDN(월 $10)은 요금 페이지의 정액 부가 상품이라 처리량 요금 없이 계산합니다. <b>CDN은 &ldquo;월 $10부터&rdquo;로만
@@ -272,22 +283,19 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           없어 다른 플랫폼처럼 SLA 티어로 맞추지 못했습니다.
         </li>
         <li className={LI}>
-          관리형 DB(MySQL·PostgreSQL)는 1노드 플랜이고 <b>스토리지는 플랜 디스크에 포함</b>됩니다. 이중화는 같은 사양의 2노드 플랜입니다. 캐시는 관리형 Valkey이며
-          노드 메모리를 캐시 용량으로 봅니다(추정). 약정 상품은 없습니다.
+          관리형 DB(MySQL·PostgreSQL)는 1노드 플랜이고 <b>스토리지는 플랜 디스크에 포함</b>됩니다. 이중화는 같은 사양의 2노드 플랜입니다. 캐시는 관리형 Valkey입니다.
         </li>
       </ul>
 
       <h2 className={H2}>NCP(네이버 클라우드) 비교 기준</h2>
+      <p className={P}>
+        서울·도쿄·싱가포르를 제공합니다. 미국·유럽 리전은 VPC 서버 요금이 공개돼 있지 않아 미제공입니다. 서버리스 컨테이너는 해당 상품이 없어
+        미제공입니다(Cloud Functions는 함수형이라 다른 종류).
+      </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          가격은 NCP 공식 요금 계산기가 쓰는 요금 API에서 받습니다(문서화되지 않은 경로라 막히면 공식 List Price API로 옮길 예정). 원화
-          요금을 수집 시점 환율로 달러로 바꿔 저장하고, 원화로 볼 때는 같은 환율로 되돌리므로 NCP 원화 금액 그대로 표시됩니다.
-        </li>
-        <li className={LI}>제공 리전은 서울·도쿄·싱가포르입니다. 미국·유럽 리전은 VPC 서버 요금이 공개돼 있지 않아 &ldquo;이 리전 미제공&rdquo;으로 표시합니다.</li>
-        <li className={LI}>
-          VM은 3세대 일반 서버(Standard·High CPU·High Memory·CPU 타입, Intel·AMD)입니다. 한 달 내내 쓰는 기준이라, 시간 요금 × 730보다
-          약 2% 싼 <b>월 요금</b>으로 계산합니다. 2세대는 기본 디스크 50GB가 서버 요금에 포함돼 있어, Micro는 계정당 1대라 뺐습니다. ARM·버스트
-          서버는 없습니다.
+          VM은 3세대 일반 서버(Standard·High CPU·High Memory·CPU 타입, Intel·AMD)이고, 월 요금은 시간 요금 × 730보다 약 2% 쌉니다. 2세대(기본
+          디스크 50GB가 서버 요금에 포함)와 Micro(계정당 1대 한정)는 뺐습니다. ARM·버스트 서버는 없습니다.
         </li>
         <li className={LI}>블록 스토리지는 SSD(GB당 시간 0.16원), 오브젝트는 Object Storage(GB·월 28원, 서울 기준). 트래픽은 월 20GB 무료이고 이후 구간 요금입니다.</li>
         <li className={LI}>Kubernetes는 NKS 클러스터 요금(시간당 100원), 로드밸런서는 애플리케이션 로드밸런서 Small(시간당 26원 + 처리 GB당 9원, 규칙 5개까지 무료), NAT는 시간당 56원 + 처리 GB당 60원입니다.</li>
@@ -301,16 +309,15 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           로그는 Cloud Log Analytics의 Standard(수집 무료, 보관 GB·월 800원)와 Premium(수집 GB당 500원, 보관 무료) 중 싼 쪽입니다. 요금제마다
           하루 수집량(20GB/100GB)과 보관량(100GB/1TB) 한도가 있어, 둘 다 넘으면 미제공으로 표시합니다.
         </li>
-        <li className={LI}>서버리스 컨테이너는 NCP에 해당 상품이 없어 미제공입니다(Cloud Functions는 함수형이라 다른 종류). 약정 상품도 공개돼 있지 않아 1·3년 기준에서도 정가입니다.</li>
       </ul>
 
       <h2 className={H2}>삼성 SCP(Samsung Cloud Platform) 비교 기준</h2>
+      <p className={P}>
+        서울(KR-WEST)만 제공합니다. 요금 데이터가 한국 리전만 있어 다른 리전은 미제공입니다. 서버리스 컨테이너는 해당 상품이 없어
+        미제공입니다(Cloud Functions는 함수형). SCP가 함께 공개하는 달러 요금은 고정 환율(약 1,150원)로 계산돼 있어, 그대로 쓰면 원화로 볼 때
+        실제보다 비싸게 나오므로 원화 요금을 씁니다.
+      </p>
       <ul className="mt-2 list-disc pl-5">
-        <li className={LI}>
-          가격은 공식 요금 페이지가 쓰는 요금 데이터 파일에서 받습니다. 원화 요금을 수집 시점 환율로 달러로 바꿔 저장합니다 — SCP가 함께
-          공개하는 달러 요금은 고정 환율(약 1,150원)로 계산돼 있어, 그대로 쓰면 원화로 볼 때 실제보다 비싸게 나오기 때문입니다.
-        </li>
-        <li className={LI}>제공 리전은 서울(KR-WEST)입니다. 요금 데이터가 한국 리전만 있어 다른 리전은 &ldquo;이 리전 미제공&rdquo;으로 표시합니다.</li>
         <li className={LI}>VM은 3세대 일반·대용량 Virtual Server(Intel Granite Rapids), 오픈소스 OS 요금입니다. ARM·버스트 서버는 없습니다.</li>
         <li className={LI}>
           <b>약정</b>은 Planned Compute(인스턴스 타입을 1·3년 약정, 월 요금)를 씁니다 — 3사 고정형 예약과 같은 성격입니다. 시간당 금액을
@@ -322,19 +329,16 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           관리형 DB는 MySQL·PostgreSQL(DBaaS) 3세대 서버 요금입니다. 이중화는 Active-Standby 2대가 각자 스토리지를 갖는 구조라 컴퓨트·스토리지
           2배입니다. DB 데이터 스토리지 요금은 DB 요금표에 없어 Block Storage SSD 요금으로 <b>추정</b>했습니다.
         </li>
-        <li className={LI}>캐시는 CacheStore(Redis 호환) 서버 요금이고, 서버 메모리를 캐시 메모리로 봅니다(실제로 쓸 수 있는 양은 조금 작음). 이중화는 복제 노드 1대(2배).</li>
-        <li className={LI}>CDN은 Global CDN 전송 구간 요금입니다(요청 요금 없음).</li>
-        <li className={LI}>로그는 ServiceWatch 로그(GB당 요금)입니다. 보관 요금은 공개된 요금표에 없어 수집 요금만 계산합니다.</li>
-        <li className={LI}>서버리스 컨테이너는 해당 상품이 없어 미제공입니다(Cloud Functions는 함수형).</li>
+        <li className={LI}>캐시는 CacheStore(Redis 호환) 서버 요금이고, 이중화는 복제 노드 1대(2배).</li>
+        <li className={LI}>CDN은 Global CDN 전송 구간 요금입니다(요청 요금 없음). 로그는 ServiceWatch 로그(GB당 요금)이며, 보관 요금은 공개된 요금표에 없어 수집 요금만 계산합니다.</li>
       </ul>
 
       <h2 className={H2}>NHN Cloud 비교 기준</h2>
+      <p className={P}>
+        서울(판교 KR1)·도쿄(JP1)를 제공합니다. 도쿄는 NKS·NAT Gateway·EasyCache·NCS·RDS for PostgreSQL 요금표가 비어 있어 해당 구성 요소가
+        미제공입니다.
+      </p>
       <ul className="mt-2 list-disc pl-5">
-        <li className={LI}>가격은 공식 요금 페이지가 서비스별로 불러오는 요금표에서 받고, 원화를 수집 시점 환율로 달러로 바꿔 저장합니다(원화 표시는 NHN 금액 그대로).</li>
-        <li className={LI}>
-          제공 리전은 서울(판교 KR1)·도쿄(JP1)입니다. 도쿄는 NKS·NAT Gateway·EasyCache·NCS·RDS for PostgreSQL 요금표가 비어 있어 해당
-          구성 요소를 &ldquo;미제공&rdquo;으로 표시합니다.
-        </li>
         <li className={LI}>
           VM은 Instance 일반 타입(t2·m2·c2·r2·x1, Linux)입니다. 도쿄의 u2(Basic)는 전용 로컬 스토리지가 서버 요금에 묶여 있어 뺐습니다. ARM은
           없고, t2가 버스트형이라는 공개 자료가 없어 버스트로 구분하지 않습니다.
@@ -352,24 +356,23 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           로그는 Log &amp; Crash Search의 Log Search입니다. 수집은 무료이고 보관 기간에 따라 요금제가 정해집니다(Basic 30일 GB·월 800원, Premium
           60~120일 1,600원). 180일 이상은 미제공입니다. API 호출 100만 건 초과 요금은 반영하지 않습니다.
         </li>
-        <li className={LI}>공개된 약정 상품이 없어(고객센터 문의) 1·3년 기준에서도 정가입니다.</li>
       </ul>
 
       <h2 className={H2}>KT Cloud 비교 기준</h2>
+      <p className={P}>
+        서울만 제공합니다. NAT·로그 수집은 공개 요금이 없고, 캐시(DBaaS for Cache)는 오픈 베타 무료 기간이라 정식 요금이 없으며, 서버리스
+        컨테이너는 상품이 없어 모두 미제공입니다.
+      </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          가격은 공식 상품 페이지가 불러오는 상품별 요금 문서(표)에서 받고, 원화를 수집 시점 환율로 달러로 바꿔 저장합니다. 요금 문서는 사람이
-          작성한 표라 형식이 바뀌면 수집이 멈추고 기존 데이터가 유지됩니다.
-        </li>
-        <li className={LI}>
-          서울만 제공하며, Managed KS 워커 노드와 DBaaS가 D1 플랫폼(DX-M1 존) 기준이라 VM도 D1 요금으로 맞췄습니다. VM은 표준·High Memory
-          서버이고, 한 달 내내 쓰는 기준이라 월 요금으로 계산합니다. ARM·버스트 서버는 없습니다.
+          Managed KS 워커 노드와 DBaaS가 D1 플랫폼(DX-M1 존) 기준이라 VM도 D1 요금으로 맞췄습니다. VM은 표준·High Memory 서버이고, ARM·버스트
+          서버는 없습니다.
         </li>
         <li className={LI}><b>약정</b>은 온라인 VM 약정 할인율(1년 15%·3년 25%)을 VM과 K8s 노드에 적용합니다. DB는 약정 대상이 아니라 정가입니다.</li>
         <li className={LI}>블록 스토리지는 서버용 SSD DISK(10GB당 월 1,400원), 오브젝트는 Standard(GB·월 30원)입니다.</li>
         <li className={LI}>
-          트래픽은 <b>서버 1대마다 무료량</b>이 붙습니다(메모리 16GB 미만 512GB, 이상 1TB, 계정 합산). 시나리오의 VM 대수와 K8s 노드 수(요구 메모리
-          기준)로 무료량을 합산하고, 넘는 양은 90·80·70원/GB 구간 요금입니다. 같은 페이지의 예시 문장은 무료량을 다르게 적고 있어 요금표 값을 따랐습니다.
+          트래픽 무료량은 <b>서버 1대마다</b> 메모리 16GB 미만 512GB, 이상 1TB입니다(K8s 노드는 요구 메모리 기준). 넘는 양은 90·80·70원/GB
+          구간 요금입니다. 같은 페이지의 예시 문장은 무료량을 다르게 적고 있어 요금표 값을 따랐습니다.
         </li>
         <li className={LI}>Kubernetes는 Managed KS 클러스터(월 70,000원), 로드밸런서는 시간당 42원 + 처리 GB당 20원입니다.</li>
         <li className={LI}>
@@ -378,7 +381,6 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           노드 수는 공개돼 있지 않아 3대로 <b>추정</b>했습니다.
         </li>
         <li className={LI}>CDN은 CDN Standard(전송 구간 + 요청 1만 건당 10원)입니다.</li>
-        <li className={LI}>NAT·로그 수집은 공개 요금이 없고, 캐시(DBaaS for Cache)는 오픈 베타 무료 기간이라 정식 요금이 없으며, 서버리스 컨테이너는 상품이 없어 모두 미제공으로 표시합니다.</li>
       </ul>
 
       <h2 className={H2}>한계 — 이 견적이 말해주지 않는 것</h2>
@@ -408,9 +410,10 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
     <>
       <h2 className={H2}>Data sources</h2>
       <p className={P}>
-        Prices are collected automatically from each cloud&rsquo;s official pricing API. A few values the APIs don&rsquo;t provide
-        (Azure and GCP instance specs, CloudFront flat-rate plans, Cloud SQL / Memorystore / Cloud Run commitment discount rates, Cloud
-        CDN cache fill rates, etc.) come from the official docs and are recorded in code with the date they were checked.
+        Prices are collected automatically from each cloud&rsquo;s official pricing API or the price data its official pricing pages
+        load. A few values that data doesn&rsquo;t provide (Azure and GCP instance specs, CloudFront flat-rate plans, Cloud SQL /
+        Memorystore / Cloud Run commitment discount rates, Cloud CDN cache fill rates, Vultr flat-rate add-ons, etc.) come from the
+        official docs and are recorded in code with the date they were checked.
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>AWS — Price List Bulk API (per-region offer files)</li>
@@ -419,7 +422,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         <li className={LI}>OCI — price list API (every product; one price for all regions)</li>
         <li className={LI}>DigitalOcean — the pricing data behind its official pricing pages (one price for all regions), plus its official regional availability data</li>
         <li className={LI}>Akamai (Linode) — public pricing API (including regional price exceptions)</li>
-        <li className={LI}>Vultr — official API (VMs public; databases, storage and transfer rates with an API key), plus official pricing-page values for flat-rate products the API doesn&rsquo;t list</li>
+        <li className={LI}>Vultr — official API, plus official pricing-page values for flat-rate products the API doesn&rsquo;t list</li>
         <li className={LI}>NCP (NAVER Cloud) — the pricing API behind the official cost calculator (KRW, per region)</li>
         <li className={LI}>Samsung SCP — the price data files behind the official pricing page (KRW)</li>
         <li className={LI}>NHN Cloud — the per-service price tables loaded by the official pricing page (KRW, per region)</li>
@@ -435,28 +438,79 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         date on screen is the last healthy collection.
       </p>
 
-      <h2 className={H2}>How estimates are computed</h2>
+      <h2 className={H2}>Common principles (all platforms)</h2>
       <ul className="mt-2 list-disc pl-5">
-        <li className={LI}>Monthly cost = hourly price × <b>730 hours</b> (the convention shared by all three official calculators)</li>
         <li className={LI}>
-          VM auto-matching: we pick the <b>cheapest instance that satisfies both</b> the requested vCPU
-          and RAM (ties go to fewer vCPUs). The selected instance is always shown in the estimate — we
-          never hide what the comparison is based on. You can also switch to any other instance that meets
-          the specs, and your choice is saved in the share link.
+          Monthly cost = hourly price × <b>730 hours</b> (the convention shared by the major cloud calculators). Products with a
+          separate monthly price use it, since we assume a full month (DigitalOcean, Linode and Vultr cap plans at a monthly price, so we
+          use <b>monthly price ÷ 730</b>; NCP and KT have monthly rates).
         </li>
-        <li className={LI}>Burstable instances (AWS t-series, Azure B-series, GCP E2 shared-core) can be included or excluded as an option.</li>
-        <li className={LI}>Storage = capacity × GB-month rate; traffic = cumulative tiered calculation with free allowances applied.</li>
+        <li className={LI}>
+          Auto-matching: we pick the <b>cheapest instance that satisfies both</b> the requested vCPU and RAM (ties go to fewer vCPUs).
+          The selected instance is always shown in the estimate — we never hide what the comparison is based on. You can also switch to
+          any other instance that meets the specs, and your choice is saved in the share link.
+        </li>
+        <li className={LI}>
+          <b>Burstable instances</b>: CPU-credit instances (AWS t-series, Azure B-series, GCP E2 shared-core) and shared-vCPU plans
+          without guaranteed CPU performance (DigitalOcean Basic, Linode Shared, Vultr Cloud Compute) count as burstable. They can be
+          included or excluded as an option; Kubernetes worker nodes always exclude them (CPU credits don&rsquo;t suit nodes under
+          sustained load).
+        </li>
+        <li className={LI}>
+          <b>x86 and ARM</b> (AWS Graviton, Azure Dpsv6·Epsv6, GCP T2A·C4A, OCI A1) are compared together by default. ARM is usually
+          cheaper but needs app compatibility, so it is marked with a badge, and the architecture toggle lets you limit results to x86 or ARM.
+        </li>
+        <li className={LI}>
+          <b>Boot disks</b>: other platforms add disks through the block storage card, so products that bundle a disk into the server
+          price are generally left out (NCP 2nd generation, NHN u2). DigitalOcean, Linode and Vultr (except VX1) have no unbundled
+          alternative, so their prices <b>include a boot disk</b> — avoid adding the same disk again as block storage.
+        </li>
+        <li className={LI}>
+          Storage = capacity × GB-month rate; traffic = cumulative tiered calculation with free allowances applied. Where each VM plan
+          includes free transfer (DigitalOcean, Linode, Vultr, KT), the allowance is <b>pooled across the account</b>: we subtract the
+          matched VMs&rsquo; and K8s nodes&rsquo; allowance × count and charge only the rest.
+        </li>
+        <li className={LI}>Kubernetes control planes are compared on their <b>SLA-backed tier</b> where one exists (free tiers usually have no SLA).</li>
+        <li className={LI}>
+          AWS, Azure and GCP are shown at the top of the results, other platforms separately below. Components a platform doesn&rsquo;t
+          offer are marked <b>not offered</b> on their line, the total sums the remaining items, and the platform is then{' '}
+          <b>left out of the cheapest comparison</b> — so missing items can&rsquo;t make it look cheaper. Platforms with no datacenter or
+          no published prices in a region show &ldquo;not offered in this region&rdquo;.
+        </li>
+        <li className={LI}>
+          <b>Commitments</b> (Pricing: 1-year or 3-year commitment) use each platform&rsquo;s instance-specific commitment (details per
+          platform below), and the cheapest instance is re-matched at commitment prices. Commitments apply only to compute (VM, K8s node,
+          DB, cache, container); storage, traffic, CDN, logs, load balancers, NAT and K8s control planes stay on-demand. Platforms and SKUs
+          without a commitment offer are priced on-demand and marked &ldquo;no commitment price&rdquo; — OCI (account-level annual
+          credits only), DigitalOcean (apart from GPUs), Linode, Vultr, NCP, NHN (none published; contact sales).
+        </li>
+        <li className={LI}>
+          <b>Free usage</b>: per-account always-free allowances (CloudFront pay-as-you-go 1 TB/month, Container Apps and Cloud Run monthly
+          grants, the GKE monthly credit, the AKS Free tier, Vultr&rsquo;s free transfer credit, etc.) are not applied — a real account
+          may already be using them for other services, so subtracting them for one setup would understate the cost. Free tiers built
+          into the rate tables (traffic) and standalone plans you pick per deployment (the CloudFront Free plan) are included.
+        </li>
+        <li className={LI}>
+          KRW-priced platforms (NCP, SCP, NHN, KT) are converted to USD at the collection-day exchange rate, and the same rate converts
+          them back, so KRW figures match each provider&rsquo;s own prices.
+        </li>
+        <li className={LI}>Platforms that don&rsquo;t publish usable cache capacity (Linode, Vultr, SCP) count node memory as cache capacity (an estimate — usable memory is a little lower).</li>
       </ul>
 
-      <h2 className={H2}>Comparison basis (unified for fairness)</h2>
+      <h2 className={H2}>AWS · Azure · GCP comparison basis</h2>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}><b>Linux on-demand list prices</b> (by default — commitment prices below), shared tenancy, current-generation instances only.</li>
-        <li className={LI}><b>x86 and ARM</b> (AWS Graviton, Azure Dpsv6·Epsv6, GCP T2A·C4A) are compared together by default. ARM is usually cheaper but needs app compatibility, so it is marked with a badge, and the architecture toggle lets you limit results to x86 or ARM.</li>
         <li className={LI}>Block storage compares the three general-purpose SSDs: AWS gp3 · GCP Balanced PD · Azure Premium SSD v2 (baseline performance included in the price).</li>
+        <li className={LI}>Object storage uses the standard tier, first pricing band (up to 50TB).</li>
         <li className={LI}>
-          Kubernetes compares <b>SLA-backed standard-tier</b> control planes: EKS standard · AKS Standard · GKE Regional. Worker nodes
-          are matched the same way as regular VMs, except that burstable instances are always excluded regardless of the burstable option (CPU credits don't suit nodes under sustained load). The AKS Free tier (no SLA, free control plane) and GKE&apos;s monthly per-billing-account
-          credit (one cluster) are not applied.
+          Outbound traffic is unified on <b>internet routing</b> across all three: GCP Standard network
+          tier, Azure Routing Preference: Internet, AWS default. (GCP&rsquo;s Premium tier prices depend
+          on the destination, so a single comparison is not possible.)
+        </li>
+        <li className={LI}>
+          Kubernetes compares <b>standard-tier</b> control planes: EKS standard · AKS Standard · GKE Regional. Worker nodes are matched
+          the same way as regular VMs. The AKS Free tier (no SLA, free control plane) and GKE&apos;s monthly per-billing-account credit
+          (one cluster) are not applied.
         </li>
         <li className={LI}>
           Load balancers compare <b>L7 (HTTP)</b> offerings: AWS ALB · Azure Application Gateway Standard v2 · GCP regional external
@@ -476,11 +530,9 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           Caches compare Redis-compatible managed caches, picking the cheapest option with at least the requested memory: AWS ElastiCache
           with the <b>Valkey</b> engine (Redis-compatible and about 20% cheaper than the Redis OSS engine — AWS&apos;s default), Azure
           <b> Azure Managed Redis</b> (the older Azure Cache for Redis is retiring in 2028), and GCP Memorystore for Redis (priced per GB
-          with capacity-tier rates).
-        </li>
-        <li className={LI}>
-          Cache high availability means one extra replica node on AWS and the Standard tier on GCP. For Azure Managed Redis the pricing
-          API only lists the single-node price, so we <b>estimate HA at 2×</b> based on the pricing page&apos;s one-node / two-node (HA) split.
+          with capacity-tier rates). High availability means one extra replica node on AWS and the Standard tier on GCP. For Azure Managed
+          Redis the pricing API only lists the single-node price, so we <b>estimate HA at 2×</b> based on the pricing page&apos;s one-node
+          / two-node (HA) split.
         </li>
         <li className={LI}>
           Serverless containers compare AWS <b>ECS Fargate</b> · Azure <b>Container Apps</b> (Consumption) · GCP <b>Cloud Run</b> (CPU
@@ -505,27 +557,18 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           and vended logs (VPC flow logs, etc.) are not included.
         </li>
         <li className={LI}>
-          <b>Commitment discounts</b> (Pricing: 1-year or 3-year commitment) use <b>instance-specific commitments with no upfront
-          payment</b> on all three: AWS EC2 Instance Savings Plans (same rates as Standard RIs) and RDS/ElastiCache reserved instances,
-          Azure reservations (monthly and upfront totals are equal), and GCP resource-based committed use discounts (CUDs, billed
-          monthly). More flexible plans (AWS Compute Savings Plans, Azure savings plan) give smaller discounts and are not used, except
-          for serverless containers, which have no instance-specific commitments — there we use each provider&apos;s only option
-          (Fargate Compute Savings Plans, Container Apps savings plan, Cloud Run flexible CUDs at 28% / 46%). The
-          cheapest instance is re-matched at commitment prices; SKUs without a commitment offer are priced on-demand and marked
-          &quot;no commitment price&quot;.
+          <b>Commitments</b> use <b>instance-specific commitments with no upfront payment</b> on all three: AWS EC2 Instance Savings
+          Plans (same rates as Standard RIs) and RDS/ElastiCache reserved instances, Azure reservations (monthly and upfront totals are
+          equal), and GCP resource-based committed use discounts (CUDs, billed monthly). More flexible plans (AWS Compute Savings Plans,
+          Azure savings plan) give smaller discounts and are not used, except for serverless containers, which have no
+          instance-specific commitments — there we use each provider&apos;s only option (Fargate Compute Savings Plans, Container Apps
+          savings plan, Cloud Run flexible CUDs at 28% / 46%).
         </li>
         <li className={LI}>
-          Commitments apply only to VM, K8s node, DB, cache and container compute; storage, traffic, CDN, logs, load balancers, NAT and K8s control planes
-          stay on-demand. Where no no-upfront option exists (some 3-year RDS terms), the partial upfront payment is spread over the
-          term&apos;s hours. GCP Cloud SQL (25% for 1 year, 52% for 3 years) and Memorystore (20% / 40%, instances of 5 GB or more) use
-          spend-based commitments with no commitment prices in the pricing API, so we apply the discount rates from the official docs.
-          Azure DB high-availability commitment prices assume the standby&apos;s vCores are reserved too (2×).
-        </li>
-        <li className={LI}>
-          <b>Free usage</b>: per-account always-free allowances (CloudFront pay-as-you-go 1 TB/month, Container Apps and Cloud Run monthly
-          grants, the GKE monthly credit, the AKS Free tier, etc.) are not applied — a real account may already be using them for other
-          services, so subtracting them for one setup would understate the cost. Free tiers built into the rate tables (traffic) and
-          standalone plans you pick per deployment (the CloudFront Free plan) are included.
+          Where no no-upfront option exists (some 3-year RDS terms), the partial upfront payment is spread over the term&apos;s hours.
+          GCP Cloud SQL (25% for 1 year, 52% for 3 years) and Memorystore (20% / 40%, instances of 5 GB or more) use spend-based
+          commitments with no commitment prices in the pricing API, so we apply the discount rates from the official docs. Azure DB
+          high-availability commitment prices assume the standby&apos;s vCores are reserved too (2×).
         </li>
         <li className={LI}>
           GCP N1, N2, N2D and C2 automatically get a <b>sustained use discount</b> (up to 20–30%) when run for the whole month, but
@@ -533,36 +576,22 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           (the usual default match) are not eligible.
         </li>
         <li className={LI}>Public IP address hourly fees (about $0.005/hour on all three) are not included.</li>
-        <li className={LI}>Object storage uses the standard tier, first pricing band (up to 50TB).</li>
-        <li className={LI}>
-          Outbound traffic is unified on <b>internet routing</b> across all three: GCP Standard network
-          tier, Azure Routing Preference: Internet, AWS default. (GCP&rsquo;s Premium tier prices depend
-          on the destination, so a single comparison is not possible.)
-        </li>
       </ul>
 
       <h2 className={H2}>OCI comparison basis</h2>
       <p className={P}>
-        OCI is shown separately below the three main clouds. Components OCI doesn&rsquo;t offer are marked <b>not offered</b> on their
-        line, the total sums the remaining items, and the platform is then <b>left out of the cheapest comparison</b> — so missing items
-        can&rsquo;t make it look cheaper.
+        OCI prices are the same in every region; only traffic rates differ. OCI has no CDN of its own, so CDN is not offered.
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
           VMs use OCI&rsquo;s <b>Flex shapes</b> (E4, E5, Standard3, and A1 for Arm), whose size you choose freely, expanded into
           representative sizes (vCPU × 1/2/4/8/16 GB per vCPU). OCI bills in OCPUs: 1 OCPU = 2 vCPUs on x86 and 1 vCPU on A1. The newer E6,
-          A2 and A4 are left out because their regional availability can&rsquo;t be confirmed from public sources. OCI prices are the same
-          in every region; only traffic rates differ.
+          A2 and A4 are left out because their regional availability can&rsquo;t be confirmed from public sources.
         </li>
         <li className={LI}>
           <b>Burstable shapes are not included</b>: OCI offers a burstable option priced by a baseline utilization (12.5% or 50%), but it
-          works differently from the CPU-credit model of AWS, Azure and GCP, so it doesn&rsquo;t fit the current comparison. The
-          &ldquo;include burstable&rdquo; option has no effect on OCI, and a server that only uses CPU occasionally may cost less on OCI
-          than shown.
-        </li>
-        <li className={LI}>
-          <b>No commitments</b>: OCI has no per-resource commitment products (only account-level annual credits), so it stays at on-demand
-          prices under 1- and 3-year terms and is marked &ldquo;no commitment price&rdquo;.
+          works differently from the CPU-credit model, so it doesn&rsquo;t fit the current comparison. The &ldquo;include burstable&rdquo;
+          option has no effect on OCI, and a server that only uses CPU occasionally may cost less on OCI than shown.
         </li>
         <li className={LI}>Block storage uses Balanced performance (10 VPUs per GB); object storage uses Standard. The first 10 TB of internet traffic per month is free, then $0.025/GB in Asia and $0.0085/GB in North America/Europe.</li>
         <li className={LI}>Kubernetes uses OKE Enhanced clusters ($0.10/hour), which carry an SLA. Free Basic clusters have no SLA and are not used.</li>
@@ -588,7 +617,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           lack autoscaling and HTTPS ingress, so they do less than the other three products, but they are OCI&rsquo;s only serverless
           container service.
         </li>
-        <li className={LI}>OCI has no CDN of its own, so CDN is not offered. Logs use OCI Logging (ingestion free, storage per GB-month); retention tops out at 180 days, so 365 and 730 days are not offered.</li>
+        <li className={LI}>Logs use OCI Logging (ingestion free, storage per GB-month); retention tops out at 180 days, so 365 and 730 days are not offered.</li>
       </ul>
 
       <h2 className={H2}>DigitalOcean comparison basis</h2>
@@ -598,25 +627,14 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          VMs cover every Droplet family. Droplets are capped at a monthly price (672 hours), so running all month costs the monthly price:
-          we use <b>monthly price ÷ 730</b> (v5 Droplets have no cap and use the hourly price; they exist only in US West). Prices{' '}
-          <b>include a boot disk</b> — other platforms add disks through the block storage card, so avoid counting the same disk twice. No
-          Arm.
+          VMs cover every Droplet family. The monthly cap is 672 hours; v5 Droplets have no cap and use the hourly price (they exist only
+          in US West). No Arm. Basic (shared vCPU) counts as burstable, and so do Basic database and cache plans.
         </li>
-        <li className={LI}>
-          <b>Basic (shared vCPU) counts as burstable</b>: it isn&rsquo;t credit-based, but CPU performance isn&rsquo;t guaranteed. It is
-          included by default, and excluded when &ldquo;include burstable&rdquo; is off and for Kubernetes nodes. Basic database and cache
-          plans are treated the same way.
-        </li>
-        <li className={LI}>
-          Each Droplet and Kubernetes node plan includes free transfer, <b>pooled across the account</b>. We subtract the matched VMs&rsquo;
-          and nodes&rsquo; allowance × count and charge $0.01/GB beyond it. App Platform&rsquo;s separate transfer allowance isn&rsquo;t
-          included.
-        </li>
+        <li className={LI}>Transfer beyond the allowance is $0.01/GB; App Platform&rsquo;s separate transfer allowance isn&rsquo;t included.</li>
         <li className={LI}>
           Block storage is Volumes ($0.10/GB); object storage is Spaces ($5/month including 250 GB, then per GB). Kubernetes uses the{' '}
-          <b>HA control plane</b> ($40/month), which carries an SLA (the basic control plane is free). Load balancers are a monthly price per
-          node with no processing fee. NAT gateways cost $40/month including 100 GB, then per GB.
+          <b>HA control plane</b> ($40/month) (the basic control plane is free). Load balancers are a monthly price per node with no
+          processing fee. NAT gateways cost $40/month including 100 GB, then per GB.
         </li>
         <li className={LI}>
           Managed databases are MySQL and PostgreSQL Standard plans. Each plan has a fixed disk range: <b>you pay for the minimum disk even
@@ -630,41 +648,35 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           containers.
         </li>
         <li className={LI}>
-          CDN is the <b>Spaces CDN</b> built into Spaces. It has no separate CDN fee and is billed as Spaces transfer: the Spaces
-          subscription ($5/month, 1 TB transfer included) plus per-GB transfer beyond that, with no request fees. With an object storage card
-          in the scenario, the subscription is counted once. Spaces CDN delivers content stored in Spaces buckets.
+          CDN is the <b>Spaces CDN</b>, which delivers content stored in Spaces buckets. It has no separate CDN fee and is billed as
+          Spaces transfer: the Spaces subscription ($5/month, 1 TB transfer included) plus per-GB transfer beyond that, with no request
+          fees. With an object storage card in the scenario, the subscription is counted once.
         </li>
-        <li className={LI}>Logs use Insights log ingestion (per GB), with per-GB-month retention after the default 30 days. There are no commitment products (apart from GPUs), so 1- and 3-year commitments stay at on-demand prices.</li>
+        <li className={LI}>Logs use Insights log ingestion (per GB), with per-GB-month retention after the default 30 days.</li>
       </ul>
 
       <h2 className={H2}>Akamai (Linode) comparison basis</h2>
       <p className={P}>
         Akamai has no datacenter in Seoul, so it is not offered there. Other regions use Tokyo 3, Singapore 2, US East Washington 2
-        (Washington, DC), US West Seattle, Frankfurt 2 and London 2. Prices come from the public API and are the same in these six
-        regions. NAT gateways, CDN, logs and serverless containers have no self-service products, so they are not offered.
+        (Washington, DC), US West Seattle, Frankfurt 2 and London 2, which share the same base prices. NAT gateways, CDN, logs and
+        serverless containers have no self-service products, so they are not offered.
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          VMs cover Shared (Nanode, Linode), Dedicated (G6, G7, G8) and High Memory plans. Plans are capped at a monthly price, so we use{' '}
-          <b>monthly price ÷ 730</b>; G8 has no cap and uses the hourly price. Prices <b>include a boot disk</b>. <b>Shared counts as
-          burstable</b> (CPU not guaranteed); High Memory uses dedicated CPUs.
+          VMs cover Shared (Nanode, Linode), Dedicated (G6, G7, G8) and High Memory plans. G8 has no monthly cap and uses the hourly
+          price. Shared counts as burstable; High Memory uses dedicated CPUs.
         </li>
-        <li className={LI}>
-          Each plan&rsquo;s transfer allowance (none for G8) and the 1 TB that Object Storage adds are <b>pooled across the account</b>. We
-          subtract the matched VMs&rsquo; and nodes&rsquo; allowance × count (+ 1 TB with an object storage card) and charge $0.005/GB beyond it.
-        </li>
+        <li className={LI}>G8 includes no transfer allowance, and Object Storage adds 1 TB when present. Transfer beyond the allowance is $0.005/GB.</li>
         <li className={LI}>
           Block storage is Volumes ($0.10/GB); object storage is $5/month including 250 GB (pricing page, checked 2026-12-14), then per GB.
-          Kubernetes uses the <b>HA control plane</b> ($60/month), which carries an SLA (the basic control plane is free, with no SLA). Load
-          balancers are NodeBalancers at a monthly price with no processing fee.
+          Kubernetes uses the <b>HA control plane</b> ($60/month) (the basic control plane is free, with no SLA). Load balancers are
+          NodeBalancers at a monthly price with no processing fee.
         </li>
         <li className={LI}>
           Managed databases are MySQL and PostgreSQL, with <b>storage included in the plan&rsquo;s disk</b> (no separate fee); storage above
           the plan&rsquo;s disk moves you to a larger plan. High availability is a <b>3-node cluster</b> (about 3×), Akamai&rsquo;s official HA
-          definition. Caches use managed Valkey, counting node memory as cache capacity (an estimate — usable memory isn&rsquo;t published);
-          high availability uses two nodes.
+          definition. Caches use managed Valkey; high availability uses two nodes.
         </li>
-        <li className={LI}>There are no commitment products, so 1- and 3-year commitments stay at on-demand prices.</li>
       </ul>
 
       <h2 className={H2}>Vultr comparison basis</h2>
@@ -672,23 +684,19 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         Vultr covers all seven regions (Seoul icn, Tokyo nrt, Singapore sgp, US East ewr (New Jersey), US West sea (Seattle), Frankfurt fra,
         London lhr). VM, database, cache, block and object storage prices and the transfer overage rate come from the official API; load
         balancers, Kubernetes, NAT and CDN have no price list in the API, so they use values from the official pricing page (checked
-        2026-12-14). Logs and serverless containers are not offered (Audit Logs records account activity, a different product).
+        2026-12-14). Logs and serverless containers are not offered (Audit Logs records account activity, a different product), and
+        Seoul and Frankfurt have no object storage.
       </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          VMs cover Cloud Compute (Regular, High Frequency, High Performance), Optimized Cloud and VX1. Plans with a monthly cap use{' '}
-          <b>monthly price ÷ 730</b>; VX1 uses its hourly price. Cloud Compute uses shared vCPUs and <b>counts as burstable</b> (the pricing
-          page calls it &ldquo;Burstable vCPU&rdquo;). Prices include a boot disk except VX1, which boots from separate block storage.
-        </li>
-        <li className={LI}>
-          Plan transfer allowances are <b>pooled across the account</b>; we subtract them and charge per GB beyond. The account-level free
-          transfer credit is a per-account allowance and isn&rsquo;t included.
+          VMs cover Cloud Compute (Regular, High Frequency, High Performance), Optimized Cloud and VX1. VX1 uses its hourly price and boots
+          from separate block storage. Cloud Compute uses shared vCPUs and counts as burstable (the pricing page calls it &ldquo;Burstable
+          vCPU&rdquo;).
         </li>
         <li className={LI}>
           Block storage uses the <b>Performance tier</b> (3,200 IOPS), closest to gp3&rsquo;s 3,000 IOPS baseline; Seoul and Frankfurt lack
           it and use the Premium tier (1,500 IOPS). Object storage uses the cheapest tier in the region (Standard in Singapore and US East,
-          Performance in Tokyo, US West and London), with 1 TB of storage included in the base price. <b>Seoul and Frankfurt have no object
-          storage</b>, so it is not offered there.
+          Performance in Tokyo, US West and London), with 1 TB of storage included in the base price.
         </li>
         <li className={LI}>
           Load balancers ($10/month), NAT gateways ($0.03/hour) and CDN ($10/month) are flat-rate add-ons on the pricing page, so no
@@ -698,23 +706,20 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         </li>
         <li className={LI}>
           Managed databases (MySQL, PostgreSQL) use single-node plans with <b>storage included in the plan&rsquo;s disk</b>; high
-          availability uses the matching two-node plan. Caches use managed Valkey, counting node memory as cache capacity (an estimate). No
-          commitment products.
+          availability uses the matching two-node plan. Caches use managed Valkey.
         </li>
       </ul>
 
       <h2 className={H2}>NCP (NAVER Cloud) comparison basis</h2>
+      <p className={P}>
+        NCP is offered in Seoul, Tokyo and Singapore; the US and Europe regions have no published VPC server prices, so they are not
+        offered. NCP has no serverless container service (Cloud Functions is functions-as-a-service), so containers are not offered.
+      </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          Prices come from the pricing API behind NCP&rsquo;s official cost calculator (an undocumented path; if it stops working we will
-          move to the official List Price API). KRW prices are converted to USD at the exchange rate of the collection day, and the same
-          rate converts them back, so KRW figures match NCP&rsquo;s own prices.
-        </li>
-        <li className={LI}>NCP is offered in Seoul, Tokyo and Singapore. The US and Europe regions have no published VPC server prices, so they show &ldquo;not offered in this region&rdquo;.</li>
-        <li className={LI}>
-          VMs are 3rd-generation general servers (Standard, High CPU, High Memory, CPU types; Intel and AMD). Because we assume a full
-          month, we use the <b>monthly rate</b>, about 2% cheaper than the hourly rate × 730. 2nd-generation servers (which bundle a 50 GB
-          disk) and Micro servers (one per account) are left out. NCP has no Arm or burstable servers.
+          VMs are 3rd-generation general servers (Standard, High CPU, High Memory, CPU types; Intel and AMD); the monthly rate is about 2%
+          cheaper than the hourly rate × 730. 2nd-generation servers (which bundle a 50 GB disk) and Micro servers (one per account) are
+          left out. NCP has no Arm or burstable servers.
         </li>
         <li className={LI}>Block storage is SSD (KRW 0.16 per GB-hour); object storage is Object Storage (KRW 28 per GB-month in Seoul). The first 20 GB of internet traffic per month is free, then tiered rates apply.</li>
         <li className={LI}>Kubernetes uses the NKS cluster fee (KRW 100/hour); load balancers use the Application Load Balancer Small (KRW 26/hour + KRW 9 per GB processed, first 5 rules free); NAT is KRW 56/hour + KRW 60 per GB processed.</li>
@@ -730,17 +735,15 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           ingested, free storage). Each plan caps daily ingestion (20 GB / 100 GB) and stored volume (100 GB / 1 TB); if both are exceeded,
           logs are marked not offered.
         </li>
-        <li className={LI}>NCP has no serverless container service (Cloud Functions is functions-as-a-service), so containers are not offered. No commitment products are published, so 1- and 3-year terms stay at on-demand prices.</li>
       </ul>
 
       <h2 className={H2}>Samsung SCP (Samsung Cloud Platform) comparison basis</h2>
+      <p className={P}>
+        SCP is offered in Seoul (KR-WEST) only; the price data covers only Korean regions. SCP has no serverless container service (Cloud
+        Functions is functions-as-a-service), so containers are not offered. SCP also publishes USD prices, but they use a fixed rate
+        (about KRW 1,150), which would overstate costs when viewed in KRW, so we use the KRW prices.
+      </p>
       <ul className="mt-2 list-disc pl-5">
-        <li className={LI}>
-          Prices come from the price data files behind the official pricing page. KRW prices are converted to USD at the collection-day
-          exchange rate — SCP also publishes USD prices, but they use a fixed rate (about KRW 1,150), which would overstate costs when
-          viewed in KRW.
-        </li>
-        <li className={LI}>SCP is offered in Seoul (KR-WEST). The price data only covers Korean regions, so other regions show &ldquo;not offered in this region&rdquo;.</li>
         <li className={LI}>VMs are 3rd-generation general and large Virtual Servers (Intel Granite Rapids) with open-source OS pricing. SCP has no Arm or burstable servers.</li>
         <li className={LI}>
           <b>Commitments</b> use Planned Compute (1- or 3-year instance-type commitments, monthly price) — the same kind as the big three&rsquo;s
@@ -754,19 +757,16 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           each with its own storage, so compute and storage double. The DB data storage price is not in the DB price table, so we{' '}
           <b>assume</b> the Block Storage SSD rate.
         </li>
-        <li className={LI}>Caches use CacheStore (Redis-compatible) server prices, treating server memory as cache memory (usable memory is a little lower). High availability adds one replica (2×).</li>
-        <li className={LI}>CDN uses Global CDN tiered transfer rates (no request fee).</li>
-        <li className={LI}>Logs use ServiceWatch logs (per GB). No storage price is published, so only the ingestion fee is counted.</li>
-        <li className={LI}>SCP has no serverless container service (Cloud Functions is functions-as-a-service), so containers are not offered.</li>
+        <li className={LI}>Caches use CacheStore (Redis-compatible) server prices; high availability adds one replica (2×).</li>
+        <li className={LI}>CDN uses Global CDN tiered transfer rates (no request fee). Logs use ServiceWatch logs (per GB); no storage price is published, so only the ingestion fee is counted.</li>
       </ul>
 
       <h2 className={H2}>NHN Cloud comparison basis</h2>
+      <p className={P}>
+        NHN Cloud is offered in Seoul (Pangyo, KR1) and Tokyo (JP1). Tokyo has empty price tables for NKS, NAT Gateway, EasyCache, NCS and
+        RDS for PostgreSQL, so those components are not offered there.
+      </p>
       <ul className="mt-2 list-disc pl-5">
-        <li className={LI}>Prices come from the per-service price tables loaded by the official pricing page; KRW is converted to USD at the collection-day rate (KRW figures match NHN&rsquo;s own).</li>
-        <li className={LI}>
-          NHN Cloud is offered in Seoul (Pangyo, KR1) and Tokyo (JP1). Tokyo has empty price tables for NKS, NAT Gateway, EasyCache, NCS and
-          RDS for PostgreSQL, so those components are shown as &ldquo;not offered&rdquo; there.
-        </li>
         <li className={LI}>
           VMs are general Instance types (t2, m2, c2, r2, x1; Linux). Tokyo&rsquo;s u2 (Basic) bundles dedicated local storage into the server
           price, so it is left out. There is no Arm, and no public source says t2 is burstable, so it is not treated as burstable.
@@ -784,26 +784,24 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           Logs use Log Search from Log &amp; Crash Search: ingestion is free and the plan follows retention (Basic 30 days at KRW 800 per
           GB-month, Premium 60–120 days at KRW 1,600). 180 days or more is not offered. API calls above 1 million are not included.
         </li>
-        <li className={LI}>No commitment products are published (contact sales only), so 1- and 3-year terms stay at on-demand prices.</li>
       </ul>
 
       <h2 className={H2}>KT Cloud comparison basis</h2>
+      <p className={P}>
+        KT Cloud is offered in Seoul only. NAT and log ingestion have no published prices, the cache (DBaaS for Cache) is in a free open
+        beta without regular pricing, and there is no serverless container service — all are not offered.
+      </p>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
-          Prices come from the per-product price documents (tables) loaded by the official product pages; KRW is converted to USD at the
-          collection-day rate. The documents are hand-written tables, so a format change stops collection and keeps the previous data.
-        </li>
-        <li className={LI}>
-          KT Cloud is offered in Seoul only. Managed KS worker nodes and DBaaS run on the D1 platform (DX-M1 zone), so VMs use D1 prices too.
-          VMs are standard and High Memory servers, priced at the monthly rate because we assume a full month. There are no Arm or burstable
-          servers.
+          Managed KS worker nodes and DBaaS run on the D1 platform (DX-M1 zone), so VMs use D1 prices too. VMs are standard and High Memory
+          servers. There are no Arm or burstable servers.
         </li>
         <li className={LI}><b>Commitments</b> apply the online VM commitment discount (15% for 1 year, 25% for 3 years) to VMs and K8s nodes. Databases are not eligible and stay at on-demand prices.</li>
         <li className={LI}>Block storage is the server SSD DISK (KRW 1,400 per 10 GB-month); object storage is Standard (KRW 30 per GB-month).</li>
         <li className={LI}>
-          Internet traffic comes with a <b>free allowance per server</b> (512 GB under 16 GB of memory, 1 TB at 16 GB or more, pooled per account).
-          We add up the allowance for the scenario&rsquo;s VMs and K8s nodes (by requested memory) and bill the rest at KRW 90/80/70 per GB tiers.
-          An example on the same page states a different allowance; we follow the price table.
+          The free transfer allowance is <b>per server</b>: 512 GB under 16 GB of memory, 1 TB at 16 GB or more (K8s nodes by requested
+          memory). The rest is billed at KRW 90/80/70 per GB tiers. An example on the same page states a different allowance; we follow
+          the price table.
         </li>
         <li className={LI}>Kubernetes uses the Managed KS cluster fee (KRW 70,000/month); load balancers are KRW 42/hour + KRW 20 per GB processed.</li>
         <li className={LI}>
@@ -812,7 +810,6 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           three DB VMs + two router VMs for MySQL — the minimum MySQL cluster size isn&rsquo;t published, so three is an <b>assumption</b>.
         </li>
         <li className={LI}>CDN uses CDN Standard (tiered transfer + KRW 10 per 10,000 requests).</li>
-        <li className={LI}>NAT and log ingestion have no published prices, the cache (DBaaS for Cache) is in a free open beta without regular pricing, and there is no serverless container service — all are shown as not offered.</li>
       </ul>
 
       <h2 className={H2}>Limitations — what this estimate does not tell you</h2>

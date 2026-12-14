@@ -13,7 +13,7 @@ AWS·Azure·GCP 외 플랫폼을 넣기 위한 조사 기록. 결정은 [ARCHITE
 | 후보 | 방법 | 인증 | 비고 |
 |---|---|---|---|
 | OCI | 공개 API `apexapps.oracle.com/pls/apex/cetools/api/v1/products/?currencyCode=USD` | 없음 | 668개 품목. **리전 무관 단일가**(트래픽만 지역별) |
-| Akamai(Linode) | 공개 API `api.linode.com/v4/{linode,lke,databases,nodebalancers,volumes,object-storage,network-transfer}/types` | 없음 | 리전 예외가(`region_prices`)만 따로 |
+| Akamai(Linode) | **사용 중**: 공개 API `api.linode.com/v4/{linode,lke,databases,nodebalancers,volumes,object-storage}/types`·`network-transfer/prices`·`regions` | 없음 | 리전 예외가(`region_prices`)만 따로. Valkey도 `databases/types`에 있음. 오브젝트 포함 저장 용량만 요금 페이지(봇 차단) 문구 상수 |
 | Vultr | `api.vultr.com/v2/plans`·`regions` 공개(인증 없이 200 확인, 2026-12-14), DB·LB는 401 | 무료 계정 API 키 | |
 | Hetzner | `api.hetzner.cloud/v1/pricing` | 읽기 토큰 (인증 없이 401 확인) | 유로. 서버 타입·위치별 월 상한·포함 트래픽·초과 단가. 오브젝트 스토리지 포함 여부는 미확인 |
 | DigitalOcean | **사용 중**: 공식 요금 페이지의 Next.js 페이지 데이터(`{"data": …}`) + `docs.digitalocean.com/facts/v1/availability.json`(리전별 제공) | 없음 | `/v2/sizes`는 토큰이 필요하고 Droplet만 있어 미사용. 로그(Insights)만 본문 문구. 요청 10건/일 |
@@ -30,7 +30,7 @@ AWS·Azure·GCP 외 플랫폼을 넣기 위한 조사 기록. 결정은 [ARCHITE
 |---|---|---|---|---|---|---|---|
 | OCI | ✓ | ✓ | ✓ | ✓ Ashburn | ✓ San Jose | ✓ | ✓ |
 | Vultr | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Linode | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Linode | ✗ | ✓ jp-tyo-3 | ✓ sg-sin-2 | ✓ us-iad-2 | ✓ us-sea | ✓ de-fra-2 | ✓ gb-lon |
 | DigitalOcean | ✗ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | NCP | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
 | NHN | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
@@ -50,7 +50,7 @@ NCP 미국 서부·독일·홍콩은 리전별 요금 페이지에 VPC 서버 �
 | 삼성 SCP | 서버리스 컨테이너 (로그는 ServiceWatch, 보관 요금 미공개) | 있음 — Planned Compute(인스턴스 타입 고정)를 사용, Cost Savings(금액 약정)는 미사용 |
 | DigitalOcean | 없음 — 2026-12-14 재확인: NAT Gateway($40/노드)·Insights 로그($0.50/GB)·Valkey·App Platform·Spaces CDN 있음 | 없음 (GPU만) |
 | Vultr | 로그, 서버리스 컨테이너 | 없음 |
-| Linode | NAT, 캐시, CDN(셀프서브 없음), 로그, 컨테이너 | 없음 |
+| Linode | NAT, CDN(셀프서브 없음), 로그, 컨테이너 (2026-12-14 재확인: 관리형 Valkey 캐시 생김) | 없음 |
 | Hetzner | K8s, DB, 캐시, NAT, CDN, 로그, 컨테이너 (2026-12-14 재확인: 공식 상품 페이지 없음). 오브젝트는 EU만 | 없음 |
 
 Vultr·Linode·DO는 VM 요금에 트래픽 무료량이 들어 있고 계정 단위로 합산(pool)된다 → egress 계산 방식을 따로 정해야 한다. → 결정: ARCHITECTURE §7 "VM별 포함 트래픽"(2026-12-14). Hetzner도 서버 타입·위치별 포함량이 있다.

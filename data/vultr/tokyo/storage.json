@@ -1,0 +1,16 @@
+[
+  {
+    "provider": "vultr",
+    "region": "tokyo",
+    "kind": "block-ssd",
+    "pricePerGbMonth": 0.05
+  },
+  {
+    "provider": "vultr",
+    "region": "tokyo",
+    "kind": "object-standard",
+    "pricePerGbMonth": 0.05,
+    "monthlyBase": 50,
+    "includedGb": 1000
+  }
+]

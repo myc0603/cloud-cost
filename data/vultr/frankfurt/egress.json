@@ -1,0 +1,12 @@
+{
+  "provider": "vultr",
+  "region": "frankfurt",
+  "freeGb": 0,
+  "tiers": [
+    {
+      "upToGb": null,
+      "pricePerGb": 0.01
+    }
+  ],
+  "pooledFromVms": true
+}

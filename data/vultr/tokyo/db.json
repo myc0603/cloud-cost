@@ -1,0 +1,488 @@
+{
+  "provider": "vultr",
+  "region": "tokyo",
+  "engines": {
+    "mysql": {
+      "instances": [
+        {
+          "sku": "vultr-dbaas-hobbyist-cc-1-25-1",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.020548,
+          "haPerHour": null,
+          "maxStorageGb": 25
+        },
+        {
+          "sku": "vultr-dbaas-hobbyist-cc-hp-amd-1-32-1",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.024658,
+          "haPerHour": null,
+          "maxStorageGb": 32
+        },
+        {
+          "sku": "vultr-dbaas-hobbyist-cc-hp-intel-1-32-1",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.024658,
+          "haPerHour": null,
+          "maxStorageGb": 32
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-1-55-2",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.041096,
+          "haPerHour": 0.068493,
+          "maxStorageGb": 55
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-1-64-2",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.049315,
+          "haPerHour": 0.082192,
+          "maxStorageGb": 64
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-1-64-2",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.049315,
+          "haPerHour": 0.082192,
+          "maxStorageGb": 64
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-2-80-2",
+          "vcpu": 2,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.073973,
+          "haPerHour": 0.123288,
+          "maxStorageGb": 80
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-2-80-2",
+          "vcpu": 2,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.073973,
+          "haPerHour": 0.123288,
+          "maxStorageGb": 80
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-2-80-4",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.082192,
+          "haPerHour": 0.136986,
+          "maxStorageGb": 80
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-2-128-4",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.09863,
+          "haPerHour": 0.164384,
+          "maxStorageGb": 128
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-2-128-4",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.09863,
+          "haPerHour": 0.164384,
+          "maxStorageGb": 128
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-gp-1-30-4",
+          "vcpu": 1,
+          "ramGb": 4,
+          "burstable": false,
+          "perHour": 0.123288,
+          "haPerHour": 0.205479,
+          "maxStorageGb": 30
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-4-160-8",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.164384,
+          "haPerHour": 0.273973,
+          "maxStorageGb": 160
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-3-256-8",
+          "vcpu": 3,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.19726,
+          "haPerHour": 0.328767,
+          "maxStorageGb": 256
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-3-256-8",
+          "vcpu": 3,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.19726,
+          "haPerHour": 0.328767,
+          "maxStorageGb": 256
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-gp-2-50-8",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.246575,
+          "haPerHour": 0.410959,
+          "maxStorageGb": 50
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-so-1-150-8",
+          "vcpu": 1,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.308219,
+          "haPerHour": 0.513699,
+          "maxStorageGb": 150
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-4-320-16",
+          "vcpu": 6,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.328767,
+          "haPerHour": 0.547945,
+          "maxStorageGb": 320
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-4-384-16",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.394521,
+          "haPerHour": 0.657534,
+          "maxStorageGb": 384
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-4-384-16",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.394521,
+          "haPerHour": 0.657534,
+          "maxStorageGb": 384
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-gp-4-80-16",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.493151,
+          "haPerHour": null,
+          "maxStorageGb": 80
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-so-2-320-16",
+          "vcpu": 2,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.513699,
+          "haPerHour": null,
+          "maxStorageGb": 320
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-6-448-24",
+          "vcpu": 6,
+          "ramGb": 24,
+          "burstable": true,
+          "perHour": 0.591781,
+          "haPerHour": null,
+          "maxStorageGb": 448
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-6-448-24",
+          "vcpu": 6,
+          "ramGb": 24,
+          "burstable": true,
+          "perHour": 0.591781,
+          "haPerHour": null,
+          "maxStorageGb": 448
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-so-2-480-16",
+          "vcpu": 2,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.636986,
+          "haPerHour": null,
+          "maxStorageGb": 480
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-8-640-32",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": true,
+          "perHour": 0.657534,
+          "haPerHour": null,
+          "maxStorageGb": 640
+        }
+      ],
+      "custom": null,
+      "storageGbMonth": 0,
+      "haStorageGbMonth": 0
+    },
+    "postgres": {
+      "instances": [
+        {
+          "sku": "vultr-dbaas-hobbyist-cc-1-25-1",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.020548,
+          "haPerHour": null,
+          "maxStorageGb": 25
+        },
+        {
+          "sku": "vultr-dbaas-hobbyist-cc-hp-amd-1-32-1",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.024658,
+          "haPerHour": null,
+          "maxStorageGb": 32
+        },
+        {
+          "sku": "vultr-dbaas-hobbyist-cc-hp-intel-1-32-1",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.024658,
+          "haPerHour": null,
+          "maxStorageGb": 32
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-1-55-2",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.041096,
+          "haPerHour": 0.068493,
+          "maxStorageGb": 55
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-1-64-2",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.049315,
+          "haPerHour": 0.082192,
+          "maxStorageGb": 64
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-1-64-2",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.049315,
+          "haPerHour": 0.082192,
+          "maxStorageGb": 64
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-2-80-2",
+          "vcpu": 2,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.073973,
+          "haPerHour": 0.123288,
+          "maxStorageGb": 80
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-2-80-2",
+          "vcpu": 2,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.073973,
+          "haPerHour": 0.123288,
+          "maxStorageGb": 80
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-2-80-4",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.082192,
+          "haPerHour": 0.136986,
+          "maxStorageGb": 80
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-2-128-4",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.09863,
+          "haPerHour": 0.164384,
+          "maxStorageGb": 128
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-2-128-4",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.09863,
+          "haPerHour": 0.164384,
+          "maxStorageGb": 128
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-gp-1-30-4",
+          "vcpu": 1,
+          "ramGb": 4,
+          "burstable": false,
+          "perHour": 0.123288,
+          "haPerHour": 0.205479,
+          "maxStorageGb": 30
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-4-160-8",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.164384,
+          "haPerHour": 0.273973,
+          "maxStorageGb": 160
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-3-256-8",
+          "vcpu": 3,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.19726,
+          "haPerHour": 0.328767,
+          "maxStorageGb": 256
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-3-256-8",
+          "vcpu": 3,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.19726,
+          "haPerHour": 0.328767,
+          "maxStorageGb": 256
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-gp-2-50-8",
+          "vcpu": 2,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.246575,
+          "haPerHour": 0.410959,
+          "maxStorageGb": 50
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-so-1-150-8",
+          "vcpu": 1,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.308219,
+          "haPerHour": 0.513699,
+          "maxStorageGb": 150
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-4-320-16",
+          "vcpu": 6,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.328767,
+          "haPerHour": 0.547945,
+          "maxStorageGb": 320
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-4-384-16",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.394521,
+          "haPerHour": 0.657534,
+          "maxStorageGb": 384
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-4-384-16",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.394521,
+          "haPerHour": 0.657534,
+          "maxStorageGb": 384
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-gp-4-80-16",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.493151,
+          "haPerHour": null,
+          "maxStorageGb": 80
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-so-2-320-16",
+          "vcpu": 2,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.513699,
+          "haPerHour": null,
+          "maxStorageGb": 320
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-6-448-24",
+          "vcpu": 6,
+          "ramGb": 24,
+          "burstable": true,
+          "perHour": 0.591781,
+          "haPerHour": null,
+          "maxStorageGb": 448
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-intel-6-448-24",
+          "vcpu": 6,
+          "ramGb": 24,
+          "burstable": true,
+          "perHour": 0.591781,
+          "haPerHour": null,
+          "maxStorageGb": 448
+        },
+        {
+          "sku": "vultr-dbaas-startup-occ-so-2-480-16",
+          "vcpu": 2,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.636986,
+          "haPerHour": null,
+          "maxStorageGb": 480
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-8-640-32",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": true,
+          "perHour": 0.657534,
+          "haPerHour": null,
+          "maxStorageGb": 640
+        }
+      ],
+      "custom": null,
+      "storageGbMonth": 0,
+      "haStorageGbMonth": 0
+    }
+  }
+}

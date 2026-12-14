@@ -1,0 +1,148 @@
+{
+  "provider": "vultr",
+  "region": "tokyo",
+  "engine": "Valkey",
+  "nodes": [
+    {
+      "sku": "vultr-dbaas-hobbyist-rp-intel-1-11-1",
+      "memoryGb": 1,
+      "burstable": true,
+      "perHour": 0.020548,
+      "haPerHour": null
+    },
+    {
+      "sku": "vultr-dbaas-hobbyist-cc-hp-amd-1-11-1",
+      "memoryGb": 1,
+      "burstable": true,
+      "perHour": 0.024658,
+      "haPerHour": null
+    },
+    {
+      "sku": "vultr-dbaas-hobbyist-cc-hp-intel-1-11-1",
+      "memoryGb": 1,
+      "burstable": true,
+      "perHour": 0.024658,
+      "haPerHour": null
+    },
+    {
+      "sku": "vultr-dbaas-startup-rp-intel-1-12-2",
+      "memoryGb": 2,
+      "burstable": true,
+      "perHour": 0.041096,
+      "haPerHour": 0.082192
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-intel-1-12-2",
+      "memoryGb": 2,
+      "burstable": true,
+      "perHour": 0.049315,
+      "haPerHour": 0.109589
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-amd-2-12-2",
+      "memoryGb": 2,
+      "burstable": true,
+      "perHour": 0.073973,
+      "haPerHour": 0.150685
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-intel-2-12-2",
+      "memoryGb": 2,
+      "burstable": true,
+      "perHour": 0.073973,
+      "haPerHour": 0.150685
+    },
+    {
+      "sku": "vultr-dbaas-startup-rp-intel-2-14-4",
+      "memoryGb": 4,
+      "burstable": true,
+      "perHour": 0.082192,
+      "haPerHour": 0.164384
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-amd-2-14-4",
+      "memoryGb": 4,
+      "burstable": true,
+      "perHour": 0.09863,
+      "haPerHour": 0.191781
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-intel-2-14-4",
+      "memoryGb": 4,
+      "burstable": true,
+      "perHour": 0.09863,
+      "haPerHour": 0.191781
+    },
+    {
+      "sku": "vultr-dbaas-startup-rp-intel-4-18-8",
+      "memoryGb": 8,
+      "burstable": true,
+      "perHour": 0.164384,
+      "haPerHour": 0.328767
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-amd-3-18-8",
+      "memoryGb": 8,
+      "burstable": true,
+      "perHour": 0.19726,
+      "haPerHour": 0.356164
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-intel-3-18-8",
+      "memoryGb": 8,
+      "burstable": true,
+      "perHour": 0.19726,
+      "haPerHour": 0.356164
+    },
+    {
+      "sku": "vultr-dbaas-startup-occ-mo-2-26-16",
+      "memoryGb": 16,
+      "burstable": false,
+      "perHour": 0.219178,
+      "haPerHour": 0.438356
+    },
+    {
+      "sku": "vultr-dbaas-startup-rp-intel-6-26-16",
+      "memoryGb": 16,
+      "burstable": true,
+      "perHour": 0.328767,
+      "haPerHour": 0.657534
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-amd-4-26-16",
+      "memoryGb": 16,
+      "burstable": true,
+      "perHour": 0.394521,
+      "haPerHour": null
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-intel-4-26-16",
+      "memoryGb": 16,
+      "burstable": true,
+      "perHour": 0.394521,
+      "haPerHour": null
+    },
+    {
+      "sku": "vultr-dbaas-startup-occ-mo-4-42-32",
+      "memoryGb": 32,
+      "burstable": false,
+      "perHour": 0.445205,
+      "haPerHour": null
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-amd-6-34-24",
+      "memoryGb": 24,
+      "burstable": true,
+      "perHour": 0.591781,
+      "haPerHour": null
+    },
+    {
+      "sku": "vultr-dbaas-startup-cc-hp-intel-6-34-24",
+      "memoryGb": 24,
+      "burstable": true,
+      "perHour": 0.591781,
+      "haPerHour": null
+    }
+  ],
+  "gbTiers": null
+}

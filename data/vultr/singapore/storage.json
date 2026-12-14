@@ -1,0 +1,16 @@
+[
+  {
+    "provider": "vultr",
+    "region": "singapore",
+    "kind": "block-ssd",
+    "pricePerGbMonth": 0.05
+  },
+  {
+    "provider": "vultr",
+    "region": "singapore",
+    "kind": "object-standard",
+    "pricePerGbMonth": 0.018,
+    "monthlyBase": 18,
+    "includedGb": 1000
+  }
+]

@@ -1,6 +1,6 @@
 /**
  * 수집기 진입점 — 플랫폼별 수집을 오케스트레이션한다.
- * 실행: tsx collector/main.ts [all|gcp|aws|azure|oci|ncp|scp|nhn|kt|do] [--force]
+ * 실행: tsx collector/main.ts [all|gcp|aws|azure|oci|ncp|scp|nhn|kt|do|linode] [--force]
  *   - gcp: GCP_API_KEY 환경변수 또는 .env 필요
  *   - --force: 검증 실패를 무시하고 기록 (실제 대규모 가격 개편일 때만)
  * 산출: data/{provider}/{region}/vm.json · storage.json · egress.json · k8s.json · lb.json · nat.json · db.json · cache.json · container.json · cdn.json · logs.json + data/meta.json
@@ -55,6 +55,7 @@ import { buildNcpSnapshot, fetchNcpPriceList, NCP_REGION } from './providers/ncp
 import { buildKtSnapshot, fetchKtDocs } from './providers/kt';
 import { buildNhnSnapshot, fetchNhnContentIds, fetchNhnPages, NHN_REGION } from './providers/nhn';
 import { buildDoSnapshot, fetchDoPages } from './providers/do';
+import { buildLinodeSnapshot, fetchLinodeApi } from './providers/linode';
 import { buildOciSnapshot, fetchOciPriceList } from './providers/oci';
 import { buildScpSnapshot, fetchScpPriceFiles } from './providers/scp';
 import { validateSnapshot, type Snapshot } from './validate';
@@ -232,6 +233,18 @@ async function collectDoJobs(): Promise<Job[]> {
   }));
 }
 
+/** Akamai(Linode) — 공개 API(인증 없음) 한 벌로 전 리전. 리전 예외가만 리전별로 다르다 */
+async function collectLinodeJobs(): Promise<Job[]> {
+  console.log('[linode] 공개 API 8개 엔드포인트 수집 중...');
+  const api = await fetchLinodeApi();
+  return regionsOf('linode').map((region) => ({
+    provider: 'linode',
+    region,
+    snap: buildLinodeSnapshot(api, region, REGION_CODES[region].linode!),
+    vmSamples: ['g6-standard-2', 'g6-dedicated-2', 'g7-highmem-1'],
+  }));
+}
+
 async function collectOciJobs(): Promise<Job[]> {
   console.log('[oci] 가격 목록 API 수집 중...');
   const items = await fetchOciPriceList();
@@ -293,8 +306,8 @@ async function collectKtJobs(usdKrw: Meta['usdKrw']): Promise<Job[]> {
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const target = args.find((a) => !a.startsWith('--')) ?? 'all';
-if (!['gcp', 'aws', 'azure', 'oci', 'ncp', 'scp', 'nhn', 'kt', 'do', 'all'].includes(target)) {
-  console.error(`알 수 없는 대상: ${target} (all | gcp | aws | azure | oci | ncp | scp | nhn | kt | do)`);
+if (!['gcp', 'aws', 'azure', 'oci', 'ncp', 'scp', 'nhn', 'kt', 'do', 'linode', 'all'].includes(target)) {
+  console.error(`알 수 없는 대상: ${target} (all | gcp | aws | azure | oci | ncp | scp | nhn | kt | do | linode)`);
   process.exit(1);
 }
 
@@ -312,6 +325,7 @@ const COLLECTORS: [name: string, run: () => Promise<Job[]>][] = [
   ['nhn', () => collectNhnJobs(usdKrw)],
   ['kt', () => collectKtJobs(usdKrw)],
   ['do', collectDoJobs],
+  ['linode', collectLinodeJobs],
 ];
 const jobs: Job[] = [];
 const failed: string[] = [];

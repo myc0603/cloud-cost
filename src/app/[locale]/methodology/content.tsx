@@ -19,6 +19,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>GCP — Cloud Billing Catalog API</li>
         <li className={LI}>OCI — 가격 목록 API (전 품목, 리전과 무관한 단일가)</li>
         <li className={LI}>DigitalOcean — 공식 요금 페이지가 쓰는 가격 데이터 (리전과 무관한 단일가) + 공식 리전별 제공 현황</li>
+        <li className={LI}>Akamai(Linode) — 공개 가격 API (리전 예외가 포함)</li>
         <li className={LI}>NCP(네이버 클라우드) — 공식 요금 계산기가 쓰는 요금 API (원화, 리전별)</li>
         <li className={LI}>삼성 SCP — 공식 요금 페이지가 쓰는 요금 데이터 파일 (원화)</li>
         <li className={LI}>NHN Cloud — 공식 요금 페이지가 서비스별로 불러오는 요금표 (원화, 리전별)</li>
@@ -217,6 +218,33 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>로그는 Insights 로그 수집(GB당)이며 기본 30일 보관 이후 GB·월 보관 요금이 붙습니다. 약정 상품은 없어(GPU 제외) 1·3년 약정 기준에서도 정가입니다.</li>
       </ul>
 
+      <h2 className={H2}>Akamai(Linode) 비교 기준</h2>
+      <p className={P}>
+        서울에는 데이터센터가 없어 미제공입니다. 도쿄 Tokyo 3, 싱가포르 Singapore 2, 미국 동부 Washington 2(워싱턴 DC), 미국 서부 Seattle,
+        프랑크푸르트 Frankfurt 2, 런던 London 2로 비교합니다. 가격은 공개 API로 받고, 이 6개 리전은 기본 가격이 같습니다. NAT 게이트웨이·CDN·로그·서버리스
+        컨테이너는 셀프서브 상품이 없어 미제공입니다.
+      </p>
+      <ul className="mt-2 list-disc pl-5">
+        <li className={LI}>
+          VM은 Shared(Nanode·Linode), Dedicated(G6·G7·G8), High Memory입니다. 월 상한이 있어 <b>월 요금 ÷ 730</b>으로 계산하고, 상한이 없는
+          G8은 시간 요금 그대로입니다. <b>부트 디스크가 포함된 가격</b>입니다. <b>Shared는 버스트로 분류</b>합니다(CPU 성능 비보장). High Memory는 전용 CPU입니다.
+        </li>
+        <li className={LI}>
+          트래픽은 플랜마다 포함된 무료량(G8은 없음)과 오브젝트 스토리지가 보태는 1TB가 <b>계정 전체로 합산</b>되므로, 매칭된 VM·노드의 포함량 × 대수(+ 오브젝트
+          카드가 있으면 1TB)를 빼고 넘는 분량만 GB당 $0.005로 계산합니다.
+        </li>
+        <li className={LI}>
+          블록 스토리지는 Volume($0.10/GB), 오브젝트는 월 $5에 250GB 포함(요금 페이지 문구, 2026-12-14 확인) + 넘는 용량 GB당. Kubernetes는 SLA가 있는{' '}
+          <b>HA 컨트롤 플레인</b>(월 $60)으로 계산합니다(기본 컨트롤 플레인은 무료·SLA 없음). 로드밸런서는 NodeBalancer 월 요금이고 처리량 요금이 없습니다.
+        </li>
+        <li className={LI}>
+          관리형 DB는 MySQL·PostgreSQL이고 <b>스토리지는 플랜 디스크에 포함</b>돼 별도 요금이 없습니다. 넣은 스토리지가 플랜 디스크보다 크면 디스크가 큰 플랜으로
+          올라갑니다. 이중화는 공식 고가용성 정의인 <b>3노드 클러스터</b>(약 3배)입니다. 캐시는 관리형 Valkey이며 노드 메모리를 캐시 용량으로 봅니다(추정 — 공개된
+          가용 메모리 값 없음). 캐시 이중화는 노드 2개입니다.
+        </li>
+        <li className={LI}>약정 상품이 없어 1·3년 약정 기준에서도 정가입니다.</li>
+      </ul>
+
       <h2 className={H2}>NCP(네이버 클라우드) 비교 기준</h2>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
@@ -358,6 +386,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         <li className={LI}>GCP — Cloud Billing Catalog API</li>
         <li className={LI}>OCI — price list API (every product; one price for all regions)</li>
         <li className={LI}>DigitalOcean — the pricing data behind its official pricing pages (one price for all regions), plus its official regional availability data</li>
+        <li className={LI}>Akamai (Linode) — public pricing API (including regional price exceptions)</li>
         <li className={LI}>NCP (NAVER Cloud) — the pricing API behind the official cost calculator (KRW, per region)</li>
         <li className={LI}>Samsung SCP — the price data files behind the official pricing page (KRW)</li>
         <li className={LI}>NHN Cloud — the per-service price tables loaded by the official pricing page (KRW, per region)</li>
@@ -573,6 +602,36 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           in the scenario, the subscription is counted once. Spaces CDN delivers content stored in Spaces buckets.
         </li>
         <li className={LI}>Logs use Insights log ingestion (per GB), with per-GB-month retention after the default 30 days. There are no commitment products (apart from GPUs), so 1- and 3-year commitments stay at on-demand prices.</li>
+      </ul>
+
+      <h2 className={H2}>Akamai (Linode) comparison basis</h2>
+      <p className={P}>
+        Akamai has no datacenter in Seoul, so it is not offered there. Other regions use Tokyo 3, Singapore 2, US East Washington 2
+        (Washington, DC), US West Seattle, Frankfurt 2 and London 2. Prices come from the public API and are the same in these six
+        regions. NAT gateways, CDN, logs and serverless containers have no self-service products, so they are not offered.
+      </p>
+      <ul className="mt-2 list-disc pl-5">
+        <li className={LI}>
+          VMs cover Shared (Nanode, Linode), Dedicated (G6, G7, G8) and High Memory plans. Plans are capped at a monthly price, so we use{' '}
+          <b>monthly price ÷ 730</b>; G8 has no cap and uses the hourly price. Prices <b>include a boot disk</b>. <b>Shared counts as
+          burstable</b> (CPU not guaranteed); High Memory uses dedicated CPUs.
+        </li>
+        <li className={LI}>
+          Each plan&rsquo;s transfer allowance (none for G8) and the 1 TB that Object Storage adds are <b>pooled across the account</b>. We
+          subtract the matched VMs&rsquo; and nodes&rsquo; allowance × count (+ 1 TB with an object storage card) and charge $0.005/GB beyond it.
+        </li>
+        <li className={LI}>
+          Block storage is Volumes ($0.10/GB); object storage is $5/month including 250 GB (pricing page, checked 2026-12-14), then per GB.
+          Kubernetes uses the <b>HA control plane</b> ($60/month), which carries an SLA (the basic control plane is free, with no SLA). Load
+          balancers are NodeBalancers at a monthly price with no processing fee.
+        </li>
+        <li className={LI}>
+          Managed databases are MySQL and PostgreSQL, with <b>storage included in the plan&rsquo;s disk</b> (no separate fee); storage above
+          the plan&rsquo;s disk moves you to a larger plan. High availability is a <b>3-node cluster</b> (about 3×), Akamai&rsquo;s official HA
+          definition. Caches use managed Valkey, counting node memory as cache capacity (an estimate — usable memory isn&rsquo;t published);
+          high availability uses two nodes.
+        </li>
+        <li className={LI}>There are no commitment products, so 1- and 3-year commitments stay at on-demand prices.</li>
       </ul>
 
       <h2 className={H2}>NCP (NAVER Cloud) comparison basis</h2>

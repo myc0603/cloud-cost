@@ -2,7 +2,7 @@
  * 아웃바운드 트래픽(egress) 리소스 — 무료 구간을 반영한 구간 요금 누적 계산.
  */
 
-import type { EgressTier } from '../schema';
+import type { EgressTier, StorageSku } from '../schema';
 import { parsePositiveInt, round2, tieredCost, type EstimateLine, type Resource, type ResourceDef, type Scenario } from './types';
 
 /** 구간 요금 누적 계산 — tiers는 0GB부터의 절대 사용량 구간(무료 구간 포함) */
@@ -44,12 +44,14 @@ export function withServerFree(egress: EgressTier, scenario: Scenario): EgressTi
 }
 
 /**
- * 플랜별 포함 전송량 합산(Hetzner·DO) — 매칭된 VM·K8s 노드 줄의 includedEgressGb × 대수.
+ * 플랜별 포함 전송량 합산(Hetzner·DO·Linode) — 매칭된 VM·K8s 노드 줄의 includedEgressGb × 대수 + 오브젝트 카드분(Linode).
  * 매칭은 다른 카드의 결과라 견적 줄을 다 만든 뒤 index.ts에서 egress 줄을 다시 계산한다
  */
-export function pooledFromLines(egress: EgressTier, lines: EstimateLine[]): EgressTier {
-  const pool = lines.reduce((sum, l) => sum + (l.kind === 'vm' && l.matched ? (l.matched.includedEgressGb ?? 0) * l.spec.count : 0), 0);
-  return withFreePool(egress, pool);
+export function pooledFromLines(egress: EgressTier, lines: EstimateLine[], storage: StorageSku[]): EgressTier {
+  const vms = lines.reduce((sum, l) => sum + (l.kind === 'vm' && l.matched ? (l.matched.includedEgressGb ?? 0) * l.spec.count : 0), 0);
+  const hasObject = lines.some((l) => l.kind === 'storage' && l.storageKind === 'object-standard');
+  const object = hasObject ? (storage.find((s) => s.kind === 'object-standard')?.includedEgressGb ?? 0) : 0;
+  return withFreePool(egress, vms + object);
 }
 
 /** 유료 구간 앞에 pool GB 무료 구간을 붙인다 (경계가 pool보다 작은 구간은 pool로 밀어 뒤집히지 않게) */

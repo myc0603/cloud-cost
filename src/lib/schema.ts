@@ -4,7 +4,7 @@
  */
 
 /** 플랫폼 목록·라벨·미제공 구성 요소는 providers.ts */
-export type Provider = 'aws' | 'azure' | 'gcp' | 'oci' | 'ncp' | 'scp' | 'nhn' | 'kt' | 'do';
+export type Provider = 'aws' | 'azure' | 'gcp' | 'oci' | 'ncp' | 'scp' | 'nhn' | 'kt' | 'do' | 'linode';
 
 /** CPU 아키텍처. arm = Graviton(AWS)·Ampere(Azure/GCP) 계열 */
 export type Arch = 'x86' | 'arm';
@@ -48,6 +48,8 @@ export interface StorageSku {
   /** 월 기본료 (DO Spaces 구독) — 있으면 includedGb까지는 기본료에 포함, 넘는 용량만 pricePerGbMonth */
   monthlyBase?: number;
   includedGb?: number;
+  /** 계정 트래픽 풀에 보태는 월 GB (Linode 오브젝트 1TB) — EgressTier.pooledFromVms 플랫폼에서 이 카드가 시나리오에 있으면 합산 */
+  includedEgressGb?: number;
 }
 
 /**
@@ -67,8 +69,8 @@ export interface EgressTier {
    */
   perServerFree?: { gb: number; largeGb: number; largeFromRamGb: number };
   /**
-   * 플랜별 포함 전송량을 계정 단위로 합산 (Hetzner·DO) — 시나리오에서 매칭된 VM·K8s 노드의 VmSku.includedEgressGb × 대수를
-   * tiers 앞에 무료로 둔다. 있으면 tiers는 무료 구간 없는 유료 구간(누적 사용량 기준)
+   * 플랜별 포함 전송량을 계정 단위로 합산 (Hetzner·DO·Linode) — 시나리오에서 매칭된 VM·K8s 노드의 VmSku.includedEgressGb × 대수
+   * (+ 오브젝트 카드가 있으면 StorageSku.includedEgressGb)를 tiers 앞에 무료로 둔다. 있으면 tiers는 무료 구간 없는 유료 구간(누적 사용량 기준)
    */
   pooledFromVms?: true;
 }

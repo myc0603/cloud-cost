@@ -47,6 +47,7 @@ const PRICING: Record<Provider, ProviderPricing> = {
   nhn: { vm: [], storage: [], egress: null, k8s: null, lb: null, nat: null, db: null, cache: null, container: null, cdn: null, logs: null },
   kt: { vm: [], storage: [], egress: null, k8s: null, lb: null, nat: null, db: null, cache: null, container: null, cdn: null, logs: null },
   do: { vm: [], storage: [], egress: null, k8s: null, lb: null, nat: null, db: null, cache: null, container: null, cdn: null, logs: null },
+  linode: { vm: [], storage: [], egress: null, k8s: null, lb: null, nat: null, db: null, cache: null, container: null, cdn: null, logs: null },
   gcp: {
     vm: FIXTURE,
     storage: [
@@ -788,4 +789,14 @@ test('CDN: 기본료가 오브젝트 구독과 같은 것(DO Spaces CDN)은 오�
   };
   assert.equal(doLine({ cdn }, [{ type: 'cdn', gb: 2048, requestsM: 10 }], 'cdn')[0].monthlyUsd, 15.24); // 5 + 1024 × 0.01
   assert.equal(doLine({ cdn }, [{ type: 'object', gb: 10 }, { type: 'cdn', gb: 2048, requestsM: 10 }], 'cdn')[0].monthlyUsd, 10.24);
+});
+
+test('트래픽: 오브젝트 카드가 있으면 오브젝트의 포함 전송량(Linode 1TB)도 계정 풀에 합산', () => {
+  const egress: EgressTier = { provider: 'gcp', region: 'seoul', freeGb: 0, tiers: [{ upToGb: null, pricePerGb: 0.005 }], pooledFromVms: true };
+  const storage = [{ provider: 'gcp' as const, region: 'seoul' as const, kind: 'object-standard' as const, pricePerGbMonth: 0.02, monthlyBase: 5, includedGb: 250, includedEgressGb: 1000 }];
+  const line = (resources: Resource[]) => doLine({ egress, storage }, resources, 'egress')[0];
+  assert.equal(line([{ type: 'egress', gb: 3000 }]).monthlyUsd, 15); // 오브젝트 없음 → 3000 × 0.005
+  const withObject = line([{ type: 'object', gb: 100 }, { type: 'egress', gb: 3000 }]);
+  assert.ok(withObject.kind === 'egress' && withObject.freeGb === 1000);
+  assert.equal(withObject.monthlyUsd, 10); // 2000 × 0.005
 });

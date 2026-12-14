@@ -75,7 +75,7 @@ export function estimate(
         : resourceDef(r).estimate(r, { index, pricing: p, opts, pick: overrides[provider]?.[index], scenario }),
     );
     if (p.egress?.pooledFromVms) {
-      const pooled = pooledFromLines(p.egress, lines);
+      const pooled = pooledFromLines(p.egress, lines, p.storage);
       lines = lines.map((l) => (l.kind === 'egress' ? egressLine(l.resourceIndex, l.gb, pooled) : l));
     }
 

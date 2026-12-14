@@ -1,7 +1,8 @@
 /**
  * 수집기 진입점 — 플랫폼별 수집을 오케스트레이션한다.
- * 실행: tsx collector/main.ts [all|gcp|aws|azure|oci|ncp|scp|nhn|kt|do|linode] [--force]
+ * 실행: tsx collector/main.ts [all|gcp|aws|azure|oci|ncp|scp|nhn|kt|do|linode|vultr] [--force]
  *   - gcp: GCP_API_KEY 환경변수 또는 .env 필요
+ *   - vultr: VULTR_API_KEY 환경변수 또는 .env 필요 (없으면 vultr만 실패)
  *   - --force: 검증 실패를 무시하고 기록 (실제 대규모 가격 개편일 때만)
  * 산출: data/{provider}/{region}/vm.json · storage.json · egress.json · k8s.json · lb.json · nat.json · db.json · cache.json · container.json · cdn.json · logs.json + data/meta.json
  *
@@ -56,6 +57,7 @@ import { buildKtSnapshot, fetchKtDocs } from './providers/kt';
 import { buildNhnSnapshot, fetchNhnContentIds, fetchNhnPages, NHN_REGION } from './providers/nhn';
 import { buildDoSnapshot, fetchDoPages } from './providers/do';
 import { buildLinodeSnapshot, fetchLinodeApi } from './providers/linode';
+import { buildVultrSnapshot, fetchVultrApi } from './providers/vultr';
 import { buildOciSnapshot, fetchOciPriceList } from './providers/oci';
 import { buildScpSnapshot, fetchScpPriceFiles } from './providers/scp';
 import { validateSnapshot, type Snapshot } from './validate';
@@ -245,6 +247,18 @@ async function collectLinodeJobs(): Promise<Job[]> {
   }));
 }
 
+/** Vultr — 공식 API(VM은 공개, DB·스토리지 등급·트래픽 단가는 API 키) + 요금표 없는 상품은 요금 페이지 상수 */
+async function collectVultrJobs(): Promise<Job[]> {
+  console.log('[vultr] API 수집 중... (plans 공개 + databases·blocks·object-storage·bandwidth 키 필요)');
+  const api = await fetchVultrApi(process.env.VULTR_API_KEY);
+  return regionsOf('vultr').map((region) => ({
+    provider: 'vultr',
+    region,
+    snap: buildVultrSnapshot(api, region, REGION_CODES[region].vultr!),
+    vmSamples: ['vc2-2c-4gb', 'vhp-2c-4gb-amd', 'voc-g-2c-8gb-50s-amd'],
+  }));
+}
+
 async function collectOciJobs(): Promise<Job[]> {
   console.log('[oci] 가격 목록 API 수집 중...');
   const items = await fetchOciPriceList();
@@ -306,8 +320,8 @@ async function collectKtJobs(usdKrw: Meta['usdKrw']): Promise<Job[]> {
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const target = args.find((a) => !a.startsWith('--')) ?? 'all';
-if (!['gcp', 'aws', 'azure', 'oci', 'ncp', 'scp', 'nhn', 'kt', 'do', 'linode', 'all'].includes(target)) {
-  console.error(`알 수 없는 대상: ${target} (all | gcp | aws | azure | oci | ncp | scp | nhn | kt | do | linode)`);
+if (!['gcp', 'aws', 'azure', 'oci', 'ncp', 'scp', 'nhn', 'kt', 'do', 'linode', 'vultr', 'all'].includes(target)) {
+  console.error(`알 수 없는 대상: ${target} (all | gcp | aws | azure | oci | ncp | scp | nhn | kt | do | linode | vultr)`);
   process.exit(1);
 }
 
@@ -326,6 +340,7 @@ const COLLECTORS: [name: string, run: () => Promise<Job[]>][] = [
   ['kt', () => collectKtJobs(usdKrw)],
   ['do', collectDoJobs],
   ['linode', collectLinodeJobs],
+  ['vultr', collectVultrJobs],
 ];
 const jobs: Job[] = [];
 const failed: string[] = [];

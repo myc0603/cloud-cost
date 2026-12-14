@@ -20,6 +20,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>OCI — 가격 목록 API (전 품목, 리전과 무관한 단일가)</li>
         <li className={LI}>DigitalOcean — 공식 요금 페이지가 쓰는 가격 데이터 (리전과 무관한 단일가) + 공식 리전별 제공 현황</li>
         <li className={LI}>Akamai(Linode) — 공개 가격 API (리전 예외가 포함)</li>
+        <li className={LI}>Vultr — 공식 API(VM은 공개, DB·스토리지·트래픽 단가는 API 키) + API에 없는 정액 상품은 공식 요금 페이지 값</li>
         <li className={LI}>NCP(네이버 클라우드) — 공식 요금 계산기가 쓰는 요금 API (원화, 리전별)</li>
         <li className={LI}>삼성 SCP — 공식 요금 페이지가 쓰는 요금 데이터 파일 (원화)</li>
         <li className={LI}>NHN Cloud — 공식 요금 페이지가 서비스별로 불러오는 요금표 (원화, 리전별)</li>
@@ -245,6 +246,37 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>약정 상품이 없어 1·3년 약정 기준에서도 정가입니다.</li>
       </ul>
 
+      <h2 className={H2}>Vultr 비교 기준</h2>
+      <p className={P}>
+        7개 리전을 모두 제공합니다(서울 icn, 도쿄 nrt, 싱가포르 sgp, 미국 동부 ewr(뉴저지), 미국 서부 sea(시애틀), 프랑크푸르트 fra, 런던 lhr). VM·DB·캐시·블록·오브젝트
+        가격과 트래픽 초과 단가는 공식 API에서 받고, API에 요금표가 없는 로드밸런서·Kubernetes·NAT·CDN은 공식 요금 페이지 값(2026-12-14 확인)을 씁니다.
+        로그·서버리스 컨테이너는 상품이 없어 미제공입니다(Audit Logs는 계정 활동 기록용이라 다른 상품).
+      </p>
+      <ul className="mt-2 list-disc pl-5">
+        <li className={LI}>
+          VM은 Cloud Compute(Regular·High Frequency·High Performance), Optimized Cloud, VX1입니다. 월 상한이 있는 플랜은 <b>월 요금 ÷ 730</b>, VX1은 시간 요금
+          그대로입니다. Cloud Compute는 공유 vCPU라 <b>버스트로 분류</b>합니다(요금 페이지 표현도 &ldquo;Burstable vCPU&rdquo;). VX1을 뺀 플랜은 부트 디스크가 포함된
+          가격이고, VX1은 부트 디스크를 블록 스토리지로 따로 씁니다.
+        </li>
+        <li className={LI}>
+          트래픽은 플랜 포함량을 <b>계정 전체로 합산</b>해 빼고 넘는 분량만 GB당 계산합니다. 계정에 주는 무료 트래픽 크레딧은 계정당 무료분이라 넣지 않습니다.
+        </li>
+        <li className={LI}>
+          블록 스토리지는 gp3 기본 성능(3,000 IOPS)에 가까운 <b>Performance 등급</b>(3,200 IOPS)이고, 이 등급이 없는 서울·프랑크푸르트는 한 단계 낮은 Premium
+          등급(1,500 IOPS)으로 계산합니다. 오브젝트 스토리지는 리전에서 가장 싼 등급(싱가포르·미국 동부 Standard, 도쿄·미국 서부·런던 Performance)이며 기본료에
+          1TB 저장이 포함됩니다. <b>서울·프랑크푸르트는 오브젝트 스토리지가 없어 미제공</b>입니다.
+        </li>
+        <li className={LI}>
+          로드밸런서(월 $10)·NAT 게이트웨이(시간당 $0.03)·CDN(월 $10)은 요금 페이지의 정액 부가 상품이라 처리량 요금 없이 계산합니다. <b>CDN은 &ldquo;월 $10부터&rdquo;로만
+          공개돼 대역폭당 요금은 확인되지 않았습니다</b> — 전송량이 많으면 실제 요금이 더 나올 수 있습니다. Kubernetes 컨트롤 플레인은 무료이며, 공개된 HA 티어 요금이
+          없어 다른 플랫폼처럼 SLA 티어로 맞추지 못했습니다.
+        </li>
+        <li className={LI}>
+          관리형 DB(MySQL·PostgreSQL)는 1노드 플랜이고 <b>스토리지는 플랜 디스크에 포함</b>됩니다. 이중화는 같은 사양의 2노드 플랜입니다. 캐시는 관리형 Valkey이며
+          노드 메모리를 캐시 용량으로 봅니다(추정). 약정 상품은 없습니다.
+        </li>
+      </ul>
+
       <h2 className={H2}>NCP(네이버 클라우드) 비교 기준</h2>
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
@@ -387,6 +419,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         <li className={LI}>OCI — price list API (every product; one price for all regions)</li>
         <li className={LI}>DigitalOcean — the pricing data behind its official pricing pages (one price for all regions), plus its official regional availability data</li>
         <li className={LI}>Akamai (Linode) — public pricing API (including regional price exceptions)</li>
+        <li className={LI}>Vultr — official API (VMs public; databases, storage and transfer rates with an API key), plus official pricing-page values for flat-rate products the API doesn&rsquo;t list</li>
         <li className={LI}>NCP (NAVER Cloud) — the pricing API behind the official cost calculator (KRW, per region)</li>
         <li className={LI}>Samsung SCP — the price data files behind the official pricing page (KRW)</li>
         <li className={LI}>NHN Cloud — the per-service price tables loaded by the official pricing page (KRW, per region)</li>
@@ -632,6 +665,42 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           high availability uses two nodes.
         </li>
         <li className={LI}>There are no commitment products, so 1- and 3-year commitments stay at on-demand prices.</li>
+      </ul>
+
+      <h2 className={H2}>Vultr comparison basis</h2>
+      <p className={P}>
+        Vultr covers all seven regions (Seoul icn, Tokyo nrt, Singapore sgp, US East ewr (New Jersey), US West sea (Seattle), Frankfurt fra,
+        London lhr). VM, database, cache, block and object storage prices and the transfer overage rate come from the official API; load
+        balancers, Kubernetes, NAT and CDN have no price list in the API, so they use values from the official pricing page (checked
+        2026-12-14). Logs and serverless containers are not offered (Audit Logs records account activity, a different product).
+      </p>
+      <ul className="mt-2 list-disc pl-5">
+        <li className={LI}>
+          VMs cover Cloud Compute (Regular, High Frequency, High Performance), Optimized Cloud and VX1. Plans with a monthly cap use{' '}
+          <b>monthly price ÷ 730</b>; VX1 uses its hourly price. Cloud Compute uses shared vCPUs and <b>counts as burstable</b> (the pricing
+          page calls it &ldquo;Burstable vCPU&rdquo;). Prices include a boot disk except VX1, which boots from separate block storage.
+        </li>
+        <li className={LI}>
+          Plan transfer allowances are <b>pooled across the account</b>; we subtract them and charge per GB beyond. The account-level free
+          transfer credit is a per-account allowance and isn&rsquo;t included.
+        </li>
+        <li className={LI}>
+          Block storage uses the <b>Performance tier</b> (3,200 IOPS), closest to gp3&rsquo;s 3,000 IOPS baseline; Seoul and Frankfurt lack
+          it and use the Premium tier (1,500 IOPS). Object storage uses the cheapest tier in the region (Standard in Singapore and US East,
+          Performance in Tokyo, US West and London), with 1 TB of storage included in the base price. <b>Seoul and Frankfurt have no object
+          storage</b>, so it is not offered there.
+        </li>
+        <li className={LI}>
+          Load balancers ($10/month), NAT gateways ($0.03/hour) and CDN ($10/month) are flat-rate add-ons on the pricing page, so no
+          processing fee is added. <b>CDN is listed only as &ldquo;starting at $10/month&rdquo;; its per-GB pricing couldn&rsquo;t be
+          confirmed</b>, so heavy transfer may cost more. The Kubernetes control plane is free; no HA tier price is published, so it
+          can&rsquo;t be matched to the SLA tier used elsewhere.
+        </li>
+        <li className={LI}>
+          Managed databases (MySQL, PostgreSQL) use single-node plans with <b>storage included in the plan&rsquo;s disk</b>; high
+          availability uses the matching two-node plan. Caches use managed Valkey, counting node memory as cache capacity (an estimate). No
+          commitment products.
+        </li>
       </ul>
 
       <h2 className={H2}>NCP (NAVER Cloud) comparison basis</h2>

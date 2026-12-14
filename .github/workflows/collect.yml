@@ -3,6 +3,7 @@
 # 사전 준비 (GitHub에 레포 올린 뒤 1회):
 #   레포 Settings → Secrets and variables → Actions → New repository secret
 #   이름 GCP_API_KEY, 값은 GCP 콘솔에서 발급한 API 키
+#   이름 VULTR_API_KEY, 값은 Vultr 계정 API 키 (DB·스토리지 등급·트래픽 단가 조회용, 없으면 vultr만 실패)
 #
 # 흐름: 매일 수집 → 검증(급변·건수 급감 시 잡 실패 = 커밋 없음 + GitHub 이메일 알림)
 #       → 변경분 커밋 & push → push가 Vercel 자동 재배포를 트리거 (배포 = 데이터 갱신)
@@ -32,6 +33,7 @@ jobs:
         run: npm run collect
         env:
           GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
+          VULTR_API_KEY: ${{ secrets.VULTR_API_KEY }}
 
       # always: 일부 플랫폼이 수집·검증에 실패해도(수집기가 그 플랫폼만 건너뛰고 나머지를 기록) 성공한 데이터는 커밋한다.
       # 잡은 실패로 남아 알림이 간다

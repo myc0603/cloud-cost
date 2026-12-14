@@ -17,7 +17,8 @@
     "collect:kt": "tsx collector/main.ts kt",
     "collect:do": "tsx collector/main.ts do",
     "collect:linode": "tsx collector/main.ts linode",
-    "test": "node --import tsx --test src/lib/estimator/estimator.test.ts src/lib/scenario-url.test.ts src/lib/display.test.ts collector/providers/aws.test.ts collector/providers/azure.test.ts collector/providers/oci.test.ts collector/providers/ncp.test.ts collector/providers/scp.test.ts collector/providers/nhn.test.ts collector/providers/kt.test.ts collector/providers/do.test.ts collector/providers/linode.test.ts collector/validate.test.ts collector/pick.test.ts && npm run test:collector",
+    "collect:vultr": "tsx collector/main.ts vultr",
+    "test": "node --import tsx --test src/lib/estimator/estimator.test.ts src/lib/scenario-url.test.ts src/lib/display.test.ts collector/providers/aws.test.ts collector/providers/azure.test.ts collector/providers/oci.test.ts collector/providers/ncp.test.ts collector/providers/scp.test.ts collector/providers/nhn.test.ts collector/providers/kt.test.ts collector/providers/do.test.ts collector/providers/linode.test.ts collector/providers/vultr.test.ts collector/validate.test.ts collector/pick.test.ts && npm run test:collector",
     "test:collector": "tsx collector/providers/gcp.test.ts",
     "typecheck": "tsc --noEmit"
   },

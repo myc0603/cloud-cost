@@ -1,13 +1,13 @@
 {
   "meta": {
     "siteTitle": "How Much Cloud — Cloud Cost Comparison",
-    "siteDescription": "Compare estimated monthly costs for your workload across AWS, Azure, GCP, OCI, DigitalOcean, Akamai (Linode), NAVER Cloud (NCP), Samsung Cloud Platform (SCP), NHN Cloud, and KT Cloud — side by side.",
-    "instancesTitle": "AWS vs Azure vs GCP vs OCI vs DigitalOcean vs Linode vs NCP vs SCP vs NHN vs KT Instance Price Comparison | How Much Cloud",
-    "instancesDescription": "Compare vCPU/RAM specs and hourly/monthly prices of AWS EC2, Azure VM, GCP Compute Engine, OCI Compute, DigitalOcean Droplet, Akamai (Linode) Compute, NAVER Cloud (NCP) Server, Samsung SCP Virtual Server, NHN Cloud Instance, and KT Cloud Server instances in one table. Linux on-demand list prices across 7 regions in Asia, the US and Europe.",
+    "siteDescription": "Compare estimated monthly costs for your workload across AWS, Azure, GCP, OCI, DigitalOcean, Akamai (Linode), Vultr, NAVER Cloud (NCP), Samsung Cloud Platform (SCP), NHN Cloud, and KT Cloud — side by side.",
+    "instancesTitle": "AWS vs Azure vs GCP vs OCI vs DigitalOcean vs Linode vs Vultr vs NCP vs SCP vs NHN vs KT Instance Price Comparison | How Much Cloud",
+    "instancesDescription": "Compare vCPU/RAM specs and hourly/monthly prices of AWS EC2, Azure VM, GCP Compute Engine, OCI Compute, DigitalOcean Droplet, Akamai (Linode) Compute, Vultr Cloud Compute, NAVER Cloud (NCP) Server, Samsung SCP Virtual Server, NHN Cloud Instance, and KT Cloud Server instances in one table. Linux on-demand list prices across 7 regions in Asia, the US and Europe.",
     "methodologyTitle": "Data Sources & Methodology | How Much Cloud",
     "methodologyDescription": "How we collect prices from the official cloud pricing APIs, validate them daily, and compute estimates — including comparison rules and limitations.",
     "ogHeadline": "Cloud costs,\nside by side",
-    "ogSubtitle": "AWS · Azure · GCP · OCI · DO · Linode · NCP · SCP · NHN · KT monthly cost"
+    "ogSubtitle": "AWS · Azure · GCP · OCI · DO · Linode · Vultr · NCP · SCP · NHN · KT monthly cost"
   },
   "nav": {
     "brand": "How Much Cloud",
@@ -17,7 +17,7 @@
   },
   "home": {
     "title": "Cost estimator",
-    "subtitle": "Enter the specs you need and compare estimated monthly costs across AWS · Azure · GCP · OCI · DigitalOcean · Linode · NCP · Samsung SCP · NHN Cloud · KT Cloud side by side."
+    "subtitle": "Enter the specs you need and compare estimated monthly costs across AWS · Azure · GCP · OCI · DigitalOcean · Linode · Vultr · NCP · Samsung SCP · NHN Cloud · KT Cloud side by side."
   },
   "freshness": {
     "collected": "Prices collected {date}",
@@ -110,9 +110,9 @@
     "dbEngine": "Engine",
     "dbStorageGb": "Storage (GB)",
     "dbHa": "High availability",
-    "dbHaHint": "Standby replica for high availability (AWS Multi-AZ · Azure HA · GCP Regional · OCI multi-node · DigitalOcean/NCP/SCP/NHN two servers · KT MySQL and Linode three nodes) — roughly doubles compute and storage (triples for OCI MySQL and Linode, which run 3 instances)",
+    "dbHaHint": "Standby replica for high availability (AWS Multi-AZ · Azure HA · GCP Regional · OCI multi-node · DigitalOcean/Vultr/NCP/SCP/NHN two servers · KT MySQL and Linode three nodes) — roughly doubles compute and storage (triples for OCI MySQL and Linode, which run 3 instances)",
     "cacheMemoryGb": "Memory (GB)",
-    "cacheHaHint": "High availability with a replica (AWS replica node · Azure two-node · GCP Standard tier · OCI/DigitalOcean/Linode/NCP/SCP/NHN replica node)",
+    "cacheHaHint": "High availability with a replica (AWS replica node · Azure two-node · GCP Standard tier · OCI/DigitalOcean/Linode/Vultr/NCP/SCP/NHN replica node)",
     "remove": "Remove",
     "removeAria": "Remove this resource",
     "vcpu": "vCPU",
@@ -146,7 +146,7 @@
     "onDemandShort": "on-demand",
     "sudNote": "(sustained use discount not applied — up to {pct}% off automatically if run all month)",
     "commitNotice": "{years}-year commitment prices (no upfront) — committed charges are billed for the whole term whether or not you use them.",
-    "commitDetail": "Commitment products: AWS EC2 Instance Savings Plans and RDS/ElastiCache reservations, Azure reservations, GCP committed use discounts (CUDs), Samsung SCP Planned Compute (instance-type commitments), KT online VM commitments (VMs only, discount rate). OCI, DigitalOcean, Linode, NCP and NHN publish no per-resource commitments, so they stay at on-demand prices. Commitments apply only to VM, K8s node, DB, cache and container compute; storage, traffic, CDN, logs, load balancers, NAT and K8s control planes stay at on-demand prices.",
+    "commitDetail": "Commitment products: AWS EC2 Instance Savings Plans and RDS/ElastiCache reservations, Azure reservations, GCP committed use discounts (CUDs), Samsung SCP Planned Compute (instance-type commitments), KT online VM commitments (VMs only, discount rate). OCI, DigitalOcean, Linode, Vultr, NCP and NHN publish no per-resource commitments, so they stay at on-demand prices. Commitments apply only to VM, K8s node, DB, cache and container compute; storage, traffic, CDN, logs, load balancers, NAT and K8s control planes stay at on-demand prices.",
     "noData": "No data",
     "egressLine": "Outbound traffic {gb}GB",
     "freeApplied": "({gb}GB free tier applied)",
@@ -177,7 +177,7 @@
     "dataPending": "Data coming soon",
     "notOffered": "Not offered in this region",
     "unavailable": "Not available",
-    "footnote": "Linux on-demand list prices (or the selected commitment prices) × 730 hours/month. Per-account free allowances not included. The arrow (→) marks the cheapest instance that satisfies your specs, matched automatically. Storage compares general-purpose SSDs (gp3 · Premium SSD v2 · Balanced PD · OCI Balanced · DigitalOcean/Linode Volumes · NCP/SCP/NHN/KT SSD) and standard object tiers; traffic uses tiered internet-routing rates.",
+    "footnote": "Linux on-demand list prices (or the selected commitment prices) × 730 hours/month. Per-account free allowances not included. The arrow (→) marks the cheapest instance that satisfies your specs, matched automatically. Storage compares general-purpose SSDs (gp3 · Premium SSD v2 · Balanced PD · OCI Balanced · DigitalOcean/Linode Volumes · Vultr Block Storage · NCP/SCP/NHN/KT SSD) and standard object tiers; traffic uses tiered internet-routing rates.",
     "calcBasis": "How it's calculated",
     "notOfferedLine": "not offered by {provider}",
     "notOfferedRetention": "{provider} keeps logs for at most {days} days",
@@ -208,7 +208,7 @@
   },
   "instances": {
     "title": "Instance price comparison",
-    "subtitle": "{count, number} AWS · Azure · GCP · OCI · DigitalOcean · Linode · NCP · SCP · NHN · KT instances — Linux on-demand list prices (USD).",
+    "subtitle": "{count, number} AWS · Azure · GCP · OCI · DigitalOcean · Linode · Vultr · NCP · SCP · NHN · KT instances — Linux on-demand list prices (USD).",
     "region": "Region",
     "regionLabel": {
       "seoul": "Seoul",

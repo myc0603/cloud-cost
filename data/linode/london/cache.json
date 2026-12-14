@@ -1,0 +1,64 @@
+{
+  "provider": "linode",
+  "region": "london",
+  "engine": "Valkey",
+  "nodes": [
+    {
+      "sku": "g7-dedicated-4-2",
+      "memoryGb": 4,
+      "burstable": false,
+      "perHour": 0.080822,
+      "haPerHour": 0.160274
+    },
+    {
+      "sku": "g7-dedicated-8-4",
+      "memoryGb": 8,
+      "burstable": false,
+      "perHour": 0.160274,
+      "haPerHour": 0.320548
+    },
+    {
+      "sku": "g8-dedicated-4-2",
+      "memoryGb": 4,
+      "burstable": false,
+      "perHour": 0.0863,
+      "haPerHour": 0.1726
+    },
+    {
+      "sku": "g8-dedicated-8-4",
+      "memoryGb": 8,
+      "burstable": false,
+      "perHour": 0.1726,
+      "haPerHour": 0.3452
+    },
+    {
+      "sku": "g8-dedicated-8-2",
+      "memoryGb": 8,
+      "burstable": false,
+      "perHour": 0.1479,
+      "haPerHour": 0.2959
+    },
+    {
+      "sku": "g8-dedicated-16-4",
+      "memoryGb": 16,
+      "burstable": false,
+      "perHour": 0.2959,
+      "haPerHour": 0.5918
+    },
+    {
+      "sku": "g8-dedicated-32-8",
+      "memoryGb": 32,
+      "burstable": false,
+      "perHour": 0.5918,
+      "haPerHour": 1.1836
+    },
+    {
+      "sku": "g8-dedicated-64-16",
+      "memoryGb": 64,
+      "burstable": false,
+      "perHour": 1.1836,
+      "haPerHour": 2.3671
+    }
+  ],
+  "gbTiers": null
+}

@@ -1,0 +1,12 @@
+{
+  "provider": "linode",
+  "region": "us-east",
+  "freeGb": 0,
+  "tiers": [
+    {
+      "upToGb": null,
+      "pricePerGb": 0.005
+    }
+  ],
+  "pooledFromVms": true
+}

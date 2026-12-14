@@ -1,0 +1,632 @@
+{
+  "provider": "linode",
+  "region": "singapore",
+  "engines": {
+    "mysql": {
+      "instances": [
+        {
+          "sku": "g6-nanode-1",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.021918,
+          "haPerHour": 0.050685,
+          "maxStorageGb": 9
+        },
+        {
+          "sku": "g6-standard-1",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.043836,
+          "haPerHour": 0.10137,
+          "maxStorageGb": 30
+        },
+        {
+          "sku": "g6-standard-2",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.086301,
+          "haPerHour": 0.20137,
+          "maxStorageGb": 58
+        },
+        {
+          "sku": "g6-standard-4",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.172603,
+          "haPerHour": 0.40274,
+          "maxStorageGb": 130
+        },
+        {
+          "sku": "g6-standard-6",
+          "vcpu": 6,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.345205,
+          "haPerHour": 0.805479,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "g6-standard-8",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": true,
+          "perHour": 0.690411,
+          "haPerHour": 1.610959,
+          "maxStorageGb": 576
+        },
+        {
+          "sku": "g6-standard-16",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": true,
+          "perHour": 1.380822,
+          "haPerHour": 3.221918,
+          "maxStorageGb": 1178
+        },
+        {
+          "sku": "g6-standard-20",
+          "vcpu": 20,
+          "ramGb": 96,
+          "burstable": true,
+          "perHour": 2.071233,
+          "haPerHour": 4.856164,
+          "maxStorageGb": 1788
+        },
+        {
+          "sku": "g6-standard-24",
+          "vcpu": 24,
+          "ramGb": 128,
+          "burstable": true,
+          "perHour": 2.761644,
+          "haPerHour": 6.473973,
+          "maxStorageGb": 2382
+        },
+        {
+          "sku": "g6-standard-32",
+          "vcpu": 32,
+          "ramGb": 192,
+          "burstable": true,
+          "perHour": 4.143836,
+          "haPerHour": 9.712329,
+          "maxStorageGb": 3600
+        },
+        {
+          "sku": "g6-dedicated-2",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": false,
+          "perHour": 0.093151,
+          "haPerHour": 0.282192,
+          "maxStorageGb": 58
+        },
+        {
+          "sku": "g6-dedicated-4",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.186301,
+          "haPerHour": 0.561644,
+          "maxStorageGb": 130
+        },
+        {
+          "sku": "g6-dedicated-8",
+          "vcpu": 8,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.373973,
+          "haPerHour": 1.121918,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "g6-dedicated-16",
+          "vcpu": 16,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.747945,
+          "haPerHour": 2.243836,
+          "maxStorageGb": 576
+        },
+        {
+          "sku": "g6-dedicated-32",
+          "vcpu": 32,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.606849,
+          "haPerHour": 4.738356,
+          "maxStorageGb": 1178
+        },
+        {
+          "sku": "g6-dedicated-48",
+          "vcpu": 48,
+          "ramGb": 96,
+          "burstable": false,
+          "perHour": 2.409589,
+          "haPerHour": 7.116438,
+          "maxStorageGb": 1788
+        },
+        {
+          "sku": "g6-dedicated-50",
+          "vcpu": 50,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 3.206849,
+          "haPerHour": 9.231507,
+          "maxStorageGb": 2324
+        },
+        {
+          "sku": "g6-dedicated-56",
+          "vcpu": 56,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 6.416438,
+          "haPerHour": 18.565753,
+          "maxStorageGb": 4704
+        },
+        {
+          "sku": "g7-premium-2",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": false,
+          "perHour": 0.111781,
+          "haPerHour": 0.336986,
+          "maxStorageGb": 58
+        },
+        {
+          "sku": "g7-premium-4",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.223562,
+          "haPerHour": 0.673973,
+          "maxStorageGb": 130
+        },
+        {
+          "sku": "g7-premium-8",
+          "vcpu": 8,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.448767,
+          "haPerHour": 1.346301,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "g7-premium-16",
+          "vcpu": 16,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.897534,
+          "haPerHour": 2.692603,
+          "maxStorageGb": 576
+        },
+        {
+          "sku": "g7-premium-32",
+          "vcpu": 32,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.928219,
+          "haPerHour": 5.686027,
+          "maxStorageGb": 1178
+        },
+        {
+          "sku": "g7-premium-48",
+          "vcpu": 48,
+          "ramGb": 96,
+          "burstable": false,
+          "perHour": 2.891589,
+          "haPerHour": 8.539726,
+          "maxStorageGb": 1788
+        },
+        {
+          "sku": "g7-premium-50",
+          "vcpu": 50,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 3.848137,
+          "haPerHour": 11.077808,
+          "maxStorageGb": 2324
+        },
+        {
+          "sku": "g7-premium-56",
+          "vcpu": 56,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 7.706301,
+          "haPerHour": 22.278904,
+          "maxStorageGb": 4704
+        },
+        {
+          "sku": "g7-dedicated-4-2",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": false,
+          "perHour": 0.111781,
+          "haPerHour": 0.336986,
+          "maxStorageGb": 58
+        },
+        {
+          "sku": "g7-dedicated-8-4",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.223562,
+          "haPerHour": 0.673973,
+          "maxStorageGb": 130
+        },
+        {
+          "sku": "g7-dedicated-16-8",
+          "vcpu": 8,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.448767,
+          "haPerHour": 1.346301,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "g7-dedicated-32-16",
+          "vcpu": 16,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.897534,
+          "haPerHour": 2.692603,
+          "maxStorageGb": 576
+        },
+        {
+          "sku": "g7-dedicated-64-32",
+          "vcpu": 24,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.928219,
+          "haPerHour": 5.686027,
+          "maxStorageGb": 1178
+        },
+        {
+          "sku": "g7-dedicated-96-48",
+          "vcpu": 48,
+          "ramGb": 96,
+          "burstable": false,
+          "perHour": 2.891589,
+          "haPerHour": 8.539726,
+          "maxStorageGb": 1788
+        },
+        {
+          "sku": "g7-dedicated-128-50",
+          "vcpu": 50,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 3.848137,
+          "haPerHour": 11.077808,
+          "maxStorageGb": 2324
+        },
+        {
+          "sku": "g7-dedicated-256-56",
+          "vcpu": 56,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 7.706301,
+          "haPerHour": 22.278904,
+          "maxStorageGb": 4704
+        }
+      ],
+      "custom": null,
+      "storageGbMonth": 0,
+      "haStorageGbMonth": 0
+    },
+    "postgres": {
+      "instances": [
+        {
+          "sku": "g6-nanode-1",
+          "vcpu": 1,
+          "ramGb": 1,
+          "burstable": true,
+          "perHour": 0.021918,
+          "haPerHour": 0.050685,
+          "maxStorageGb": 9
+        },
+        {
+          "sku": "g6-standard-1",
+          "vcpu": 1,
+          "ramGb": 2,
+          "burstable": true,
+          "perHour": 0.043836,
+          "haPerHour": 0.10137,
+          "maxStorageGb": 30
+        },
+        {
+          "sku": "g6-standard-2",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": true,
+          "perHour": 0.086301,
+          "haPerHour": 0.20137,
+          "maxStorageGb": 58
+        },
+        {
+          "sku": "g6-standard-4",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": true,
+          "perHour": 0.172603,
+          "haPerHour": 0.40274,
+          "maxStorageGb": 130
+        },
+        {
+          "sku": "g6-standard-6",
+          "vcpu": 6,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.345205,
+          "haPerHour": 0.805479,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "g6-standard-8",
+          "vcpu": 8,
+          "ramGb": 32,
+          "burstable": true,
+          "perHour": 0.690411,
+          "haPerHour": 1.610959,
+          "maxStorageGb": 576
+        },
+        {
+          "sku": "g6-standard-16",
+          "vcpu": 16,
+          "ramGb": 64,
+          "burstable": true,
+          "perHour": 1.380822,
+          "haPerHour": 3.221918,
+          "maxStorageGb": 1178
+        },
+        {
+          "sku": "g6-standard-20",
+          "vcpu": 20,
+          "ramGb": 96,
+          "burstable": true,
+          "perHour": 2.071233,
+          "haPerHour": 4.856164,
+          "maxStorageGb": 1788
+        },
+        {
+          "sku": "g6-standard-24",
+          "vcpu": 24,
+          "ramGb": 128,
+          "burstable": true,
+          "perHour": 2.761644,
+          "haPerHour": 6.473973,
+          "maxStorageGb": 2382
+        },
+        {
+          "sku": "g6-standard-32",
+          "vcpu": 32,
+          "ramGb": 192,
+          "burstable": true,
+          "perHour": 4.143836,
+          "haPerHour": 9.712329,
+          "maxStorageGb": 3600
+        },
+        {
+          "sku": "g6-dedicated-2",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": false,
+          "perHour": 0.093151,
+          "haPerHour": 0.282192,
+          "maxStorageGb": 58
+        },
+        {
+          "sku": "g6-dedicated-4",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.186301,
+          "haPerHour": 0.561644,
+          "maxStorageGb": 130
+        },
+        {
+          "sku": "g6-dedicated-8",
+          "vcpu": 8,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.373973,
+          "haPerHour": 1.121918,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "g6-dedicated-16",
+          "vcpu": 16,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.747945,
+          "haPerHour": 2.243836,
+          "maxStorageGb": 576
+        },
+        {
+          "sku": "g6-dedicated-32",
+          "vcpu": 32,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.606849,
+          "haPerHour": 4.738356,
+          "maxStorageGb": 1178
+        },
+        {
+          "sku": "g6-dedicated-48",
+          "vcpu": 48,
+          "ramGb": 96,
+          "burstable": false,
+          "perHour": 2.409589,
+          "haPerHour": 7.116438,
+          "maxStorageGb": 1788
+        },
+        {
+          "sku": "g6-dedicated-50",
+          "vcpu": 50,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 3.206849,
+          "haPerHour": 9.231507,
+          "maxStorageGb": 2324
+        },
+        {
+          "sku": "g6-dedicated-56",
+          "vcpu": 56,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 6.416438,
+          "haPerHour": 18.565753,
+          "maxStorageGb": 4704
+        },
+        {
+          "sku": "g7-premium-2",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": false,
+          "perHour": 0.111781,
+          "haPerHour": 0.336986,
+          "maxStorageGb": 58
+        },
+        {
+          "sku": "g7-premium-4",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.223562,
+          "haPerHour": 0.673973,
+          "maxStorageGb": 130
+        },
+        {
+          "sku": "g7-premium-8",
+          "vcpu": 8,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.448767,
+          "haPerHour": 1.346301,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "g7-premium-16",
+          "vcpu": 16,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.897534,
+          "haPerHour": 2.692603,
+          "maxStorageGb": 576
+        },
+        {
+          "sku": "g7-premium-32",
+          "vcpu": 32,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.928219,
+          "haPerHour": 5.686027,
+          "maxStorageGb": 1178
+        },
+        {
+          "sku": "g7-premium-48",
+          "vcpu": 48,
+          "ramGb": 96,
+          "burstable": false,
+          "perHour": 2.891589,
+          "haPerHour": 8.539726,
+          "maxStorageGb": 1788
+        },
+        {
+          "sku": "g7-premium-50",
+          "vcpu": 50,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 3.848137,
+          "haPerHour": 11.077808,
+          "maxStorageGb": 2324
+        },
+        {
+          "sku": "g7-premium-56",
+          "vcpu": 56,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 7.706301,
+          "haPerHour": 22.278904,
+          "maxStorageGb": 4704
+        },
+        {
+          "sku": "g7-dedicated-4-2",
+          "vcpu": 2,
+          "ramGb": 4,
+          "burstable": false,
+          "perHour": 0.111781,
+          "haPerHour": 0.336986,
+          "maxStorageGb": 58
+        },
+        {
+          "sku": "g7-dedicated-8-4",
+          "vcpu": 4,
+          "ramGb": 8,
+          "burstable": false,
+          "perHour": 0.223562,
+          "haPerHour": 0.673973,
+          "maxStorageGb": 130
+        },
+        {
+          "sku": "g7-dedicated-16-8",
+          "vcpu": 8,
+          "ramGb": 16,
+          "burstable": false,
+          "perHour": 0.448767,
+          "haPerHour": 1.346301,
+          "maxStorageGb": 280
+        },
+        {
+          "sku": "g7-dedicated-32-16",
+          "vcpu": 16,
+          "ramGb": 32,
+          "burstable": false,
+          "perHour": 0.897534,
+          "haPerHour": 2.692603,
+          "maxStorageGb": 576
+        },
+        {
+          "sku": "g7-dedicated-64-32",
+          "vcpu": 24,
+          "ramGb": 64,
+          "burstable": false,
+          "perHour": 1.928219,
+          "haPerHour": 5.686027,
+          "maxStorageGb": 1178
+        },
+        {
+          "sku": "g7-dedicated-96-48",
+          "vcpu": 48,
+          "ramGb": 96,
+          "burstable": false,
+          "perHour": 2.891589,
+          "haPerHour": 8.539726,
+          "maxStorageGb": 1788
+        },
+        {
+          "sku": "g7-dedicated-128-50",
+          "vcpu": 50,
+          "ramGb": 128,
+          "burstable": false,
+          "perHour": 3.848137,
+          "haPerHour": 11.077808,
+          "maxStorageGb": 2324
+        },
+        {
+          "sku": "g7-dedicated-256-56",
+          "vcpu": 56,
+          "ramGb": 256,
+          "burstable": false,
+          "perHour": 7.706301,
+          "haPerHour": 22.278904,
+          "maxStorageGb": 4704
+        }
+      ],
+      "custom": null,
+      "storageGbMonth": 0,
+      "haStorageGbMonth": 0
+    }
+  }
+}

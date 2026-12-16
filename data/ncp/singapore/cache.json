@@ -7,64 +7,64 @@
       "sku": "Redis 1.5GB",
       "memoryGb": 1.5,
       "burstable": false,
-      "perHour": 0.061143,
-      "haPerHour": 0.122286
+      "perHour": 0.060416,
+      "haPerHour": 0.120832
     },
     {
       "sku": "Redis 3GB",
       "memoryGb": 3,
       "burstable": false,
-      "perHour": 0.083033,
-      "haPerHour": 0.166066
+      "perHour": 0.082046,
+      "haPerHour": 0.164092
     },
     {
       "sku": "Redis 6.4GB",
       "memoryGb": 6.4,
       "burstable": false,
-      "perHour": 0.157008,
-      "haPerHour": 0.314016
+      "perHour": 0.155142,
+      "haPerHour": 0.310284
     },
     {
       "sku": "Redis 12.8GB",
       "memoryGb": 12.8,
       "burstable": false,
-      "perHour": 0.2959,
-      "haPerHour": 0.5918
+      "perHour": 0.292382,
+      "haPerHour": 0.584764
     },
     {
       "sku": "Redis 25.6GB",
       "memoryGb": 25.6,
       "burstable": false,
-      "perHour": 0.394031,
-      "haPerHour": 0.788062
+      "perHour": 0.389346,
+      "haPerHour": 0.778692
     },
     {
       "sku": "Redis 51.2GB",
       "memoryGb": 51.2,
       "burstable": false,
-      "perHour": 0.772964,
-      "haPerHour": 1.545928
+      "perHour": 0.763774,
+      "haPerHour": 1.527548
     },
     {
       "sku": "Redis 102.4GB",
       "memoryGb": 102.4,
       "burstable": false,
-      "perHour": 1.545929,
-      "haPerHour": 3.091858
+      "perHour": 1.527549,
+      "haPerHour": 3.055098
     },
     {
       "sku": "Redis 153.6GB",
       "memoryGb": 153.6,
       "burstable": false,
-      "perHour": 2.318893,
-      "haPerHour": 4.637786
+      "perHour": 2.291323,
+      "haPerHour": 4.582646
     },
     {
       "sku": "Redis 204.8GB",
       "memoryGb": 204.8,
       "burstable": false,
-      "perHour": 3.091857,
-      "haPerHour": 6.183714
+      "perHour": 3.055098,
+      "haPerHour": 6.110196
     }
   ],
   "gbTiers": null

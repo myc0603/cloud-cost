@@ -9,16 +9,16 @@
           "vcpu": 2,
           "ramGb": 4,
           "burstable": false,
-          "perHour": 0.154767,
-          "haPerHour": 0.309534,
+          "perHour": 0.154896,
+          "haPerHour": 0.309792,
           "commit": {
             "1y": {
-              "perHour": 0.10896,
-              "haPerHour": 0.21792
+              "perHour": 0.109051,
+              "haPerHour": 0.218102
             },
             "3y": {
-              "perHour": 0.101112,
-              "haPerHour": 0.202224
+              "perHour": 0.101196,
+              "haPerHour": 0.202392
             }
           }
         },
@@ -27,16 +27,16 @@
           "vcpu": 2,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.169648,
-          "haPerHour": 0.339296,
+          "perHour": 0.169789,
+          "haPerHour": 0.339578,
           "commit": {
             "1y": {
-              "perHour": 0.118847,
-              "haPerHour": 0.237694
+              "perHour": 0.118946,
+              "haPerHour": 0.237892
             },
             "3y": {
-              "perHour": 0.110285,
-              "haPerHour": 0.22057
+              "perHour": 0.110377,
+              "haPerHour": 0.220754
             }
           }
         },
@@ -45,16 +45,16 @@
           "vcpu": 2,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.196434,
-          "haPerHour": 0.392868,
+          "perHour": 0.196598,
+          "haPerHour": 0.393196,
           "commit": {
             "1y": {
-              "perHour": 0.137398,
-              "haPerHour": 0.274796
+              "perHour": 0.137513,
+              "haPerHour": 0.275026
             },
             "3y": {
-              "perHour": 0.127715,
-              "haPerHour": 0.25543
+              "perHour": 0.127822,
+              "haPerHour": 0.255644
             }
           }
         },
@@ -63,16 +63,16 @@
           "vcpu": 2,
           "ramGb": 24,
           "burstable": false,
-          "perHour": 0.222477,
-          "haPerHour": 0.444954,
+          "perHour": 0.222662,
+          "haPerHour": 0.445324,
           "commit": {
             "1y": {
-              "perHour": 0.155745,
-              "haPerHour": 0.31149
+              "perHour": 0.155875,
+              "haPerHour": 0.31175
             },
             "3y": {
-              "perHour": 0.144533,
-              "haPerHour": 0.289066
+              "perHour": 0.144654,
+              "haPerHour": 0.289308
             }
           }
         },
@@ -81,16 +81,16 @@
           "vcpu": 2,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.27977,
-          "haPerHour": 0.55954,
+          "perHour": 0.280004,
+          "haPerHour": 0.560008,
           "commit": {
             "1y": {
-              "perHour": 0.196108,
-              "haPerHour": 0.392216
+              "perHour": 0.196272,
+              "haPerHour": 0.392544
             },
             "3y": {
-              "perHour": 0.182144,
-              "haPerHour": 0.364288
+              "perHour": 0.182296,
+              "haPerHour": 0.364592
             }
           }
         },
@@ -99,16 +99,16 @@
           "vcpu": 4,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.331111,
-          "haPerHour": 0.662222,
+          "perHour": 0.331387,
+          "haPerHour": 0.662774,
           "commit": {
             "1y": {
-              "perHour": 0.231375,
-              "haPerHour": 0.46275
+              "perHour": 0.231568,
+              "haPerHour": 0.463136
             },
             "3y": {
-              "perHour": 0.214761,
-              "haPerHour": 0.429522
+              "perHour": 0.21494,
+              "haPerHour": 0.42988
             }
           }
         },
@@ -117,16 +117,16 @@
           "vcpu": 4,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.359386,
-          "haPerHour": 0.718772,
+          "perHour": 0.359685,
+          "haPerHour": 0.71937,
           "commit": {
             "1y": {
-              "perHour": 0.251455,
-              "haPerHour": 0.50291
+              "perHour": 0.251665,
+              "haPerHour": 0.50333
             },
             "3y": {
-              "perHour": 0.233312,
-              "haPerHour": 0.466624
+              "perHour": 0.233506,
+              "haPerHour": 0.467012
             }
           }
         },
@@ -135,16 +135,16 @@
           "vcpu": 4,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.411471,
-          "haPerHour": 0.822942,
+          "perHour": 0.411814,
+          "haPerHour": 0.823628,
           "commit": {
             "1y": {
-              "perHour": 0.288251,
-              "haPerHour": 0.576502
+              "perHour": 0.288491,
+              "haPerHour": 0.576982
             },
             "3y": {
-              "perHour": 0.267763,
-              "haPerHour": 0.535526
+              "perHour": 0.267987,
+              "haPerHour": 0.535974
             }
           }
         },
@@ -153,16 +153,16 @@
           "vcpu": 4,
           "ramGb": 48,
           "burstable": false,
-          "perHour": 0.463555,
-          "haPerHour": 0.92711,
+          "perHour": 0.463942,
+          "haPerHour": 0.927884,
           "commit": {
             "1y": {
-              "perHour": 0.324741,
-              "haPerHour": 0.649482
+              "perHour": 0.325011,
+              "haPerHour": 0.650022
             },
             "3y": {
-              "perHour": 0.301501,
-              "haPerHour": 0.603002
+              "perHour": 0.301753,
+              "haPerHour": 0.603506
             }
           }
         },
@@ -171,16 +171,16 @@
           "vcpu": 4,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 0.554332,
-          "haPerHour": 1.108664,
+          "perHour": 0.554794,
+          "haPerHour": 1.109588,
           "commit": {
             "1y": {
-              "perHour": 0.388037,
-              "haPerHour": 0.776074
+              "perHour": 0.388361,
+              "haPerHour": 0.776722
             },
             "3y": {
-              "perHour": 0.360313,
-              "haPerHour": 0.720626
+              "perHour": 0.360614,
+              "haPerHour": 0.721228
             }
           }
         },
@@ -189,16 +189,16 @@
           "vcpu": 6,
           "ramGb": 12,
           "burstable": false,
-          "perHour": 0.505967,
-          "haPerHour": 1.011934,
+          "perHour": 0.506389,
+          "haPerHour": 1.012778,
           "commit": {
             "1y": {
-              "perHour": 0.354605,
-              "haPerHour": 0.70921
+              "perHour": 0.354901,
+              "haPerHour": 0.709802
             },
             "3y": {
-              "perHour": 0.329123,
-              "haPerHour": 0.658246
+              "perHour": 0.329398,
+              "haPerHour": 0.658796
             }
           }
         },
@@ -207,16 +207,16 @@
           "vcpu": 6,
           "ramGb": 24,
           "burstable": false,
-          "perHour": 0.546891,
-          "haPerHour": 1.093782,
+          "perHour": 0.547347,
+          "haPerHour": 1.094694,
           "commit": {
             "1y": {
-              "perHour": 0.382635,
-              "haPerHour": 0.76527
+              "perHour": 0.382954,
+              "haPerHour": 0.765908
             },
             "3y": {
-              "perHour": 0.355319,
-              "haPerHour": 0.710638
+              "perHour": 0.355615,
+              "haPerHour": 0.71123
             }
           }
         },
@@ -225,16 +225,16 @@
           "vcpu": 6,
           "ramGb": 48,
           "burstable": false,
-          "perHour": 0.624275,
-          "haPerHour": 1.24855,
+          "perHour": 0.624795,
+          "haPerHour": 1.24959,
           "commit": {
             "1y": {
-              "perHour": 0.436657,
-              "haPerHour": 0.873314
+              "perHour": 0.437021,
+              "haPerHour": 0.874042
             },
             "3y": {
-              "perHour": 0.405467,
-              "haPerHour": 0.810934
+              "perHour": 0.405805,
+              "haPerHour": 0.81161
             }
           }
         },
@@ -243,16 +243,16 @@
           "vcpu": 6,
           "ramGb": 72,
           "burstable": false,
-          "perHour": 0.702402,
-          "haPerHour": 1.404804,
+          "perHour": 0.702988,
+          "haPerHour": 1.405976,
           "commit": {
             "1y": {
-              "perHour": 0.492003,
-              "haPerHour": 0.984006
+              "perHour": 0.492414,
+              "haPerHour": 0.984828
             },
             "3y": {
-              "perHour": 0.457042,
-              "haPerHour": 0.914084
+              "perHour": 0.457424,
+              "haPerHour": 0.914848
             }
           }
         },
@@ -261,16 +261,16 @@
           "vcpu": 6,
           "ramGb": 96,
           "burstable": false,
-          "perHour": 0.884699,
-          "haPerHour": 1.769398,
+          "perHour": 0.885437,
+          "haPerHour": 1.770874,
           "commit": {
             "1y": {
-              "perHour": 0.619107,
-              "haPerHour": 1.238214
+              "perHour": 0.619623,
+              "haPerHour": 1.239246
             },
             "3y": {
-              "perHour": 0.57487,
-              "haPerHour": 1.14974
+              "perHour": 0.57535,
+              "haPerHour": 1.1507
             }
           }
         },
@@ -279,16 +279,16 @@
           "vcpu": 8,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.679336,
-          "haPerHour": 1.358672,
+          "perHour": 0.679902,
+          "haPerHour": 1.359804,
           "commit": {
             "1y": {
-              "perHour": 0.475593,
-              "haPerHour": 0.951186
+              "perHour": 0.47599,
+              "haPerHour": 0.95198
             },
             "3y": {
-              "perHour": 0.441753,
-              "haPerHour": 0.883506
+              "perHour": 0.442122,
+              "haPerHour": 0.884244
             }
           }
         },
@@ -297,16 +297,16 @@
           "vcpu": 8,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.736629,
-          "haPerHour": 1.473258,
+          "perHour": 0.737243,
+          "haPerHour": 1.474486,
           "commit": {
             "1y": {
-              "perHour": 0.516058,
-              "haPerHour": 1.032116
+              "perHour": 0.516489,
+              "haPerHour": 1.032978
             },
             "3y": {
-              "perHour": 0.479262,
-              "haPerHour": 0.958524
+              "perHour": 0.479662,
+              "haPerHour": 0.959324
             }
           }
         },
@@ -315,16 +315,16 @@
           "vcpu": 8,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 0.844519,
-          "haPerHour": 1.689038,
+          "perHour": 0.845224,
+          "haPerHour": 1.690448,
           "commit": {
             "1y": {
-              "perHour": 0.590873,
-              "haPerHour": 1.181746
+              "perHour": 0.591366,
+              "haPerHour": 1.182732
             },
             "3y": {
-              "perHour": 0.548471,
-              "haPerHour": 1.096942
+              "perHour": 0.548929,
+              "haPerHour": 1.097858
             }
           }
         },
@@ -333,16 +333,16 @@
           "vcpu": 8,
           "ramGb": 96,
           "burstable": false,
-          "perHour": 0.948689,
-          "haPerHour": 1.897378,
+          "perHour": 0.94948,
+          "haPerHour": 1.89896,
           "commit": {
             "1y": {
-              "perHour": 0.663445,
-              "haPerHour": 1.32689
+              "perHour": 0.663999,
+              "haPerHour": 1.327998
             },
             "3y": {
-              "perHour": 0.616253,
-              "haPerHour": 1.232506
+              "perHour": 0.616767,
+              "haPerHour": 1.233534
             }
           }
         },
@@ -351,16 +351,16 @@
           "vcpu": 8,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.130242,
-          "haPerHour": 2.260484,
+          "perHour": 1.131185,
+          "haPerHour": 2.26237,
           "commit": {
             "1y": {
-              "perHour": 0.791466,
-              "haPerHour": 1.582932
+              "perHour": 0.792126,
+              "haPerHour": 1.584252
             },
             "3y": {
-              "perHour": 0.734794,
-              "haPerHour": 1.469588
+              "perHour": 0.735407,
+              "haPerHour": 1.470814
             }
           }
         },
@@ -369,16 +369,16 @@
           "vcpu": 10,
           "ramGb": 20,
           "burstable": false,
-          "perHour": 0.807316,
-          "haPerHour": 1.614632,
+          "perHour": 0.807989,
+          "haPerHour": 1.615978,
           "commit": {
             "1y": {
-              "perHour": 0.564983,
-              "haPerHour": 1.129966
+              "perHour": 0.565455,
+              "haPerHour": 1.13091
             },
             "3y": {
-              "perHour": 0.524518,
-              "haPerHour": 1.049036
+              "perHour": 0.524956,
+              "haPerHour": 1.049912
             }
           }
         },
@@ -387,16 +387,16 @@
           "vcpu": 10,
           "ramGb": 40,
           "burstable": false,
-          "perHour": 0.875026,
-          "haPerHour": 1.750052,
+          "perHour": 0.875756,
+          "haPerHour": 1.751512,
           "commit": {
             "1y": {
-              "perHour": 0.612685,
-              "haPerHour": 1.22537
+              "perHour": 0.613196,
+              "haPerHour": 1.226392
             },
             "3y": {
-              "perHour": 0.56906,
-              "haPerHour": 1.13812
+              "perHour": 0.569535,
+              "haPerHour": 1.13907
             }
           }
         },
@@ -405,16 +405,16 @@
           "vcpu": 10,
           "ramGb": 80,
           "burstable": false,
-          "perHour": 1.00375,
-          "haPerHour": 2.0075,
+          "perHour": 1.004587,
+          "haPerHour": 2.009174,
           "commit": {
             "1y": {
-              "perHour": 0.702483,
-              "haPerHour": 1.404966
+              "perHour": 0.703069,
+              "haPerHour": 1.406138
             },
             "3y": {
-              "perHour": 0.652131,
-              "haPerHour": 1.304262
+              "perHour": 0.652675,
+              "haPerHour": 1.30535
             }
           }
         },
@@ -423,16 +423,16 @@
           "vcpu": 10,
           "ramGb": 120,
           "burstable": false,
-          "perHour": 1.134706,
-          "haPerHour": 2.269412,
+          "perHour": 1.135653,
+          "haPerHour": 2.271306,
           "commit": {
             "1y": {
-              "perHour": 0.794626,
-              "haPerHour": 1.589252
+              "perHour": 0.795288,
+              "haPerHour": 1.590576
             },
             "3y": {
-              "perHour": 0.737852,
-              "haPerHour": 1.475704
+              "perHour": 0.738468,
+              "haPerHour": 1.476936
             }
           }
         },
@@ -441,16 +441,16 @@
           "vcpu": 10,
           "ramGb": 160,
           "burstable": false,
-          "perHour": 1.36388,
-          "haPerHour": 2.72776,
+          "perHour": 1.365017,
+          "haPerHour": 2.730034,
           "commit": {
             "1y": {
-              "perHour": 0.955773,
-              "haPerHour": 1.911546
+              "perHour": 0.95657,
+              "haPerHour": 1.91314
             },
             "3y": {
-              "perHour": 0.887482,
-              "haPerHour": 1.774964
+              "perHour": 0.888222,
+              "haPerHour": 1.776444
             }
           }
         },
@@ -459,16 +459,16 @@
           "vcpu": 12,
           "ramGb": 24,
           "burstable": false,
-          "perHour": 0.932319,
-          "haPerHour": 1.864638,
+          "perHour": 0.933097,
+          "haPerHour": 1.866194,
           "commit": {
             "1y": {
-              "perHour": 0.653151,
-              "haPerHour": 1.306302
+              "perHour": 0.653695,
+              "haPerHour": 1.30739
             },
             "3y": {
-              "perHour": 0.606264,
-              "haPerHour": 1.212528
+              "perHour": 0.60677,
+              "haPerHour": 1.21354
             }
           }
         },
@@ -477,16 +477,16 @@
           "vcpu": 12,
           "ramGb": 48,
           "burstable": false,
-          "perHour": 1.014911,
-          "haPerHour": 2.029822,
+          "perHour": 1.015758,
+          "haPerHour": 2.031516,
           "commit": {
             "1y": {
-              "perHour": 0.71074,
-              "haPerHour": 1.42148
+              "perHour": 0.711332,
+              "haPerHour": 1.422664
             },
             "3y": {
-              "perHour": 0.659776,
-              "haPerHour": 1.319552
+              "perHour": 0.660326,
+              "haPerHour": 1.320652
             }
           }
         },
@@ -495,16 +495,16 @@
           "vcpu": 12,
           "ramGb": 96,
           "burstable": false,
-          "perHour": 1.17191,
-          "haPerHour": 2.34382,
+          "perHour": 1.172887,
+          "haPerHour": 2.345774,
           "commit": {
             "1y": {
-              "perHour": 0.820515,
-              "haPerHour": 1.64103
+              "perHour": 0.8212,
+              "haPerHour": 1.6424
             },
             "3y": {
-              "perHour": 0.762111,
-              "haPerHour": 1.524222
+              "perHour": 0.762747,
+              "haPerHour": 1.525494
             }
           }
         },
@@ -513,16 +513,16 @@
           "vcpu": 12,
           "ramGb": 144,
           "burstable": false,
-          "perHour": 1.328165,
-          "haPerHour": 2.65633,
+          "perHour": 1.329272,
+          "haPerHour": 2.658544,
           "commit": {
             "1y": {
-              "perHour": 0.929985,
-              "haPerHour": 1.85997
+              "perHour": 0.930761,
+              "haPerHour": 1.861522
             },
             "3y": {
-              "perHour": 0.863325,
-              "haPerHour": 1.72665
+              "perHour": 0.864045,
+              "haPerHour": 1.72809
             }
           }
         },
@@ -531,16 +531,16 @@
           "vcpu": 12,
           "ramGb": 192,
           "burstable": false,
-          "perHour": 1.53948,
-          "haPerHour": 3.07896,
+          "perHour": 1.540764,
+          "haPerHour": 3.081528,
           "commit": {
             "1y": {
-              "perHour": 1.076659,
-              "haPerHour": 2.153318
+              "perHour": 1.077557,
+              "haPerHour": 2.155114
             },
             "3y": {
-              "perHour": 0.999907,
-              "haPerHour": 1.999814
+              "perHour": 1.000741,
+              "haPerHour": 2.001482
             }
           }
         },
@@ -549,16 +549,16 @@
           "vcpu": 14,
           "ramGb": 28,
           "burstable": false,
-          "perHour": 1.059555,
-          "haPerHour": 2.11911,
+          "perHour": 1.060439,
+          "haPerHour": 2.120878,
           "commit": {
             "1y": {
-              "perHour": 0.741318,
-              "haPerHour": 1.482636
+              "perHour": 0.741936,
+              "haPerHour": 1.483872
             },
             "3y": {
-              "perHour": 0.688417,
-              "haPerHour": 1.376834
+              "perHour": 0.688992,
+              "haPerHour": 1.377984
             }
           }
         },
@@ -567,16 +567,16 @@
           "vcpu": 14,
           "ramGb": 56,
           "burstable": false,
-          "perHour": 1.153308,
-          "haPerHour": 2.306616,
+          "perHour": 1.15427,
+          "haPerHour": 2.30854,
           "commit": {
             "1y": {
-              "perHour": 0.807876,
-              "haPerHour": 1.615752
+              "perHour": 0.80855,
+              "haPerHour": 1.6171
             },
             "3y": {
-              "perHour": 0.750083,
-              "haPerHour": 1.500166
+              "perHour": 0.750709,
+              "haPerHour": 1.501418
             }
           }
         },
@@ -585,16 +585,16 @@
           "vcpu": 14,
           "ramGb": 112,
           "burstable": false,
-          "perHour": 1.337837,
-          "haPerHour": 2.675674,
+          "perHour": 1.338953,
+          "haPerHour": 2.677906,
           "commit": {
             "1y": {
-              "perHour": 0.936611,
-              "haPerHour": 1.873222
+              "perHour": 0.937392,
+              "haPerHour": 1.874784
             },
             "3y": {
-              "perHour": 0.869542,
-              "haPerHour": 1.739084
+              "perHour": 0.870268,
+              "haPerHour": 1.740536
             }
           }
         },
@@ -603,16 +603,16 @@
           "vcpu": 14,
           "ramGb": 168,
           "burstable": false,
-          "perHour": 1.520879,
-          "haPerHour": 3.041758,
+          "perHour": 1.522147,
+          "haPerHour": 3.044294,
           "commit": {
             "1y": {
-              "perHour": 1.064529,
-              "haPerHour": 2.129058
+              "perHour": 1.065417,
+              "haPerHour": 2.130834
             },
             "3y": {
-              "perHour": 0.988594,
-              "haPerHour": 1.977188
+              "perHour": 0.989418,
+              "haPerHour": 1.978836
             }
           }
         },
@@ -621,16 +621,16 @@
           "vcpu": 14,
           "ramGb": 224,
           "burstable": false,
-          "perHour": 1.669693,
-          "haPerHour": 3.339386,
+          "perHour": 1.671085,
+          "haPerHour": 3.34217,
           "commit": {
             "1y": {
-              "perHour": 1.168393,
-              "haPerHour": 2.336786
+              "perHour": 1.169368,
+              "haPerHour": 2.338736
             },
             "3y": {
-              "perHour": 1.084813,
-              "haPerHour": 2.169626
+              "perHour": 1.085718,
+              "haPerHour": 2.171436
             }
           }
         },
@@ -639,16 +639,16 @@
           "vcpu": 16,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 1.183815,
-          "haPerHour": 2.36763,
+          "perHour": 1.184802,
+          "haPerHour": 2.369604,
           "commit": {
             "1y": {
-              "perHour": 0.828568,
-              "haPerHour": 1.657136
+              "perHour": 0.829259,
+              "haPerHour": 1.658518
             },
             "3y": {
-              "perHour": 0.76945,
-              "haPerHour": 1.5389
+              "perHour": 0.770091,
+              "haPerHour": 1.540182
             }
           }
         },
@@ -657,16 +657,16 @@
           "vcpu": 16,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.294681,
-          "haPerHour": 2.589362,
+          "perHour": 1.295761,
+          "haPerHour": 2.591522,
           "commit": {
             "1y": {
-              "perHour": 0.905828,
-              "haPerHour": 1.811656
+              "perHour": 0.906584,
+              "haPerHour": 1.813168
             },
             "3y": {
-              "perHour": 0.841308,
-              "haPerHour": 1.682616
+              "perHour": 0.84201,
+              "haPerHour": 1.68402
             }
           }
         },
@@ -675,16 +675,16 @@
           "vcpu": 16,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.505253,
-          "haPerHour": 3.010506,
+          "perHour": 1.506509,
+          "haPerHour": 3.013018,
           "commit": {
             "1y": {
-              "perHour": 1.053521,
-              "haPerHour": 2.107042
+              "perHour": 1.0544,
+              "haPerHour": 2.1088
             },
             "3y": {
-              "perHour": 0.978095,
-              "haPerHour": 1.95619
+              "perHour": 0.978911,
+              "haPerHour": 1.957822
             }
           }
         },
@@ -693,16 +693,16 @@
           "vcpu": 16,
           "ramGb": 192,
           "burstable": false,
-          "perHour": 1.715825,
-          "haPerHour": 3.43165,
+          "perHour": 1.717256,
+          "haPerHour": 3.434512,
           "commit": {
             "1y": {
-              "perHour": 1.201112,
-              "haPerHour": 2.402224
+              "perHour": 1.202114,
+              "haPerHour": 2.404228
             },
             "3y": {
-              "perHour": 1.115187,
-              "haPerHour": 2.230374
+              "perHour": 1.116117,
+              "haPerHour": 2.232234
             }
           }
         },
@@ -711,16 +711,16 @@
           "vcpu": 16,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 1.971785,
-          "haPerHour": 3.94357,
+          "perHour": 1.973429,
+          "haPerHour": 3.946858,
           "commit": {
             "1y": {
-              "perHour": 1.379587,
-              "haPerHour": 2.759174
+              "perHour": 1.380738,
+              "haPerHour": 2.761476
             },
             "3y": {
-              "perHour": 1.281329,
-              "haPerHour": 2.562658
+              "perHour": 1.282398,
+              "haPerHour": 2.564796
             }
           }
         },
@@ -729,16 +729,16 @@
           "vcpu": 24,
           "ramGb": 48,
           "burstable": false,
-          "perHour": 1.317748,
-          "haPerHour": 2.635496,
+          "perHour": 1.318847,
+          "haPerHour": 2.637694,
           "commit": {
             "1y": {
-              "perHour": 0.921423,
-              "haPerHour": 1.842846
+              "perHour": 0.922192,
+              "haPerHour": 1.844384
             },
             "3y": {
-              "perHour": 0.789733,
-              "haPerHour": 1.579466
+              "perHour": 0.790392,
+              "haPerHour": 1.580784
             }
           }
         },
@@ -747,16 +747,16 @@
           "vcpu": 24,
           "ramGb": 96,
           "burstable": false,
-          "perHour": 1.463585,
-          "haPerHour": 2.92717,
+          "perHour": 1.464806,
+          "haPerHour": 2.929612,
           "commit": {
             "1y": {
-              "perHour": 1.024064,
-              "haPerHour": 2.048128
+              "perHour": 1.024918,
+              "haPerHour": 2.049836
             },
             "3y": {
-              "perHour": 0.877798,
-              "haPerHour": 1.755596
+              "perHour": 0.878531,
+              "haPerHour": 1.757062
             }
           }
         },
@@ -765,16 +765,16 @@
           "vcpu": 24,
           "ramGb": 192,
           "burstable": false,
-          "perHour": 1.728474,
-          "haPerHour": 3.456948,
+          "perHour": 1.729916,
+          "haPerHour": 3.459832,
           "commit": {
             "1y": {
-              "perHour": 1.208655,
-              "haPerHour": 2.41731
+              "perHour": 1.209663,
+              "haPerHour": 2.419326
             },
             "3y": {
-              "perHour": 1.035786,
-              "haPerHour": 2.071572
+              "perHour": 1.03665,
+              "haPerHour": 2.0733
             }
           }
         },
@@ -783,16 +783,16 @@
           "vcpu": 24,
           "ramGb": 288,
           "burstable": false,
-          "perHour": 1.992619,
-          "haPerHour": 3.985238,
+          "perHour": 1.994281,
+          "haPerHour": 3.988562,
           "commit": {
             "1y": {
-              "perHour": 1.394672,
-              "haPerHour": 2.789344
+              "perHour": 1.395835,
+              "haPerHour": 2.79167
             },
             "3y": {
-              "perHour": 1.195404,
-              "haPerHour": 2.390808
+              "perHour": 1.196401,
+              "haPerHour": 2.392802
             }
           }
         },
@@ -801,16 +801,16 @@
           "vcpu": 32,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.756749,
-          "haPerHour": 3.513498,
+          "perHour": 1.758214,
+          "haPerHour": 3.516428,
           "commit": {
             "1y": {
-              "perHour": 1.229142,
-              "haPerHour": 2.458284
+              "perHour": 1.230167,
+              "haPerHour": 2.460334
             },
             "3y": {
-              "perHour": 1.053725,
-              "haPerHour": 2.10745
+              "perHour": 1.054604,
+              "haPerHour": 2.109208
             }
           }
         },
@@ -819,16 +819,16 @@
           "vcpu": 32,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.950951,
-          "haPerHour": 3.901902,
+          "perHour": 1.952578,
+          "haPerHour": 3.905156,
           "commit": {
             "1y": {
-              "perHour": 1.366744,
-              "haPerHour": 2.733488
+              "perHour": 1.367884,
+              "haPerHour": 2.735768
             },
             "3y": {
-              "perHour": 1.171451,
-              "haPerHour": 2.342902
+              "perHour": 1.172428,
+              "haPerHour": 2.344856
             }
           }
         },
@@ -837,16 +837,16 @@
           "vcpu": 32,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 2.304384,
-          "haPerHour": 4.608768,
+          "perHour": 2.306306,
+          "haPerHour": 4.612612,
           "commit": {
             "1y": {
-              "perHour": 1.612185,
-              "haPerHour": 3.22437
+              "perHour": 1.61353,
+              "haPerHour": 3.22706
             },
             "3y": {
-              "perHour": 1.382033,
-              "haPerHour": 2.764066
+              "perHour": 1.383186,
+              "haPerHour": 2.766372
             }
           }
         },
@@ -855,16 +855,16 @@
           "vcpu": 32,
           "ramGb": 384,
           "burstable": false,
-          "perHour": 2.657073,
-          "haPerHour": 5.314146,
+          "perHour": 2.659289,
+          "haPerHour": 5.318578,
           "commit": {
             "1y": {
-              "perHour": 1.859461,
-              "haPerHour": 3.718922
+              "perHour": 1.861012,
+              "haPerHour": 3.722024
             },
             "3y": {
-              "perHour": 1.593736,
-              "haPerHour": 3.187472
+              "perHour": 1.595066,
+              "haPerHour": 3.190132
             }
           }
         },
@@ -873,16 +873,16 @@
           "vcpu": 48,
           "ramGb": 192,
           "burstable": false,
-          "perHour": 2.715855,
-          "haPerHour": 5.43171,
+          "perHour": 2.71812,
+          "haPerHour": 5.43624,
           "commit": {
             "1y": {
-              "perHour": 1.900945,
-              "haPerHour": 3.80189
+              "perHour": 1.902531,
+              "haPerHour": 3.805062
             },
             "3y": {
-              "perHour": 1.629411,
-              "haPerHour": 3.258822
+              "perHour": 1.63077,
+              "haPerHour": 3.26154
             }
           }
         },
@@ -891,16 +891,16 @@
           "vcpu": 48,
           "ramGb": 576,
           "burstable": false,
-          "perHour": 3.77169,
-          "haPerHour": 7.54338,
+          "perHour": 3.774835,
+          "haPerHour": 7.54967,
           "commit": {
             "1y": {
-              "perHour": 2.640021,
-              "haPerHour": 5.280042
+              "perHour": 2.642223,
+              "haPerHour": 5.284446
             },
             "3y": {
-              "perHour": 2.262788,
-              "haPerHour": 4.525576
+              "perHour": 2.264675,
+              "haPerHour": 4.52935
             }
           }
         },
@@ -909,16 +909,16 @@
           "vcpu": 64,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 3.476294,
-          "haPerHour": 6.952588,
+          "perHour": 3.479193,
+          "haPerHour": 6.958386,
           "commit": {
             "1y": {
-              "perHour": 2.43372,
-              "haPerHour": 4.86744
+              "perHour": 2.43575,
+              "haPerHour": 4.8715
             },
             "3y": {
-              "perHour": 2.086045,
-              "haPerHour": 4.17209
+              "perHour": 2.087785,
+              "haPerHour": 4.17557
             }
           }
         },
@@ -927,16 +927,16 @@
           "vcpu": 64,
           "ramGb": 768,
           "burstable": false,
-          "perHour": 4.88705,
-          "haPerHour": 9.7741,
+          "perHour": 4.891126,
+          "haPerHour": 9.782252,
           "commit": {
             "1y": {
-              "perHour": 3.420479,
-              "haPerHour": 6.840958
+              "perHour": 3.423331,
+              "haPerHour": 6.846662
             },
             "3y": {
-              "perHour": 2.931839,
-              "haPerHour": 5.863678
+              "perHour": 2.934284,
+              "haPerHour": 5.868568
             }
           }
         },
@@ -945,16 +945,16 @@
           "vcpu": 72,
           "ramGb": 288,
           "burstable": false,
-          "perHour": 3.858746,
-          "haPerHour": 7.717492,
+          "perHour": 3.861964,
+          "haPerHour": 7.723928,
           "commit": {
             "1y": {
-              "perHour": 2.700871,
-              "haPerHour": 5.401742
+              "perHour": 2.703124,
+              "haPerHour": 5.406248
             },
             "3y": {
-              "perHour": 2.315076,
-              "haPerHour": 4.630152
+              "perHour": 2.317007,
+              "haPerHour": 4.634014
             }
           }
         },
@@ -963,16 +963,16 @@
           "vcpu": 72,
           "ramGb": 864,
           "burstable": false,
-          "perHour": 5.444358,
-          "haPerHour": 10.888716,
+          "perHour": 5.448899,
+          "haPerHour": 10.897798,
           "commit": {
             "1y": {
-              "perHour": 3.810249,
-              "haPerHour": 7.620498
+              "perHour": 3.813427,
+              "haPerHour": 7.626854
             },
             "3y": {
-              "perHour": 3.265957,
-              "haPerHour": 6.531914
+              "perHour": 3.268681,
+              "haPerHour": 6.537362
             }
           }
         },
@@ -981,16 +981,16 @@
           "vcpu": 96,
           "ramGb": 384,
           "burstable": false,
-          "perHour": 5.003125,
-          "haPerHour": 10.00625,
+          "perHour": 5.007298,
+          "haPerHour": 10.014596,
           "commit": {
             "1y": {
-              "perHour": 3.502428,
-              "haPerHour": 7.004856
+              "perHour": 3.505349,
+              "haPerHour": 7.010698
             },
             "3y": {
-              "perHour": 3.002169,
-              "haPerHour": 6.004338
+              "perHour": 3.004673,
+              "haPerHour": 6.009346
             }
           }
         },
@@ -999,16 +999,16 @@
           "vcpu": 96,
           "ramGb": 1152,
           "burstable": false,
-          "perHour": 7.117027,
-          "haPerHour": 14.234054,
+          "perHour": 7.122963,
+          "haPerHour": 14.245926,
           "commit": {
             "1y": {
-              "perHour": 4.981394,
-              "haPerHour": 9.962788
+              "perHour": 4.985549,
+              "haPerHour": 9.971098
             },
             "3y": {
-              "perHour": 4.269839,
-              "haPerHour": 8.539678
+              "perHour": 4.273401,
+              "haPerHour": 8.546802
             }
           }
         },
@@ -1017,16 +1017,16 @@
           "vcpu": 128,
           "ramGb": 512,
           "burstable": false,
-          "perHour": 6.528468,
-          "haPerHour": 13.056936,
+          "perHour": 6.533913,
+          "haPerHour": 13.067826,
           "commit": {
             "1y": {
-              "perHour": 4.569608,
-              "haPerHour": 9.139216
+              "perHour": 4.573419,
+              "haPerHour": 9.146838
             },
             "3y": {
-              "perHour": 3.916967,
-              "haPerHour": 7.833934
+              "perHour": 3.920234,
+              "haPerHour": 7.840468
             }
           }
         },
@@ -1035,23 +1035,23 @@
           "vcpu": 128,
           "ramGb": 1536,
           "burstable": false,
-          "perHour": 9.34626,
-          "haPerHour": 18.69252,
+          "perHour": 9.354056,
+          "haPerHour": 18.708112,
           "commit": {
             "1y": {
-              "perHour": 6.542412,
-              "haPerHour": 13.084824
+              "perHour": 6.547868,
+              "haPerHour": 13.095736
             },
             "3y": {
-              "perHour": 5.607738,
-              "haPerHour": 11.215476
+              "perHour": 5.612415,
+              "haPerHour": 11.22483
             }
           }
         }
       ],
       "custom": null,
-      "storageGbMonth": 0.089288,
-      "haStorageGbMonth": 0.178576
+      "storageGbMonth": 0.089363,
+      "haStorageGbMonth": 0.178726
     },
     "postgres": {
       "instances": [
@@ -1060,16 +1060,16 @@
           "vcpu": 2,
           "ramGb": 4,
           "burstable": false,
-          "perHour": 0.154767,
-          "haPerHour": 0.309534,
+          "perHour": 0.154896,
+          "haPerHour": 0.309792,
           "commit": {
             "1y": {
-              "perHour": 0.10896,
-              "haPerHour": 0.21792
+              "perHour": 0.109051,
+              "haPerHour": 0.218102
             },
             "3y": {
-              "perHour": 0.101112,
-              "haPerHour": 0.202224
+              "perHour": 0.101196,
+              "haPerHour": 0.202392
             }
           }
         },
@@ -1078,16 +1078,16 @@
           "vcpu": 2,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.169648,
-          "haPerHour": 0.339296,
+          "perHour": 0.169789,
+          "haPerHour": 0.339578,
           "commit": {
             "1y": {
-              "perHour": 0.118847,
-              "haPerHour": 0.237694
+              "perHour": 0.118946,
+              "haPerHour": 0.237892
             },
             "3y": {
-              "perHour": 0.110285,
-              "haPerHour": 0.22057
+              "perHour": 0.110377,
+              "haPerHour": 0.220754
             }
           }
         },
@@ -1096,16 +1096,16 @@
           "vcpu": 2,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.196434,
-          "haPerHour": 0.392868,
+          "perHour": 0.196598,
+          "haPerHour": 0.393196,
           "commit": {
             "1y": {
-              "perHour": 0.137398,
-              "haPerHour": 0.274796
+              "perHour": 0.137513,
+              "haPerHour": 0.275026
             },
             "3y": {
-              "perHour": 0.127715,
-              "haPerHour": 0.25543
+              "perHour": 0.127822,
+              "haPerHour": 0.255644
             }
           }
         },
@@ -1114,16 +1114,16 @@
           "vcpu": 2,
           "ramGb": 24,
           "burstable": false,
-          "perHour": 0.222477,
-          "haPerHour": 0.444954,
+          "perHour": 0.222662,
+          "haPerHour": 0.445324,
           "commit": {
             "1y": {
-              "perHour": 0.155745,
-              "haPerHour": 0.31149
+              "perHour": 0.155875,
+              "haPerHour": 0.31175
             },
             "3y": {
-              "perHour": 0.144533,
-              "haPerHour": 0.289066
+              "perHour": 0.144654,
+              "haPerHour": 0.289308
             }
           }
         },
@@ -1132,16 +1132,16 @@
           "vcpu": 2,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.27977,
-          "haPerHour": 0.55954,
+          "perHour": 0.280004,
+          "haPerHour": 0.560008,
           "commit": {
             "1y": {
-              "perHour": 0.196108,
-              "haPerHour": 0.392216
+              "perHour": 0.196272,
+              "haPerHour": 0.392544
             },
             "3y": {
-              "perHour": 0.182144,
-              "haPerHour": 0.364288
+              "perHour": 0.182296,
+              "haPerHour": 0.364592
             }
           }
         },
@@ -1150,16 +1150,16 @@
           "vcpu": 4,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.331111,
-          "haPerHour": 0.662222,
+          "perHour": 0.331387,
+          "haPerHour": 0.662774,
           "commit": {
             "1y": {
-              "perHour": 0.231375,
-              "haPerHour": 0.46275
+              "perHour": 0.231568,
+              "haPerHour": 0.463136
             },
             "3y": {
-              "perHour": 0.214761,
-              "haPerHour": 0.429522
+              "perHour": 0.21494,
+              "haPerHour": 0.42988
             }
           }
         },
@@ -1168,16 +1168,16 @@
           "vcpu": 4,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.359386,
-          "haPerHour": 0.718772,
+          "perHour": 0.359685,
+          "haPerHour": 0.71937,
           "commit": {
             "1y": {
-              "perHour": 0.251455,
-              "haPerHour": 0.50291
+              "perHour": 0.251665,
+              "haPerHour": 0.50333
             },
             "3y": {
-              "perHour": 0.233312,
-              "haPerHour": 0.466624
+              "perHour": 0.233506,
+              "haPerHour": 0.467012
             }
           }
         },
@@ -1186,16 +1186,16 @@
           "vcpu": 4,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.411471,
-          "haPerHour": 0.822942,
+          "perHour": 0.411814,
+          "haPerHour": 0.823628,
           "commit": {
             "1y": {
-              "perHour": 0.288251,
-              "haPerHour": 0.576502
+              "perHour": 0.288491,
+              "haPerHour": 0.576982
             },
             "3y": {
-              "perHour": 0.267763,
-              "haPerHour": 0.535526
+              "perHour": 0.267987,
+              "haPerHour": 0.535974
             }
           }
         },
@@ -1204,16 +1204,16 @@
           "vcpu": 4,
           "ramGb": 48,
           "burstable": false,
-          "perHour": 0.463555,
-          "haPerHour": 0.92711,
+          "perHour": 0.463942,
+          "haPerHour": 0.927884,
           "commit": {
             "1y": {
-              "perHour": 0.324741,
-              "haPerHour": 0.649482
+              "perHour": 0.325011,
+              "haPerHour": 0.650022
             },
             "3y": {
-              "perHour": 0.301501,
-              "haPerHour": 0.603002
+              "perHour": 0.301753,
+              "haPerHour": 0.603506
             }
           }
         },
@@ -1222,16 +1222,16 @@
           "vcpu": 4,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 0.554332,
-          "haPerHour": 1.108664,
+          "perHour": 0.554794,
+          "haPerHour": 1.109588,
           "commit": {
             "1y": {
-              "perHour": 0.388037,
-              "haPerHour": 0.776074
+              "perHour": 0.388361,
+              "haPerHour": 0.776722
             },
             "3y": {
-              "perHour": 0.360313,
-              "haPerHour": 0.720626
+              "perHour": 0.360614,
+              "haPerHour": 0.721228
             }
           }
         },
@@ -1240,16 +1240,16 @@
           "vcpu": 6,
           "ramGb": 12,
           "burstable": false,
-          "perHour": 0.505967,
-          "haPerHour": 1.011934,
+          "perHour": 0.506389,
+          "haPerHour": 1.012778,
           "commit": {
             "1y": {
-              "perHour": 0.354605,
-              "haPerHour": 0.70921
+              "perHour": 0.354901,
+              "haPerHour": 0.709802
             },
             "3y": {
-              "perHour": 0.329123,
-              "haPerHour": 0.658246
+              "perHour": 0.329398,
+              "haPerHour": 0.658796
             }
           }
         },
@@ -1258,16 +1258,16 @@
           "vcpu": 6,
           "ramGb": 24,
           "burstable": false,
-          "perHour": 0.546891,
-          "haPerHour": 1.093782,
+          "perHour": 0.547347,
+          "haPerHour": 1.094694,
           "commit": {
             "1y": {
-              "perHour": 0.382635,
-              "haPerHour": 0.76527
+              "perHour": 0.382954,
+              "haPerHour": 0.765908
             },
             "3y": {
-              "perHour": 0.355319,
-              "haPerHour": 0.710638
+              "perHour": 0.355615,
+              "haPerHour": 0.71123
             }
           }
         },
@@ -1276,16 +1276,16 @@
           "vcpu": 6,
           "ramGb": 48,
           "burstable": false,
-          "perHour": 0.624275,
-          "haPerHour": 1.24855,
+          "perHour": 0.624795,
+          "haPerHour": 1.24959,
           "commit": {
             "1y": {
-              "perHour": 0.436657,
-              "haPerHour": 0.873314
+              "perHour": 0.437021,
+              "haPerHour": 0.874042
             },
             "3y": {
-              "perHour": 0.405467,
-              "haPerHour": 0.810934
+              "perHour": 0.405805,
+              "haPerHour": 0.81161
             }
           }
         },
@@ -1294,16 +1294,16 @@
           "vcpu": 6,
           "ramGb": 72,
           "burstable": false,
-          "perHour": 0.702402,
-          "haPerHour": 1.404804,
+          "perHour": 0.702988,
+          "haPerHour": 1.405976,
           "commit": {
             "1y": {
-              "perHour": 0.492003,
-              "haPerHour": 0.984006
+              "perHour": 0.492414,
+              "haPerHour": 0.984828
             },
             "3y": {
-              "perHour": 0.457042,
-              "haPerHour": 0.914084
+              "perHour": 0.457424,
+              "haPerHour": 0.914848
             }
           }
         },
@@ -1312,16 +1312,16 @@
           "vcpu": 6,
           "ramGb": 96,
           "burstable": false,
-          "perHour": 0.884699,
-          "haPerHour": 1.769398,
+          "perHour": 0.885437,
+          "haPerHour": 1.770874,
           "commit": {
             "1y": {
-              "perHour": 0.619107,
-              "haPerHour": 1.238214
+              "perHour": 0.619623,
+              "haPerHour": 1.239246
             },
             "3y": {
-              "perHour": 0.57487,
-              "haPerHour": 1.14974
+              "perHour": 0.57535,
+              "haPerHour": 1.1507
             }
           }
         },
@@ -1330,16 +1330,16 @@
           "vcpu": 8,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.679336,
-          "haPerHour": 1.358672,
+          "perHour": 0.679902,
+          "haPerHour": 1.359804,
           "commit": {
             "1y": {
-              "perHour": 0.475593,
-              "haPerHour": 0.951186
+              "perHour": 0.47599,
+              "haPerHour": 0.95198
             },
             "3y": {
-              "perHour": 0.441753,
-              "haPerHour": 0.883506
+              "perHour": 0.442122,
+              "haPerHour": 0.884244
             }
           }
         },
@@ -1348,16 +1348,16 @@
           "vcpu": 8,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.736629,
-          "haPerHour": 1.473258,
+          "perHour": 0.737243,
+          "haPerHour": 1.474486,
           "commit": {
             "1y": {
-              "perHour": 0.516058,
-              "haPerHour": 1.032116
+              "perHour": 0.516489,
+              "haPerHour": 1.032978
             },
             "3y": {
-              "perHour": 0.479262,
-              "haPerHour": 0.958524
+              "perHour": 0.479662,
+              "haPerHour": 0.959324
             }
           }
         },
@@ -1366,16 +1366,16 @@
           "vcpu": 8,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 0.844519,
-          "haPerHour": 1.689038,
+          "perHour": 0.845224,
+          "haPerHour": 1.690448,
           "commit": {
             "1y": {
-              "perHour": 0.590873,
-              "haPerHour": 1.181746
+              "perHour": 0.591366,
+              "haPerHour": 1.182732
             },
             "3y": {
-              "perHour": 0.548471,
-              "haPerHour": 1.096942
+              "perHour": 0.548929,
+              "haPerHour": 1.097858
             }
           }
         },
@@ -1384,16 +1384,16 @@
           "vcpu": 8,
           "ramGb": 96,
           "burstable": false,
-          "perHour": 0.948689,
-          "haPerHour": 1.897378,
+          "perHour": 0.94948,
+          "haPerHour": 1.89896,
           "commit": {
             "1y": {
-              "perHour": 0.663445,
-              "haPerHour": 1.32689
+              "perHour": 0.663999,
+              "haPerHour": 1.327998
             },
             "3y": {
-              "perHour": 0.616253,
-              "haPerHour": 1.232506
+              "perHour": 0.616767,
+              "haPerHour": 1.233534
             }
           }
         },
@@ -1402,16 +1402,16 @@
           "vcpu": 8,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.130242,
-          "haPerHour": 2.260484,
+          "perHour": 1.131185,
+          "haPerHour": 2.26237,
           "commit": {
             "1y": {
-              "perHour": 0.791466,
-              "haPerHour": 1.582932
+              "perHour": 0.792126,
+              "haPerHour": 1.584252
             },
             "3y": {
-              "perHour": 0.734794,
-              "haPerHour": 1.469588
+              "perHour": 0.735407,
+              "haPerHour": 1.470814
             }
           }
         },
@@ -1420,16 +1420,16 @@
           "vcpu": 10,
           "ramGb": 20,
           "burstable": false,
-          "perHour": 0.807316,
-          "haPerHour": 1.614632,
+          "perHour": 0.807989,
+          "haPerHour": 1.615978,
           "commit": {
             "1y": {
-              "perHour": 0.564983,
-              "haPerHour": 1.129966
+              "perHour": 0.565455,
+              "haPerHour": 1.13091
             },
             "3y": {
-              "perHour": 0.524518,
-              "haPerHour": 1.049036
+              "perHour": 0.524956,
+              "haPerHour": 1.049912
             }
           }
         },
@@ -1438,16 +1438,16 @@
           "vcpu": 10,
           "ramGb": 40,
           "burstable": false,
-          "perHour": 0.875026,
-          "haPerHour": 1.750052,
+          "perHour": 0.875756,
+          "haPerHour": 1.751512,
           "commit": {
             "1y": {
-              "perHour": 0.612685,
-              "haPerHour": 1.22537
+              "perHour": 0.613196,
+              "haPerHour": 1.226392
             },
             "3y": {
-              "perHour": 0.56906,
-              "haPerHour": 1.13812
+              "perHour": 0.569535,
+              "haPerHour": 1.13907
             }
           }
         },
@@ -1456,16 +1456,16 @@
           "vcpu": 10,
           "ramGb": 80,
           "burstable": false,
-          "perHour": 1.00375,
-          "haPerHour": 2.0075,
+          "perHour": 1.004587,
+          "haPerHour": 2.009174,
           "commit": {
             "1y": {
-              "perHour": 0.702483,
-              "haPerHour": 1.404966
+              "perHour": 0.703069,
+              "haPerHour": 1.406138
             },
             "3y": {
-              "perHour": 0.652131,
-              "haPerHour": 1.304262
+              "perHour": 0.652675,
+              "haPerHour": 1.30535
             }
           }
         },
@@ -1474,16 +1474,16 @@
           "vcpu": 10,
           "ramGb": 120,
           "burstable": false,
-          "perHour": 1.134706,
-          "haPerHour": 2.269412,
+          "perHour": 1.135653,
+          "haPerHour": 2.271306,
           "commit": {
             "1y": {
-              "perHour": 0.794626,
-              "haPerHour": 1.589252
+              "perHour": 0.795288,
+              "haPerHour": 1.590576
             },
             "3y": {
-              "perHour": 0.737852,
-              "haPerHour": 1.475704
+              "perHour": 0.738468,
+              "haPerHour": 1.476936
             }
           }
         },
@@ -1492,16 +1492,16 @@
           "vcpu": 10,
           "ramGb": 160,
           "burstable": false,
-          "perHour": 1.36388,
-          "haPerHour": 2.72776,
+          "perHour": 1.365017,
+          "haPerHour": 2.730034,
           "commit": {
             "1y": {
-              "perHour": 0.955773,
-              "haPerHour": 1.911546
+              "perHour": 0.95657,
+              "haPerHour": 1.91314
             },
             "3y": {
-              "perHour": 0.887482,
-              "haPerHour": 1.774964
+              "perHour": 0.888222,
+              "haPerHour": 1.776444
             }
           }
         },
@@ -1510,16 +1510,16 @@
           "vcpu": 12,
           "ramGb": 24,
           "burstable": false,
-          "perHour": 0.932319,
-          "haPerHour": 1.864638,
+          "perHour": 0.933097,
+          "haPerHour": 1.866194,
           "commit": {
             "1y": {
-              "perHour": 0.653151,
-              "haPerHour": 1.306302
+              "perHour": 0.653695,
+              "haPerHour": 1.30739
             },
             "3y": {
-              "perHour": 0.606264,
-              "haPerHour": 1.212528
+              "perHour": 0.60677,
+              "haPerHour": 1.21354
             }
           }
         },
@@ -1528,16 +1528,16 @@
           "vcpu": 12,
           "ramGb": 48,
           "burstable": false,
-          "perHour": 1.014911,
-          "haPerHour": 2.029822,
+          "perHour": 1.015758,
+          "haPerHour": 2.031516,
           "commit": {
             "1y": {
-              "perHour": 0.71074,
-              "haPerHour": 1.42148
+              "perHour": 0.711332,
+              "haPerHour": 1.422664
             },
             "3y": {
-              "perHour": 0.659776,
-              "haPerHour": 1.319552
+              "perHour": 0.660326,
+              "haPerHour": 1.320652
             }
           }
         },
@@ -1546,16 +1546,16 @@
           "vcpu": 12,
           "ramGb": 96,
           "burstable": false,
-          "perHour": 1.17191,
-          "haPerHour": 2.34382,
+          "perHour": 1.172887,
+          "haPerHour": 2.345774,
           "commit": {
             "1y": {
-              "perHour": 0.820515,
-              "haPerHour": 1.64103
+              "perHour": 0.8212,
+              "haPerHour": 1.6424
             },
             "3y": {
-              "perHour": 0.762111,
-              "haPerHour": 1.524222
+              "perHour": 0.762747,
+              "haPerHour": 1.525494
             }
           }
         },
@@ -1564,16 +1564,16 @@
           "vcpu": 12,
           "ramGb": 144,
           "burstable": false,
-          "perHour": 1.328165,
-          "haPerHour": 2.65633,
+          "perHour": 1.329272,
+          "haPerHour": 2.658544,
           "commit": {
             "1y": {
-              "perHour": 0.929985,
-              "haPerHour": 1.85997
+              "perHour": 0.930761,
+              "haPerHour": 1.861522
             },
             "3y": {
-              "perHour": 0.863325,
-              "haPerHour": 1.72665
+              "perHour": 0.864045,
+              "haPerHour": 1.72809
             }
           }
         },
@@ -1582,16 +1582,16 @@
           "vcpu": 12,
           "ramGb": 192,
           "burstable": false,
-          "perHour": 1.53948,
-          "haPerHour": 3.07896,
+          "perHour": 1.540764,
+          "haPerHour": 3.081528,
           "commit": {
             "1y": {
-              "perHour": 1.076659,
-              "haPerHour": 2.153318
+              "perHour": 1.077557,
+              "haPerHour": 2.155114
             },
             "3y": {
-              "perHour": 0.999907,
-              "haPerHour": 1.999814
+              "perHour": 1.000741,
+              "haPerHour": 2.001482
             }
           }
         },
@@ -1600,16 +1600,16 @@
           "vcpu": 14,
           "ramGb": 28,
           "burstable": false,
-          "perHour": 1.059555,
-          "haPerHour": 2.11911,
+          "perHour": 1.060439,
+          "haPerHour": 2.120878,
           "commit": {
             "1y": {
-              "perHour": 0.741318,
-              "haPerHour": 1.482636
+              "perHour": 0.741936,
+              "haPerHour": 1.483872
             },
             "3y": {
-              "perHour": 0.688417,
-              "haPerHour": 1.376834
+              "perHour": 0.688992,
+              "haPerHour": 1.377984
             }
           }
         },
@@ -1618,16 +1618,16 @@
           "vcpu": 14,
           "ramGb": 56,
           "burstable": false,
-          "perHour": 1.153308,
-          "haPerHour": 2.306616,
+          "perHour": 1.15427,
+          "haPerHour": 2.30854,
           "commit": {
             "1y": {
-              "perHour": 0.807876,
-              "haPerHour": 1.615752
+              "perHour": 0.80855,
+              "haPerHour": 1.6171
             },
             "3y": {
-              "perHour": 0.750083,
-              "haPerHour": 1.500166
+              "perHour": 0.750709,
+              "haPerHour": 1.501418
             }
           }
         },
@@ -1636,16 +1636,16 @@
           "vcpu": 14,
           "ramGb": 112,
           "burstable": false,
-          "perHour": 1.337837,
-          "haPerHour": 2.675674,
+          "perHour": 1.338953,
+          "haPerHour": 2.677906,
           "commit": {
             "1y": {
-              "perHour": 0.936611,
-              "haPerHour": 1.873222
+              "perHour": 0.937392,
+              "haPerHour": 1.874784
             },
             "3y": {
-              "perHour": 0.869542,
-              "haPerHour": 1.739084
+              "perHour": 0.870268,
+              "haPerHour": 1.740536
             }
           }
         },
@@ -1654,16 +1654,16 @@
           "vcpu": 14,
           "ramGb": 168,
           "burstable": false,
-          "perHour": 1.520879,
-          "haPerHour": 3.041758,
+          "perHour": 1.522147,
+          "haPerHour": 3.044294,
           "commit": {
             "1y": {
-              "perHour": 1.064529,
-              "haPerHour": 2.129058
+              "perHour": 1.065417,
+              "haPerHour": 2.130834
             },
             "3y": {
-              "perHour": 0.988594,
-              "haPerHour": 1.977188
+              "perHour": 0.989418,
+              "haPerHour": 1.978836
             }
           }
         },
@@ -1672,16 +1672,16 @@
           "vcpu": 14,
           "ramGb": 224,
           "burstable": false,
-          "perHour": 1.669693,
-          "haPerHour": 3.339386,
+          "perHour": 1.671085,
+          "haPerHour": 3.34217,
           "commit": {
             "1y": {
-              "perHour": 1.168393,
-              "haPerHour": 2.336786
+              "perHour": 1.169368,
+              "haPerHour": 2.338736
             },
             "3y": {
-              "perHour": 1.084813,
-              "haPerHour": 2.169626
+              "perHour": 1.085718,
+              "haPerHour": 2.171436
             }
           }
         },
@@ -1690,16 +1690,16 @@
           "vcpu": 16,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 1.183815,
-          "haPerHour": 2.36763,
+          "perHour": 1.184802,
+          "haPerHour": 2.369604,
           "commit": {
             "1y": {
-              "perHour": 0.828568,
-              "haPerHour": 1.657136
+              "perHour": 0.829259,
+              "haPerHour": 1.658518
             },
             "3y": {
-              "perHour": 0.76945,
-              "haPerHour": 1.5389
+              "perHour": 0.770091,
+              "haPerHour": 1.540182
             }
           }
         },
@@ -1708,16 +1708,16 @@
           "vcpu": 16,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.294681,
-          "haPerHour": 2.589362,
+          "perHour": 1.295761,
+          "haPerHour": 2.591522,
           "commit": {
             "1y": {
-              "perHour": 0.905828,
-              "haPerHour": 1.811656
+              "perHour": 0.906584,
+              "haPerHour": 1.813168
             },
             "3y": {
-              "perHour": 0.841308,
-              "haPerHour": 1.682616
+              "perHour": 0.84201,
+              "haPerHour": 1.68402
             }
           }
         },
@@ -1726,16 +1726,16 @@
           "vcpu": 16,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.505253,
-          "haPerHour": 3.010506,
+          "perHour": 1.506509,
+          "haPerHour": 3.013018,
           "commit": {
             "1y": {
-              "perHour": 1.053521,
-              "haPerHour": 2.107042
+              "perHour": 1.0544,
+              "haPerHour": 2.1088
             },
             "3y": {
-              "perHour": 0.978095,
-              "haPerHour": 1.95619
+              "perHour": 0.978911,
+              "haPerHour": 1.957822
             }
           }
         },
@@ -1744,16 +1744,16 @@
           "vcpu": 16,
           "ramGb": 192,
           "burstable": false,
-          "perHour": 1.715825,
-          "haPerHour": 3.43165,
+          "perHour": 1.717256,
+          "haPerHour": 3.434512,
           "commit": {
             "1y": {
-              "perHour": 1.201112,
-              "haPerHour": 2.402224
+              "perHour": 1.202114,
+              "haPerHour": 2.404228
             },
             "3y": {
-              "perHour": 1.115187,
-              "haPerHour": 2.230374
+              "perHour": 1.116117,
+              "haPerHour": 2.232234
             }
           }
         },
@@ -1762,16 +1762,16 @@
           "vcpu": 16,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 1.971785,
-          "haPerHour": 3.94357,
+          "perHour": 1.973429,
+          "haPerHour": 3.946858,
           "commit": {
             "1y": {
-              "perHour": 1.379587,
-              "haPerHour": 2.759174
+              "perHour": 1.380738,
+              "haPerHour": 2.761476
             },
             "3y": {
-              "perHour": 1.281329,
-              "haPerHour": 2.562658
+              "perHour": 1.282398,
+              "haPerHour": 2.564796
             }
           }
         },
@@ -1780,16 +1780,16 @@
           "vcpu": 24,
           "ramGb": 48,
           "burstable": false,
-          "perHour": 1.317748,
-          "haPerHour": 2.635496,
+          "perHour": 1.318847,
+          "haPerHour": 2.637694,
           "commit": {
             "1y": {
-              "perHour": 0.921423,
-              "haPerHour": 1.842846
+              "perHour": 0.922192,
+              "haPerHour": 1.844384
             },
             "3y": {
-              "perHour": 0.789733,
-              "haPerHour": 1.579466
+              "perHour": 0.790392,
+              "haPerHour": 1.580784
             }
           }
         },
@@ -1798,16 +1798,16 @@
           "vcpu": 24,
           "ramGb": 96,
           "burstable": false,
-          "perHour": 1.463585,
-          "haPerHour": 2.92717,
+          "perHour": 1.464806,
+          "haPerHour": 2.929612,
           "commit": {
             "1y": {
-              "perHour": 1.024064,
-              "haPerHour": 2.048128
+              "perHour": 1.024918,
+              "haPerHour": 2.049836
             },
             "3y": {
-              "perHour": 0.877798,
-              "haPerHour": 1.755596
+              "perHour": 0.878531,
+              "haPerHour": 1.757062
             }
           }
         },
@@ -1816,16 +1816,16 @@
           "vcpu": 24,
           "ramGb": 192,
           "burstable": false,
-          "perHour": 1.728474,
-          "haPerHour": 3.456948,
+          "perHour": 1.729916,
+          "haPerHour": 3.459832,
           "commit": {
             "1y": {
-              "perHour": 1.208655,
-              "haPerHour": 2.41731
+              "perHour": 1.209663,
+              "haPerHour": 2.419326
             },
             "3y": {
-              "perHour": 1.035786,
-              "haPerHour": 2.071572
+              "perHour": 1.03665,
+              "haPerHour": 2.0733
             }
           }
         },
@@ -1834,16 +1834,16 @@
           "vcpu": 24,
           "ramGb": 288,
           "burstable": false,
-          "perHour": 1.992619,
-          "haPerHour": 3.985238,
+          "perHour": 1.994281,
+          "haPerHour": 3.988562,
           "commit": {
             "1y": {
-              "perHour": 1.394672,
-              "haPerHour": 2.789344
+              "perHour": 1.395835,
+              "haPerHour": 2.79167
             },
             "3y": {
-              "perHour": 1.195404,
-              "haPerHour": 2.390808
+              "perHour": 1.196401,
+              "haPerHour": 2.392802
             }
           }
         },
@@ -1852,16 +1852,16 @@
           "vcpu": 32,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.756749,
-          "haPerHour": 3.513498,
+          "perHour": 1.758214,
+          "haPerHour": 3.516428,
           "commit": {
             "1y": {
-              "perHour": 1.229142,
-              "haPerHour": 2.458284
+              "perHour": 1.230167,
+              "haPerHour": 2.460334
             },
             "3y": {
-              "perHour": 1.053725,
-              "haPerHour": 2.10745
+              "perHour": 1.054604,
+              "haPerHour": 2.109208
             }
           }
         },
@@ -1870,16 +1870,16 @@
           "vcpu": 32,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.950951,
-          "haPerHour": 3.901902,
+          "perHour": 1.952578,
+          "haPerHour": 3.905156,
           "commit": {
             "1y": {
-              "perHour": 1.366744,
-              "haPerHour": 2.733488
+              "perHour": 1.367884,
+              "haPerHour": 2.735768
             },
             "3y": {
-              "perHour": 1.171451,
-              "haPerHour": 2.342902
+              "perHour": 1.172428,
+              "haPerHour": 2.344856
             }
           }
         },
@@ -1888,16 +1888,16 @@
           "vcpu": 32,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 2.304384,
-          "haPerHour": 4.608768,
+          "perHour": 2.306306,
+          "haPerHour": 4.612612,
           "commit": {
             "1y": {
-              "perHour": 1.612185,
-              "haPerHour": 3.22437
+              "perHour": 1.61353,
+              "haPerHour": 3.22706
             },
             "3y": {
-              "perHour": 1.382033,
-              "haPerHour": 2.764066
+              "perHour": 1.383186,
+              "haPerHour": 2.766372
             }
           }
         },
@@ -1906,16 +1906,16 @@
           "vcpu": 32,
           "ramGb": 384,
           "burstable": false,
-          "perHour": 2.657073,
-          "haPerHour": 5.314146,
+          "perHour": 2.659289,
+          "haPerHour": 5.318578,
           "commit": {
             "1y": {
-              "perHour": 1.859461,
-              "haPerHour": 3.718922
+              "perHour": 1.861012,
+              "haPerHour": 3.722024
             },
             "3y": {
-              "perHour": 1.593736,
-              "haPerHour": 3.187472
+              "perHour": 1.595066,
+              "haPerHour": 3.190132
             }
           }
         },
@@ -1924,16 +1924,16 @@
           "vcpu": 48,
           "ramGb": 192,
           "burstable": false,
-          "perHour": 2.715855,
-          "haPerHour": 5.43171,
+          "perHour": 2.71812,
+          "haPerHour": 5.43624,
           "commit": {
             "1y": {
-              "perHour": 1.900945,
-              "haPerHour": 3.80189
+              "perHour": 1.902531,
+              "haPerHour": 3.805062
             },
             "3y": {
-              "perHour": 1.629411,
-              "haPerHour": 3.258822
+              "perHour": 1.63077,
+              "haPerHour": 3.26154
             }
           }
         },
@@ -1942,16 +1942,16 @@
           "vcpu": 48,
           "ramGb": 576,
           "burstable": false,
-          "perHour": 3.77169,
-          "haPerHour": 7.54338,
+          "perHour": 3.774835,
+          "haPerHour": 7.54967,
           "commit": {
             "1y": {
-              "perHour": 2.640021,
-              "haPerHour": 5.280042
+              "perHour": 2.642223,
+              "haPerHour": 5.284446
             },
             "3y": {
-              "perHour": 2.262788,
-              "haPerHour": 4.525576
+              "perHour": 2.264675,
+              "haPerHour": 4.52935
             }
           }
         },
@@ -1960,16 +1960,16 @@
           "vcpu": 64,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 3.476294,
-          "haPerHour": 6.952588,
+          "perHour": 3.479193,
+          "haPerHour": 6.958386,
           "commit": {
             "1y": {
-              "perHour": 2.43372,
-              "haPerHour": 4.86744
+              "perHour": 2.43575,
+              "haPerHour": 4.8715
             },
             "3y": {
-              "perHour": 2.086045,
-              "haPerHour": 4.17209
+              "perHour": 2.087785,
+              "haPerHour": 4.17557
             }
           }
         },
@@ -1978,16 +1978,16 @@
           "vcpu": 64,
           "ramGb": 768,
           "burstable": false,
-          "perHour": 4.88705,
-          "haPerHour": 9.7741,
+          "perHour": 4.891126,
+          "haPerHour": 9.782252,
           "commit": {
             "1y": {
-              "perHour": 3.420479,
-              "haPerHour": 6.840958
+              "perHour": 3.423331,
+              "haPerHour": 6.846662
             },
             "3y": {
-              "perHour": 2.931839,
-              "haPerHour": 5.863678
+              "perHour": 2.934284,
+              "haPerHour": 5.868568
             }
           }
         },
@@ -1996,16 +1996,16 @@
           "vcpu": 72,
           "ramGb": 288,
           "burstable": false,
-          "perHour": 3.858746,
-          "haPerHour": 7.717492,
+          "perHour": 3.861964,
+          "haPerHour": 7.723928,
           "commit": {
             "1y": {
-              "perHour": 2.700871,
-              "haPerHour": 5.401742
+              "perHour": 2.703124,
+              "haPerHour": 5.406248
             },
             "3y": {
-              "perHour": 2.315076,
-              "haPerHour": 4.630152
+              "perHour": 2.317007,
+              "haPerHour": 4.634014
             }
           }
         },
@@ -2014,16 +2014,16 @@
           "vcpu": 72,
           "ramGb": 864,
           "burstable": false,
-          "perHour": 5.444358,
-          "haPerHour": 10.888716,
+          "perHour": 5.448899,
+          "haPerHour": 10.897798,
           "commit": {
             "1y": {
-              "perHour": 3.810249,
-              "haPerHour": 7.620498
+              "perHour": 3.813427,
+              "haPerHour": 7.626854
             },
             "3y": {
-              "perHour": 3.265957,
-              "haPerHour": 6.531914
+              "perHour": 3.268681,
+              "haPerHour": 6.537362
             }
           }
         },
@@ -2032,16 +2032,16 @@
           "vcpu": 96,
           "ramGb": 384,
           "burstable": false,
-          "perHour": 5.003125,
-          "haPerHour": 10.00625,
+          "perHour": 5.007298,
+          "haPerHour": 10.014596,
           "commit": {
             "1y": {
-              "perHour": 3.502428,
-              "haPerHour": 7.004856
+              "perHour": 3.505349,
+              "haPerHour": 7.010698
             },
             "3y": {
-              "perHour": 3.002169,
-              "haPerHour": 6.004338
+              "perHour": 3.004673,
+              "haPerHour": 6.009346
             }
           }
         },
@@ -2050,16 +2050,16 @@
           "vcpu": 96,
           "ramGb": 1152,
           "burstable": false,
-          "perHour": 7.117027,
-          "haPerHour": 14.234054,
+          "perHour": 7.122963,
+          "haPerHour": 14.245926,
           "commit": {
             "1y": {
-              "perHour": 4.981394,
-              "haPerHour": 9.962788
+              "perHour": 4.985549,
+              "haPerHour": 9.971098
             },
             "3y": {
-              "perHour": 4.269839,
-              "haPerHour": 8.539678
+              "perHour": 4.273401,
+              "haPerHour": 8.546802
             }
           }
         },
@@ -2068,16 +2068,16 @@
           "vcpu": 128,
           "ramGb": 512,
           "burstable": false,
-          "perHour": 6.528468,
-          "haPerHour": 13.056936,
+          "perHour": 6.533913,
+          "haPerHour": 13.067826,
           "commit": {
             "1y": {
-              "perHour": 4.569608,
-              "haPerHour": 9.139216
+              "perHour": 4.573419,
+              "haPerHour": 9.146838
             },
             "3y": {
-              "perHour": 3.916967,
-              "haPerHour": 7.833934
+              "perHour": 3.920234,
+              "haPerHour": 7.840468
             }
           }
         },
@@ -2086,23 +2086,23 @@
           "vcpu": 128,
           "ramGb": 1536,
           "burstable": false,
-          "perHour": 9.34626,
-          "haPerHour": 18.69252,
+          "perHour": 9.354056,
+          "haPerHour": 18.708112,
           "commit": {
             "1y": {
-              "perHour": 6.542412,
-              "haPerHour": 13.084824
+              "perHour": 6.547868,
+              "haPerHour": 13.095736
             },
             "3y": {
-              "perHour": 5.607738,
-              "haPerHour": 11.215476
+              "perHour": 5.612415,
+              "haPerHour": 11.22483
             }
           }
         }
       ],
       "custom": null,
-      "storageGbMonth": 0.089288,
-      "haStorageGbMonth": 0.178576
+      "storageGbMonth": 0.089363,
+      "haStorageGbMonth": 0.178726
     }
   }
 }

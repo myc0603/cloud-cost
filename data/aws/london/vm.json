@@ -2895,6 +2895,156 @@
   {
     "provider": "aws",
     "region": "london",
+    "sku": "c9g.12xlarge",
+    "vcpu": 48,
+    "ramGb": 96,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 2.47056,
+    "commit": {
+      "3y": 1.12275,
+      "1y": 1.63093
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.16xlarge",
+    "vcpu": 64,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 3.29408,
+    "commit": {
+      "3y": 1.49701,
+      "1y": 2.17457
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.24xlarge",
+    "vcpu": 96,
+    "ramGb": 192,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 4.94112,
+    "commit": {
+      "3y": 2.24551,
+      "1y": 3.26186
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.2xlarge",
+    "vcpu": 8,
+    "ramGb": 16,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 0.41176,
+    "commit": {
+      "3y": 0.18713,
+      "1y": 0.27182
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.48xlarge",
+    "vcpu": 192,
+    "ramGb": 384,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 9.88224,
+    "commit": {
+      "3y": 4.49102,
+      "1y": 6.52372
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.4xlarge",
+    "vcpu": 16,
+    "ramGb": 32,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 0.82352,
+    "commit": {
+      "3y": 0.37425,
+      "1y": 0.54364
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.8xlarge",
+    "vcpu": 32,
+    "ramGb": 64,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 1.64704,
+    "commit": {
+      "3y": 0.7485,
+      "1y": 1.08729
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.large",
+    "vcpu": 2,
+    "ramGb": 4,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 0.10294,
+    "commit": {
+      "3y": 0.04678,
+      "1y": 0.06796
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.medium",
+    "vcpu": 1,
+    "ramGb": 2,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 0.05147,
+    "commit": {
+      "3y": 0.02339,
+      "1y": 0.03398
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c9g.xlarge",
+    "vcpu": 4,
+    "ramGb": 8,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "c9g",
+    "pricePerHour": 0.20588,
+    "commit": {
+      "3y": 0.09356,
+      "1y": 0.13591
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
     "sku": "d3.2xlarge",
     "vcpu": 8,
     "ramGb": 64,
@@ -7065,6 +7215,156 @@
     "commit": {
       "3y": 0.13073,
       "1y": 0.19065
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.12xlarge",
+    "vcpu": 48,
+    "ramGb": 192,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 2.71536,
+    "commit": {
+      "3y": 1.23462,
+      "1y": 1.79336
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.16xlarge",
+    "vcpu": 64,
+    "ramGb": 256,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 3.62048,
+    "commit": {
+      "3y": 1.64616,
+      "1y": 2.39115
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.24xlarge",
+    "vcpu": 96,
+    "ramGb": 384,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 5.43072,
+    "commit": {
+      "3y": 2.46924,
+      "1y": 3.58672
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.2xlarge",
+    "vcpu": 8,
+    "ramGb": 32,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 0.45256,
+    "commit": {
+      "3y": 0.20577,
+      "1y": 0.29889
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.48xlarge",
+    "vcpu": 192,
+    "ramGb": 768,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 10.86144,
+    "commit": {
+      "3y": 4.93848,
+      "1y": 7.17344
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.4xlarge",
+    "vcpu": 16,
+    "ramGb": 64,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 0.90512,
+    "commit": {
+      "3y": 0.41154,
+      "1y": 0.59779
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.8xlarge",
+    "vcpu": 32,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 1.81024,
+    "commit": {
+      "3y": 0.82308,
+      "1y": 1.19557
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.large",
+    "vcpu": 2,
+    "ramGb": 8,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 0.11314,
+    "commit": {
+      "3y": 0.05144,
+      "1y": 0.07472
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.medium",
+    "vcpu": 1,
+    "ramGb": 4,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 0.05657,
+    "commit": {
+      "3y": 0.02572,
+      "1y": 0.03736
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "m9g.xlarge",
+    "vcpu": 4,
+    "ramGb": 16,
+    "burstable": false,
+    "arch": "arm",
+    "generation": "m9g",
+    "pricePerHour": 0.22628,
+    "commit": {
+      "3y": 0.10288,
+      "1y": 0.14945
     }
   },
   {

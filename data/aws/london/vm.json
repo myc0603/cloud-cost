@@ -2895,6 +2895,171 @@
   {
     "provider": "aws",
     "region": "london",
+    "sku": "c8id.12xlarge",
+    "vcpu": 48,
+    "ramGb": 96,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 3.18768,
+    "commit": {
+      "3y": 1.37708,
+      "1y": 2.00824
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.16xlarge",
+    "vcpu": 64,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 4.25024,
+    "commit": {
+      "3y": 1.8361,
+      "1y": 2.67765
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.24xlarge",
+    "vcpu": 96,
+    "ramGb": 192,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 6.37536,
+    "commit": {
+      "3y": 2.75416,
+      "1y": 4.01648
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.2xlarge",
+    "vcpu": 8,
+    "ramGb": 16,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 0.53128,
+    "commit": {
+      "3y": 0.22951,
+      "1y": 0.33471
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.32xlarge",
+    "vcpu": 128,
+    "ramGb": 256,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 8.50048,
+    "commit": {
+      "3y": 3.67221,
+      "1y": 5.3553
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.48xlarge",
+    "vcpu": 192,
+    "ramGb": 384,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 12.75072,
+    "commit": {
+      "3y": 5.50831,
+      "1y": 8.03295
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.4xlarge",
+    "vcpu": 16,
+    "ramGb": 32,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 1.06256,
+    "commit": {
+      "3y": 0.45903,
+      "1y": 0.66941
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.8xlarge",
+    "vcpu": 32,
+    "ramGb": 64,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 2.12512,
+    "commit": {
+      "3y": 0.91805,
+      "1y": 1.33883
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.96xlarge",
+    "vcpu": 384,
+    "ramGb": 768,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 25.50144,
+    "commit": {
+      "3y": 11.01662,
+      "1y": 16.06591
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.large",
+    "vcpu": 2,
+    "ramGb": 4,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 0.13282,
+    "commit": {
+      "3y": 0.05738,
+      "1y": 0.08368
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
+    "sku": "c8id.xlarge",
+    "vcpu": 4,
+    "ramGb": 8,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "c8id",
+    "pricePerHour": 0.26564,
+    "commit": {
+      "3y": 0.11476,
+      "1y": 0.16735
+    }
+  },
+  {
+    "provider": "aws",
+    "region": "london",
     "sku": "c9g.12xlarge",
     "vcpu": 48,
     "ramGb": 96,

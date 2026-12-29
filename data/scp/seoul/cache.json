@@ -7,16 +7,16 @@
       "sku": "redis3v1m2",
       "memoryGb": 2,
       "burstable": false,
-      "perHour": 0.068154,
-      "haPerHour": 0.136308,
+      "perHour": 0.067981,
+      "haPerHour": 0.135962,
       "commit": {
         "1y": {
-          "perHour": 0.047502,
-          "haPerHour": 0.095004
+          "perHour": 0.047381,
+          "haPerHour": 0.094762
         },
         "3y": {
-          "perHour": 0.044013,
-          "haPerHour": 0.088026
+          "perHour": 0.043902,
+          "haPerHour": 0.087804
         }
       }
     },
@@ -24,16 +24,16 @@
       "sku": "redis3v2m4",
       "memoryGb": 4,
       "burstable": false,
-      "perHour": 0.135559,
-      "haPerHour": 0.271118,
+      "perHour": 0.135216,
+      "haPerHour": 0.270432,
       "commit": {
         "1y": {
-          "perHour": 0.095003,
-          "haPerHour": 0.190006
+          "perHour": 0.094763,
+          "haPerHour": 0.189526
         },
         "3y": {
-          "perHour": 0.088232,
-          "haPerHour": 0.176464
+          "perHour": 0.088009,
+          "haPerHour": 0.176018
         }
       }
     },
@@ -41,16 +41,16 @@
       "sku": "redis3v2m8",
       "memoryGb": 8,
       "burstable": false,
-      "perHour": 0.143049,
-      "haPerHour": 0.286098,
+      "perHour": 0.142686,
+      "haPerHour": 0.285372,
       "commit": {
         "1y": {
-          "perHour": 0.100543,
-          "haPerHour": 0.201086
+          "perHour": 0.100289,
+          "haPerHour": 0.200578
         },
         "3y": {
-          "perHour": 0.093259,
-          "haPerHour": 0.186518
+          "perHour": 0.093023,
+          "haPerHour": 0.186046
         }
       }
     },
@@ -58,16 +58,16 @@
       "sku": "redis3v2m16",
       "memoryGb": 16,
       "burstable": false,
-      "perHour": 0.158028,
-      "haPerHour": 0.316056,
+      "perHour": 0.157627,
+      "haPerHour": 0.315254,
       "commit": {
         "1y": {
-          "perHour": 0.1107,
-          "haPerHour": 0.2214
+          "perHour": 0.11042,
+          "haPerHour": 0.22084
         },
         "3y": {
-          "perHour": 0.102801,
-          "haPerHour": 0.205602
+          "perHour": 0.10254,
+          "haPerHour": 0.20508
         }
       }
     },
@@ -75,16 +75,16 @@
       "sku": "redis3v2m24",
       "memoryGb": 24,
       "burstable": false,
-      "perHour": 0.178249,
-      "haPerHour": 0.356498,
+      "perHour": 0.177798,
+      "haPerHour": 0.355596,
       "commit": {
         "1y": {
-          "perHour": 0.125371,
-          "haPerHour": 0.250742
+          "perHour": 0.125054,
+          "haPerHour": 0.250108
         },
         "3y": {
-          "perHour": 0.116446,
-          "haPerHour": 0.232892
+          "perHour": 0.116151,
+          "haPerHour": 0.232302
         }
       }
     },
@@ -92,16 +92,16 @@
       "sku": "redis3v4m32",
       "memoryGb": 32,
       "burstable": false,
-      "perHour": 0.331034,
-      "haPerHour": 0.662068,
+      "perHour": 0.330196,
+      "haPerHour": 0.660392,
       "commit": {
         "1y": {
-          "perHour": 0.232071,
-          "haPerHour": 0.464142
+          "perHour": 0.231483,
+          "haPerHour": 0.462966
         },
         "3y": {
-          "perHour": 0.215553,
-          "haPerHour": 0.431106
+          "perHour": 0.215007,
+          "haPerHour": 0.430014
         }
       }
     },
@@ -109,16 +109,16 @@
       "sku": "redis3v4m48",
       "memoryGb": 48,
       "burstable": false,
-      "perHour": 0.399937,
-      "haPerHour": 0.799874,
+      "perHour": 0.398924,
+      "haPerHour": 0.797848,
       "commit": {
         "1y": {
-          "perHour": 0.280085,
-          "haPerHour": 0.56017
+          "perHour": 0.279376,
+          "haPerHour": 0.558752
         },
         "3y": {
-          "perHour": 0.260079,
-          "haPerHour": 0.520158
+          "perHour": 0.25942,
+          "haPerHour": 0.51884
         }
       }
     },
@@ -126,16 +126,16 @@
       "sku": "redis3v4m64",
       "memoryGb": 64,
       "burstable": false,
-      "perHour": 0.443376,
-      "haPerHour": 0.886752,
+      "perHour": 0.442253,
+      "haPerHour": 0.884506,
       "commit": {
         "1y": {
-          "perHour": 0.310146,
-          "haPerHour": 0.620292
+          "perHour": 0.30936,
+          "haPerHour": 0.61872
         },
         "3y": {
-          "perHour": 0.287882,
-          "haPerHour": 0.575764
+          "perHour": 0.287153,
+          "haPerHour": 0.574306
         }
       }
     },
@@ -143,16 +143,16 @@
       "sku": "redis3v6m72",
       "memoryGb": 72,
       "burstable": false,
-      "perHour": 0.608144,
-      "haPerHour": 1.216288,
+      "perHour": 0.606604,
+      "haPerHour": 1.213208,
       "commit": {
         "1y": {
-          "perHour": 0.425976,
-          "haPerHour": 0.851952
+          "perHour": 0.424897,
+          "haPerHour": 0.849794
         },
         "3y": {
-          "perHour": 0.395608,
-          "haPerHour": 0.791216
+          "perHour": 0.394606,
+          "haPerHour": 0.789212
         }
       }
     },
@@ -160,16 +160,16 @@
       "sku": "redis3v6m96",
       "memoryGb": 96,
       "burstable": false,
-      "perHour": 0.673302,
-      "haPerHour": 1.346604,
+      "perHour": 0.671597,
+      "haPerHour": 1.343194,
       "commit": {
         "1y": {
-          "perHour": 0.471015,
-          "haPerHour": 0.94203
+          "perHour": 0.469822,
+          "haPerHour": 0.939644
         },
         "3y": {
-          "perHour": 0.437364,
-          "haPerHour": 0.874728
+          "perHour": 0.436256,
+          "haPerHour": 0.872512
         }
       }
     },
@@ -177,16 +177,16 @@
       "sku": "redis3v8m128",
       "memoryGb": 128,
       "burstable": false,
-      "perHour": 0.903978,
-      "haPerHour": 1.807956,
+      "perHour": 0.901688,
+      "haPerHour": 1.803376,
       "commit": {
         "1y": {
-          "perHour": 0.6325,
-          "haPerHour": 1.265
+          "perHour": 0.630898,
+          "haPerHour": 1.261796
         },
         "3y": {
-          "perHour": 0.587256,
-          "haPerHour": 1.174512
+          "perHour": 0.585768,
+          "haPerHour": 1.171536
         }
       }
     },
@@ -194,16 +194,16 @@
       "sku": "redis3v10m160",
       "memoryGb": 160,
       "burstable": false,
-      "perHour": 1.089716,
-      "haPerHour": 2.179432,
+      "perHour": 1.086957,
+      "haPerHour": 2.173914,
       "commit": {
         "1y": {
-          "perHour": 0.762694,
-          "haPerHour": 1.525388
+          "perHour": 0.760762,
+          "haPerHour": 1.521524
         },
         "3y": {
-          "perHour": 0.708318,
-          "haPerHour": 1.416636
+          "perHour": 0.706524,
+          "haPerHour": 1.413048
         }
       }
     },
@@ -211,16 +211,16 @@
       "sku": "redis3v12m192",
       "memoryGb": 192,
       "burstable": false,
-      "perHour": 1.276204,
-      "haPerHour": 2.552408,
+      "perHour": 1.272972,
+      "haPerHour": 2.545944,
       "commit": {
         "1y": {
-          "perHour": 0.893503,
-          "haPerHour": 1.787006
+          "perHour": 0.89124,
+          "haPerHour": 1.78248
         },
         "3y": {
-          "perHour": 0.829688,
-          "haPerHour": 1.659376
+          "perHour": 0.827587,
+          "haPerHour": 1.655174
         }
       }
     },
@@ -228,16 +228,16 @@
       "sku": "redis3v14m224",
       "memoryGb": 224,
       "burstable": false,
-      "perHour": 1.462691,
-      "haPerHour": 2.925382,
+      "perHour": 1.458987,
+      "haPerHour": 2.917974,
       "commit": {
         "1y": {
-          "perHour": 1.023594,
-          "haPerHour": 2.047188
+          "perHour": 1.021001,
+          "haPerHour": 2.042002
         },
         "3y": {
-          "perHour": 0.950546,
-          "haPerHour": 1.901092
+          "perHour": 0.948138,
+          "haPerHour": 1.896276
         }
       }
     },
@@ -245,16 +245,16 @@
       "sku": "redis3v16m256",
       "memoryGb": 256,
       "burstable": false,
-      "perHour": 1.649179,
-      "haPerHour": 3.298358,
+      "perHour": 1.645002,
+      "haPerHour": 3.290004,
       "commit": {
         "1y": {
-          "perHour": 1.154403,
-          "haPerHour": 2.308806
+          "perHour": 1.151479,
+          "haPerHour": 2.302958
         },
         "3y": {
-          "perHour": 1.072121,
-          "haPerHour": 2.144242
+          "perHour": 1.069406,
+          "haPerHour": 2.138812
         }
       }
     }

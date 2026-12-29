@@ -698,18 +698,6 @@
   {
     "provider": "vultr",
     "region": "us-west",
-    "sku": "voc-g-24c-96gb-480s-amd",
-    "vcpu": 24,
-    "ramGb": 96,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 0.986301,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
     "sku": "voc-c-16c-32gb-500s-amd",
     "vcpu": 16,
     "ramGb": 32,
@@ -782,18 +770,6 @@
   {
     "provider": "vultr",
     "region": "us-west",
-    "sku": "voc-m-24c-192gb-1200s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 1.315068,
-    "includedEgressGb": 11264
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
     "sku": "voc-s-8c-64gb-1280s-amd",
     "vcpu": 8,
     "ramGb": 64,
@@ -842,18 +818,6 @@
   {
     "provider": "vultr",
     "region": "us-west",
-    "sku": "voc-m-24c-192gb-2400s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 1.609589,
-    "includedEgressGb": 11264
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
     "sku": "voc-s-16c-128gb-2560s-amd",
     "vcpu": 16,
     "ramGb": 128,
@@ -886,42 +850,6 @@
     "generation": "voc",
     "pricePerHour": 1.69863,
     "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "voc-s-24c-192gb-3840s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 2.054795,
-    "includedEgressGb": 10240
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "voc-m-24c-192gb-4800s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 2.054795,
-    "includedEgressGb": 11264
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "voc-s-24c-192gb-5760s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 2.534247,
-    "includedEgressGb": 10240
   },
   {
     "provider": "vultr",

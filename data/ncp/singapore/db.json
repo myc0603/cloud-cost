@@ -9,125 +9,125 @@
           "vcpu": 2,
           "ramGb": 4,
           "burstable": false,
-          "perHour": 0.122078,
-          "haPerHour": 0.244156
+          "perHour": 0.121769,
+          "haPerHour": 0.243538
         },
         {
           "sku": "VDBAS.STAND.C002.M008.NET.HDD.B050.G002",
           "vcpu": 2,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.189483,
-          "haPerHour": 0.378966
+          "perHour": 0.189003,
+          "haPerHour": 0.378006
         },
         {
           "sku": "VDBAS.HIMEM.C002.M016.NET.HDD.B050.G002",
           "vcpu": 2,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.225433,
-          "haPerHour": 0.450866
+          "perHour": 0.224862,
+          "haPerHour": 0.449724
         },
         {
           "sku": "VDBAS.HICPU.C004.M008.NET.HDD.B050.G002",
           "vcpu": 4,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.244905,
-          "haPerHour": 0.48981
+          "perHour": 0.244285,
+          "haPerHour": 0.48857
         },
         {
           "sku": "VDBAS.STAND.C004.M016.NET.HDD.B050.G002",
           "vcpu": 4,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.378218,
-          "haPerHour": 0.756436
+          "perHour": 0.37726,
+          "haPerHour": 0.75452
         },
         {
           "sku": "VDBAS.HIMEM.C004.M032.NET.HDD.B050.G002",
           "vcpu": 4,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.450116,
-          "haPerHour": 0.900232
+          "perHour": 0.448977,
+          "haPerHour": 0.897954
         },
         {
           "sku": "VDBAS.HICPU.C008.M016.NET.HDD.B050.G002",
           "vcpu": 8,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.489062,
-          "haPerHour": 0.978124
+          "perHour": 0.487823,
+          "haPerHour": 0.975646
         },
         {
           "sku": "VDBAS.STAND.C008.M032.NET.HDD.B050.G002",
           "vcpu": 8,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.754937,
-          "haPerHour": 1.509874
+          "perHour": 0.753026,
+          "haPerHour": 1.506052
         },
         {
           "sku": "VDBAS.HIMEM.C008.M064.NET.HDD.B050.G002",
           "vcpu": 8,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 0.899484,
-          "haPerHour": 1.798968
+          "perHour": 0.897206,
+          "haPerHour": 1.794412
         },
         {
           "sku": "VDBAS.HICPU.C016.M032.NET.HDD.B050.G002",
           "vcpu": 16,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.978123,
-          "haPerHour": 1.956246
+          "perHour": 0.975646,
+          "haPerHour": 1.951292
         },
         {
           "sku": "VDBAS.STAND.C016.M064.NET.HDD.B050.G002",
           "vcpu": 16,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.509875,
-          "haPerHour": 3.01975
+          "perHour": 1.506051,
+          "haPerHour": 3.012102
         },
         {
           "sku": "VDBAS.HIMEM.C016.M128.NET.HDD.B050.G002",
           "vcpu": 16,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.798219,
-          "haPerHour": 3.596438
+          "perHour": 1.793665,
+          "haPerHour": 3.58733
         },
         {
           "sku": "VDBAS.HICPU.C032.M064.NET.HDD.B050.G002",
           "vcpu": 32,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.955498,
-          "haPerHour": 3.910996
+          "perHour": 1.950545,
+          "haPerHour": 3.90109
         },
         {
           "sku": "VDBAS.STAND.C032.M128.NET.HDD.B050.G002",
           "vcpu": 32,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 3.018252,
-          "haPerHour": 6.036504
+          "perHour": 3.010608,
+          "haPerHour": 6.021216
         },
         {
           "sku": "VDBAS.HIMEM.C032.M256.NET.HDD.B050.G002",
           "vcpu": 32,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 3.595689,
-          "haPerHour": 7.191378
+          "perHour": 3.586583,
+          "haPerHour": 7.173166
         }
       ],
       "custom": null,
-      "storageGbMonth": 0.087477,
-      "haStorageGbMonth": 0.174954
+      "storageGbMonth": 0.087255,
+      "haStorageGbMonth": 0.17451
     },
     "postgres": {
       "instances": [
@@ -136,125 +136,125 @@
           "vcpu": 2,
           "ramGb": 4,
           "burstable": false,
-          "perHour": 0.121329,
-          "haPerHour": 0.242658
+          "perHour": 0.121022,
+          "haPerHour": 0.242044
         },
         {
           "sku": "VPGSL.DBSVR.STAND.C002.M008.NET.SSD.B050.G002",
           "vcpu": 2,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.190981,
-          "haPerHour": 0.381962
+          "perHour": 0.190498,
+          "haPerHour": 0.380996
         },
         {
           "sku": "VPGSL.DBSVR.HIMEM.C002.M016.NET.SSD.B050.G002",
           "vcpu": 2,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.226182,
-          "haPerHour": 0.452364
+          "perHour": 0.225609,
+          "haPerHour": 0.451218
         },
         {
           "sku": "VPGSL.DBSVR.HICPU.C004.M008.NET.SSD.B050.G002",
           "vcpu": 4,
           "ramGb": 8,
           "burstable": false,
-          "perHour": 0.247152,
-          "haPerHour": 0.494304
+          "perHour": 0.246526,
+          "haPerHour": 0.493052
         },
         {
           "sku": "VPGSL.DBSVR.STAND.C004.M016.NET.SSD.B050.G002",
           "vcpu": 4,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.386456,
-          "haPerHour": 0.772912
+          "perHour": 0.385477,
+          "haPerHour": 0.770954
         },
         {
           "sku": "VPGSL.DBSVR.HIMEM.C004.M032.NET.SSD.B050.G002",
           "vcpu": 4,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.457606,
-          "haPerHour": 0.915212
+          "perHour": 0.456447,
+          "haPerHour": 0.912894
         },
         {
           "sku": "VPGSL.DBSVR.HICPU.C008.M016.NET.SSD.B050.G002",
           "vcpu": 8,
           "ramGb": 16,
           "burstable": false,
-          "perHour": 0.498798,
-          "haPerHour": 0.997596
+          "perHour": 0.497535,
+          "haPerHour": 0.99507
         },
         {
           "sku": "VPGSL.DBSVR.STAND.C008.M032.NET.SSD.B050.G002",
           "vcpu": 8,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 0.778155,
-          "haPerHour": 1.55631
+          "perHour": 0.776184,
+          "haPerHour": 1.552368
         },
         {
           "sku": "VPGSL.DBSVR.HIMEM.C008.M064.NET.SSD.B050.G002",
           "vcpu": 8,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 0.918957,
-          "haPerHour": 1.837914
+          "perHour": 0.916629,
+          "haPerHour": 1.833258
         },
         {
           "sku": "VPGSL.DBSVR.HICPU.C016.M032.NET.SSD.B050.G002",
           "vcpu": 16,
           "ramGb": 32,
           "burstable": false,
-          "perHour": 1.003587,
-          "haPerHour": 2.007174
+          "perHour": 1.001046,
+          "haPerHour": 2.002092
         },
         {
           "sku": "VPGSL.DBSVR.STAND.C016.M064.NET.SSD.B050.G002",
           "vcpu": 16,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 1.562301,
-          "haPerHour": 3.124602
+          "perHour": 1.558345,
+          "haPerHour": 3.11669
         },
         {
           "sku": "VPGSL.DBSVR.HIMEM.C016.M128.NET.SSD.B050.G002",
           "vcpu": 16,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 1.843156,
-          "haPerHour": 3.686312
+          "perHour": 1.838488,
+          "haPerHour": 3.676976
         },
         {
           "sku": "VPGSL.DBSVR.HICPU.C032.M064.NET.SSD.B050.G002",
           "vcpu": 32,
           "ramGb": 64,
           "burstable": false,
-          "perHour": 2.011669,
-          "haPerHour": 4.023338
+          "perHour": 2.006574,
+          "haPerHour": 4.013148
         },
         {
           "sku": "VPGSL.DBSVR.STAND.C032.M128.NET.SSD.B050.G002",
           "vcpu": 32,
           "ramGb": 128,
           "burstable": false,
-          "perHour": 3.131343,
-          "haPerHour": 6.262686
+          "perHour": 3.123413,
+          "haPerHour": 6.246826
         },
         {
           "sku": "VPGSL.DBSVR.HIMEM.C032.M256.NET.SSD.B050.G002",
           "vcpu": 32,
           "ramGb": 256,
           "burstable": false,
-          "perHour": 3.690056,
-          "haPerHour": 7.380112
+          "perHour": 3.680711,
+          "haPerHour": 7.361422
         }
       ],
       "custom": null,
-      "storageGbMonth": 0.087477,
-      "haStorageGbMonth": 0.174954
+      "storageGbMonth": 0.087255,
+      "haStorageGbMonth": 0.17451
     }
   }
 }

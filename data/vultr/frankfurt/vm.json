@@ -122,18 +122,6 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
-    "sku": "vhf-2c-4gb",
-    "vcpu": 2,
-    "ramGb": 4,
-    "burstable": true,
-    "arch": "x86",
-    "generation": "vhf",
-    "pricePerHour": 0.032877,
-    "includedEgressGb": 3072
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
     "sku": "vhp-1c-1gb-amd",
     "vcpu": 1,
     "ramGb": 1,
@@ -518,6 +506,18 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
+    "sku": "voc-c-16c-32gb-300s-amd",
+    "vcpu": 16,
+    "ramGb": 32,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 0.438356,
+    "includedEgressGb": 8192
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
     "sku": "voc-s-2c-16gb-320s-amd",
     "vcpu": 2,
     "ramGb": 16,
@@ -526,6 +526,18 @@
     "generation": "voc",
     "pricePerHour": 0.171233,
     "includedEgressGb": 6144
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-g-16c-64gb-320s-amd",
+    "vcpu": 16,
+    "ramGb": 64,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 0.657534,
+    "includedEgressGb": 8192
   },
   {
     "provider": "vultr",
@@ -578,6 +590,30 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
+    "sku": "voc-g-24c-96gb-480s-amd",
+    "vcpu": 24,
+    "ramGb": 96,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 0.986301,
+    "includedEgressGb": 9216
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-c-16c-32gb-500s-amd",
+    "vcpu": 16,
+    "ramGb": 32,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 0.493151,
+    "includedEgressGb": 8192
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
     "sku": "voc-s-4c-32gb-640s-amd",
     "vcpu": 4,
     "ramGb": 32,
@@ -614,6 +650,18 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
+    "sku": "voc-m-16c-128gb-800s-amd",
+    "vcpu": 16,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 0.876712,
+    "includedEgressGb": 10240
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
     "sku": "voc-s-4c-32gb-960s-amd",
     "vcpu": 4,
     "ramGb": 32,
@@ -622,6 +670,18 @@
     "generation": "voc",
     "pricePerHour": 0.424658,
     "includedEgressGb": 7168
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-m-24c-192gb-1200s-amd",
+    "vcpu": 24,
+    "ramGb": 192,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 1.315068,
+    "includedEgressGb": 11264
   },
   {
     "provider": "vultr",
@@ -650,6 +710,18 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
+    "sku": "voc-m-16c-128gb-1600s-amd",
+    "vcpu": 16,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 1.075342,
+    "includedEgressGb": 10240
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
     "sku": "voc-s-8c-64gb-1920s-amd",
     "vcpu": 8,
     "ramGb": 64,
@@ -658,6 +730,78 @@
     "generation": "voc",
     "pricePerHour": 0.849315,
     "includedEgressGb": 8192
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-m-24c-192gb-2400s-amd",
+    "vcpu": 24,
+    "ramGb": 192,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 1.609589,
+    "includedEgressGb": 11264
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-s-16c-128gb-2560s-amd",
+    "vcpu": 16,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 1.369863,
+    "includedEgressGb": 9216
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-m-16c-128gb-3200s-amd",
+    "vcpu": 16,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 1.369863,
+    "includedEgressGb": 10240
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-s-16c-128gb-3840s-amd",
+    "vcpu": 16,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 1.69863,
+    "includedEgressGb": 9216
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-s-24c-192gb-3840s-amd",
+    "vcpu": 24,
+    "ramGb": 192,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 2.054795,
+    "includedEgressGb": 10240
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "voc-m-24c-192gb-4800s-amd",
+    "vcpu": 24,
+    "ramGb": 192,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 2.054795,
+    "includedEgressGb": 11264
   },
   {
     "provider": "vultr",
@@ -802,41 +946,5 @@
     "generation": "vx1",
     "pricePerHour": 0.772,
     "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
-    "sku": "vx1-c-32c-64g-1920s",
-    "vcpu": 32,
-    "ramGb": 64,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.903,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
-    "sku": "vx1-g-32c-128g-1920s",
-    "vcpu": 32,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 1.223,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
-    "sku": "vx1-m-32c-256g-1920s",
-    "vcpu": 32,
-    "ramGb": 256,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 1.543,
-    "includedEgressGb": 9216
   }
 ]

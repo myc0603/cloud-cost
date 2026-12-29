@@ -734,6 +734,18 @@
   {
     "provider": "vultr",
     "region": "singapore",
+    "sku": "voc-g-40c-160gb-768s-amd",
+    "vcpu": 40,
+    "ramGb": 160,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 1.643836,
+    "includedEgressGb": 10240
+  },
+  {
+    "provider": "vultr",
+    "region": "singapore",
     "sku": "voc-m-4c-32gb-800s-amd",
     "vcpu": 4,
     "ramGb": 32,

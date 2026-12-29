@@ -314,18 +314,6 @@
   {
     "provider": "vultr",
     "region": "us-east",
-    "sku": "vhp-12c-24gb-amd",
-    "vcpu": 12,
-    "ramGb": 24,
-    "burstable": true,
-    "arch": "x86",
-    "generation": "vhp",
-    "pricePerHour": 0.19726,
-    "includedEgressGb": 12288
-  },
-  {
-    "provider": "vultr",
-    "region": "us-east",
     "sku": "vhp-1c-1gb-intel",
     "vcpu": 1,
     "ramGb": 1,
@@ -862,6 +850,18 @@
     "generation": "voc",
     "pricePerHour": 0.684932,
     "includedEgressGb": 8192
+  },
+  {
+    "provider": "vultr",
+    "region": "us-east",
+    "sku": "voc-g-96c-256gb-1280s-amd",
+    "vcpu": 96,
+    "ramGb": 256,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "voc",
+    "pricePerHour": 5.260274,
+    "includedEgressGb": 12288
   },
   {
     "provider": "vultr",
@@ -1425,30 +1425,6 @@
     "arch": "x86",
     "generation": "vx1",
     "pricePerHour": 0.452,
-    "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "us-east",
-    "sku": "vx1-g-16c-64g-960s",
-    "vcpu": 16,
-    "ramGb": 64,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.612,
-    "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "us-east",
-    "sku": "vx1-m-16c-128g-960s",
-    "vcpu": 16,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.772,
     "includedEgressGb": 8192
   }
 ]

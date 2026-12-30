@@ -938,18 +938,6 @@
   {
     "provider": "vultr",
     "region": "tokyo",
-    "sku": "vx1-g-48c-192g",
-    "vcpu": 48,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 1.44,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
     "sku": "vx1-c-64c-128g",
     "vcpu": 64,
     "ramGb": 128,
@@ -1030,5 +1018,29 @@
     "generation": "vx1",
     "pricePerHour": 0.193,
     "includedEgressGb": 6144
+  },
+  {
+    "provider": "vultr",
+    "region": "tokyo",
+    "sku": "vx1-c-8c-16g-480s",
+    "vcpu": 8,
+    "ramGb": 16,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "vx1",
+    "pricePerHour": 0.226,
+    "includedEgressGb": 7168
+  },
+  {
+    "provider": "vultr",
+    "region": "tokyo",
+    "sku": "vx1-g-8c-32g-480s",
+    "vcpu": 8,
+    "ramGb": 32,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "vx1",
+    "pricePerHour": 0.306,
+    "includedEgressGb": 7168
   }
 ]

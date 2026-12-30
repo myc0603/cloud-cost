@@ -7,57 +7,57 @@
       "sku": "m2.c1m2",
       "memoryGb": 2,
       "burstable": false,
-      "perHour": 0.040341,
-      "haPerHour": 0.080682
+      "perHour": 0.040561,
+      "haPerHour": 0.081122
     },
     {
       "sku": "m2.c2m4",
       "memoryGb": 4,
       "burstable": false,
-      "perHour": 0.081428,
-      "haPerHour": 0.162856
+      "perHour": 0.081872,
+      "haPerHour": 0.163744
     },
     {
       "sku": "r2.c2m8",
       "memoryGb": 8,
       "burstable": false,
-      "perHour": 0.135963,
-      "haPerHour": 0.271926
+      "perHour": 0.136704,
+      "haPerHour": 0.273408
     },
     {
       "sku": "r2.c4m16",
       "memoryGb": 16,
       "burstable": false,
-      "perHour": 0.26072,
-      "haPerHour": 0.52144
+      "perHour": 0.262142,
+      "haPerHour": 0.524284
     },
     {
       "sku": "r2.c8m32",
       "memoryGb": 32,
       "burstable": false,
-      "perHour": 0.629762,
-      "haPerHour": 1.259524
+      "perHour": 0.633197,
+      "haPerHour": 1.266394
     },
     {
       "sku": "r2.c8m64",
       "memoryGb": 64,
       "burstable": false,
-      "perHour": 0.806813,
-      "haPerHour": 1.613626
+      "perHour": 0.811213,
+      "haPerHour": 1.622426
     },
     {
       "sku": "x1.c16m128",
       "memoryGb": 128,
       "burstable": false,
-      "perHour": 1.703272,
-      "haPerHour": 3.406544
+      "perHour": 1.71256,
+      "haPerHour": 3.42512
     },
     {
       "sku": "x1.c32m256",
       "memoryGb": 256,
       "burstable": false,
-      "perHour": 3.595548,
-      "haPerHour": 7.191096
+      "perHour": 3.615155,
+      "haPerHour": 7.23031
     }
   ],
   "gbTiers": null

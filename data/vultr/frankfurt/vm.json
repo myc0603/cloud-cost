@@ -158,18 +158,6 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
-    "sku": "vhf-4c-16gb",
-    "vcpu": 4,
-    "ramGb": 16,
-    "burstable": true,
-    "arch": "x86",
-    "generation": "vhf",
-    "pricePerHour": 0.131507,
-    "includedEgressGb": 5120
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
     "sku": "vhp-1c-1gb-amd",
     "vcpu": 1,
     "ramGb": 1,

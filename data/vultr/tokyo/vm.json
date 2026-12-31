@@ -206,6 +206,18 @@
   {
     "provider": "vultr",
     "region": "tokyo",
+    "sku": "vhf-12c-48gb",
+    "vcpu": 12,
+    "ramGb": 48,
+    "burstable": true,
+    "arch": "x86",
+    "generation": "vhf",
+    "pricePerHour": 0.350685,
+    "includedEgressGb": 8192
+  },
+  {
+    "provider": "vultr",
+    "region": "tokyo",
     "sku": "vhp-1c-1gb-amd",
     "vcpu": 1,
     "ramGb": 1,
@@ -958,41 +970,5 @@
     "generation": "vx1",
     "pricePerHour": 0.193,
     "includedEgressGb": 6144
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
-    "sku": "vx1-c-8c-16g-480s",
-    "vcpu": 8,
-    "ramGb": 16,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.226,
-    "includedEgressGb": 7168
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
-    "sku": "vx1-g-8c-32g-480s",
-    "vcpu": 8,
-    "ramGb": 32,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.306,
-    "includedEgressGb": 7168
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
-    "sku": "vx1-m-8c-64g-480s",
-    "vcpu": 8,
-    "ramGb": 64,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.386,
-    "includedEgressGb": 7168
   }
 ]

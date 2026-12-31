@@ -194,18 +194,6 @@
   {
     "provider": "vultr",
     "region": "singapore",
-    "sku": "vhf-8c-32gb",
-    "vcpu": 8,
-    "ramGb": 32,
-    "burstable": true,
-    "arch": "x86",
-    "generation": "vhf",
-    "pricePerHour": 0.263014,
-    "includedEgressGb": 7168
-  },
-  {
-    "provider": "vultr",
-    "region": "singapore",
     "sku": "vhp-1c-1gb-amd",
     "vcpu": 1,
     "ramGb": 1,

@@ -206,30 +206,6 @@
   {
     "provider": "vultr",
     "region": "tokyo",
-    "sku": "vhf-12c-48gb",
-    "vcpu": 12,
-    "ramGb": 48,
-    "burstable": true,
-    "arch": "x86",
-    "generation": "vhf",
-    "pricePerHour": 0.350685,
-    "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
-    "sku": "vhf-16c-58gb",
-    "vcpu": 16,
-    "ramGb": 58,
-    "burstable": true,
-    "arch": "x86",
-    "generation": "vhf",
-    "pricePerHour": 0.438356,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
     "sku": "vhp-1c-1gb-amd",
     "vcpu": 1,
     "ramGb": 1,
@@ -890,18 +866,6 @@
   {
     "provider": "vultr",
     "region": "tokyo",
-    "sku": "vx1-m-16c-128gb",
-    "vcpu": 16,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.64,
-    "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
     "sku": "vx1-c-32c-64g",
     "vcpu": 32,
     "ramGb": 64,
@@ -909,18 +873,6 @@
     "arch": "x86",
     "generation": "vx1",
     "pricePerHour": 0.64,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
-    "sku": "vx1-g-32c-128g",
-    "vcpu": 32,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.96,
     "includedEgressGb": 9216
   },
   {
@@ -934,18 +886,6 @@
     "generation": "vx1",
     "pricePerHour": 0.96,
     "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "tokyo",
-    "sku": "vx1-c-64c-128g",
-    "vcpu": 64,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 1.28,
-    "includedEgressGb": 10240
   },
   {
     "provider": "vultr",
@@ -1041,6 +981,18 @@
     "arch": "x86",
     "generation": "vx1",
     "pricePerHour": 0.306,
+    "includedEgressGb": 7168
+  },
+  {
+    "provider": "vultr",
+    "region": "tokyo",
+    "sku": "vx1-m-8c-64g-480s",
+    "vcpu": 8,
+    "ramGb": 64,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "vx1",
+    "pricePerHour": 0.386,
     "includedEgressGb": 7168
   }
 ]

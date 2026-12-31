@@ -86,6 +86,18 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
+    "sku": "vc2-16c-64gb",
+    "vcpu": 16,
+    "ramGb": 64,
+    "burstable": true,
+    "arch": "x86",
+    "generation": "vc2",
+    "pricePerHour": 0.438356,
+    "includedEgressGb": 10240
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
     "sku": "vhf-1c-1gb",
     "vcpu": 1,
     "ramGb": 1,
@@ -142,6 +154,18 @@
     "generation": "vhf",
     "pricePerHour": 0.065753,
     "includedEgressGb": 4096
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "vhf-4c-16gb",
+    "vcpu": 4,
+    "ramGb": 16,
+    "burstable": true,
+    "arch": "x86",
+    "generation": "vhf",
+    "pricePerHour": 0.131507,
+    "includedEgressGb": 5120
   },
   {
     "provider": "vultr",

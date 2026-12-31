@@ -218,18 +218,6 @@
   {
     "provider": "vultr",
     "region": "us-west",
-    "sku": "vhf-16c-58gb",
-    "vcpu": 16,
-    "ramGb": 58,
-    "burstable": true,
-    "arch": "x86",
-    "generation": "vhf",
-    "pricePerHour": 0.438356,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
     "sku": "vhp-1c-1gb-amd",
     "vcpu": 1,
     "ramGb": 1,

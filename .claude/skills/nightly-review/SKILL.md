@@ -18,7 +18,8 @@ disable-model-invocation: true
 ## 2. 항목마다 보여주기 (한 번에 하나씩)
 - 리포트의 요약·계획·판단이 갈린 부분·제안 버전 (리포트를 그대로 붙이지 말고 추려서)
 - `git diff --stat origin/main...<브랜치>`와 핵심 diff (작으면 전부)
-- 스크린샷: 바뀐 부분이 보이는 것 1~3장을 직접 Read로 보고 한 줄씩 설명 + 파일 절대경로 (사용자가 열어볼 수 있게)
+- **전/후 화면 비교** (사용자가 꼭 보고 싶어함 — 묻기 전에 먼저 띄운다): `scripts/nightly/compare.sh <SHOTS 폴더>`로 `compare.html`을 만들어 `open`으로 브라우저에 띄운다. 그리고 리포트 "화면에서 달라진 곳"을 바탕으로, 전/후 스크린샷을 직접 Read로 보고 "어디가 어떻게 바뀌었는지"를 사용자 눈높이로 한두 줄 설명한다 (CSS 클래스명 말고 화면에서 보이는 말로). 차이가 미세하면 미세하다고 솔직히
+  - SHOTS 폴더는 `.nightly/reports/<YYYY-MM-DD>-backlog/`. `before/`가 없으면(전/후 도입 전 작업) 후 화면만 보여준다
 - 머지 전 확인 결과도 함께: 그 브랜치가 지금 main과 충돌하는지(`git merge-tree --write-tree main <브랜치>` 종료 코드)
 
 ## 3. 묻기

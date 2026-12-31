@@ -1,0 +1,17 @@
+[
+  {
+    "provider": "hetzner",
+    "region": "frankfurt",
+    "kind": "block-ssd",
+    "pricePerGbMonth": 0.0767
+  },
+  {
+    "provider": "hetzner",
+    "region": "frankfurt",
+    "kind": "object-standard",
+    "pricePerGbMonth": 0.008769,
+    "monthlyBase": 7.99,
+    "includedGb": 1024,
+    "includedEgressGb": 1095
+  }
+]

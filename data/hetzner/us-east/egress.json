@@ -1,0 +1,12 @@
+{
+  "provider": "hetzner",
+  "region": "us-east",
+  "freeGb": 0,
+  "tiers": [
+    {
+      "upToGb": null,
+      "pricePerGb": 0.001171875
+    }
+  ],
+  "pooledFromVms": true
+}

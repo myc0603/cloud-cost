@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildKtSnapshot, ktTables, won, type KtDocs } from './kt';
+import { buildKtSnapshot, fetchWithRetry, ktTables, won, type KtDocs } from './kt';
 
 // 실제 요금 문서(편집기 HTML) 형태, 2026-10-17 값. 환율은 1,000원/USD
 const KRW = 1000;
@@ -97,4 +97,25 @@ test('KT DB: 이중화 MySQL = 3노드 + Router 2대, PostgreSQL = 2노드 + Mon
 
 test('KT: 표 형식이 바뀌면 수집 실패(조용히 0원으로 만들지 않는다)', () => {
   assert.throws(() => buildKtSnapshot({ ...DOCS, lb: table([['구분', '요금'], ['LB', '42원']]) }, 'seoul', KRW), /로드밸런서 이용 요금/);
+});
+
+test('fetchWithRetry: 연결 실패는 재시도하고, 끝까지 실패하면 마지막 오류를 던진다', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  let calls = 0;
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => {
+    calls++;
+    if (calls < 3) throw new TypeError('fetch failed');
+    return new Response('ok');
+  });
+  assert.equal(await (await fetchWithRetry('https://x', {}, 3, 0)).text(), 'ok');
+  assert.equal(fetchMock.mock.callCount(), 3);
+
+  calls = -10; // 계속 실패
+  await assert.rejects(fetchWithRetry('https://x', {}, 2, 0), /fetch failed/);
+});
+
+test('fetchWithRetry: HTTP 오류 응답은 재시도하지 않는다', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 500 }));
+  assert.equal((await fetchWithRetry('https://x', {}, 3, 0)).status, 500);
+  assert.equal(fetchMock.mock.callCount(), 1);
 });

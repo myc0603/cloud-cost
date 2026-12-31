@@ -32,8 +32,22 @@ export type KtProduct = keyof typeof KT_PRODUCTS;
 /** 상품별 요금 문서 HTML (요금 항목을 이어 붙인 것) */
 export type KtDocs = Record<KtProduct, string>;
 
+/** 네트워크 오류(연결 실패 등 fetch 자체가 throw)만 재시도 — GitHub 러너(미국)에서 KT 서버 연결이 간헐적으로 실패한다.
+ *  HTTP 오류 응답은 재시도하지 않고 그대로 돌려준다 */
+export async function fetchWithRetry(url: string, init: RequestInit, tries = 3, delayMs = 5000): Promise<Response> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fetch(url, init);
+    } catch (e) {
+      if (i >= tries) throw e;
+      console.warn(`[kt] 연결 실패 (${i}/${tries}) — ${delayMs / 1000}초 후 재시도`);
+      await new Promise((r) => setTimeout(r, delayMs));
+    }
+  }
+}
+
 async function post<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(`${API}${path}`, {
+  const res = await fetchWithRetry(`${API}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=UTF-8', Origin: 'https://cloud.kt.com', Referer: 'https://cloud.kt.com/' },
     body: JSON.stringify(body),

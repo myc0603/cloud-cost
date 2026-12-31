@@ -342,6 +342,15 @@ const COLLECTORS: [name: string, run: () => Promise<Job[]>][] = [
   ['linode', collectLinodeJobs],
   ['vultr', collectVultrJobs],
 ];
+/** 오류 메시지 + cause — fetch의 "fetch failed"는 진짜 원인(ETIMEDOUT·ECONNRESET 등)이 cause에만 있다 */
+function errorText(e: unknown): string {
+  if (!(e instanceof Error)) return String(e);
+  const c = e.cause;
+  if (c === undefined) return e.message;
+  const code = c instanceof Error && 'code' in c ? `${c.code} ` : '';
+  return `${e.message} (원인: ${code}${c instanceof Error ? c.message : String(c)})`;
+}
+
 const jobs: Job[] = [];
 const failed: string[] = [];
 for (const [name, run] of COLLECTORS) {
@@ -350,7 +359,7 @@ for (const [name, run] of COLLECTORS) {
     jobs.push(...(await run()));
   } catch (e) {
     failed.push(name);
-    console.error(`\n✖ ${name} 수집 실패 — 이 플랫폼은 기존 데이터를 유지합니다: ${e instanceof Error ? e.message : e}`);
+    console.error(`\n✖ ${name} 수집 실패 — 이 플랫폼은 기존 데이터를 유지합니다: ${errorText(e)}`);
   }
 }
 

@@ -4,7 +4,7 @@
  */
 
 /** 플랫폼 목록·라벨·미제공 구성 요소는 providers.ts */
-export type Provider = 'aws' | 'azure' | 'gcp' | 'oci' | 'ncp' | 'scp' | 'nhn' | 'kt' | 'do' | 'linode' | 'vultr';
+export type Provider = 'aws' | 'azure' | 'gcp' | 'oci' | 'ncp' | 'scp' | 'nhn' | 'kt' | 'do' | 'linode' | 'vultr' | 'hetzner';
 
 /** CPU 아키텍처. arm = Graviton(AWS)·Ampere(Azure/GCP) 계열 */
 export type Arch = 'x86' | 'arm';
@@ -37,6 +37,8 @@ export interface VmSku {
   commit?: CommitPrices<number>;
   /** 플랜에 포함된 월 무료 전송량(GB) — EgressTier.pooledFromVms인 플랫폼(Hetzner·DO)에서 매칭된 VM·노드만큼 합산 */
   includedEgressGb?: number;
+  /** 공식 데이터상 현재 구매 불가 (Hetzner server_types available=false) — 매칭에서는 빼지 않고 결과에 배지만 */
+  outOfStock?: true;
 }
 
 /** 스토리지 — GB·월 단가 */

@@ -1,8 +1,9 @@
 /**
  * 수집기 진입점 — 플랫폼별 수집을 오케스트레이션한다.
- * 실행: tsx collector/main.ts [all|gcp|aws|azure|oci|ncp|scp|nhn|kt|do|linode|vultr] [--force]
+ * 실행: tsx collector/main.ts [all|gcp|aws|azure|oci|ncp|scp|nhn|kt|do|linode|vultr|hetzner] [--force]
  *   - gcp: GCP_API_KEY 환경변수 또는 .env 필요
  *   - vultr: VULTR_API_KEY 환경변수 또는 .env 필요 (없으면 vultr만 실패)
+ *   - hetzner: HETZNER_API_TOKEN 환경변수 또는 .env 필요 (없으면 hetzner만 실패)
  *   - --force: 검증 실패를 무시하고 기록 (실제 대규모 가격 개편일 때만)
  * 산출: data/{provider}/{region}/vm.json · storage.json · egress.json · k8s.json · lb.json · nat.json · db.json · cache.json · container.json · cdn.json · logs.json + data/meta.json
  *
@@ -58,6 +59,7 @@ import { buildNhnSnapshot, fetchNhnContentIds, fetchNhnPages, NHN_REGION } from 
 import { buildDoSnapshot, fetchDoPages } from './providers/do';
 import { buildLinodeSnapshot, fetchLinodeApi } from './providers/linode';
 import { buildVultrSnapshot, fetchVultrApi } from './providers/vultr';
+import { buildHetznerSnapshot, fetchHetznerApi } from './providers/hetzner';
 import { buildOciSnapshot, fetchOciPriceList } from './providers/oci';
 import { buildScpSnapshot, fetchScpPriceFiles } from './providers/scp';
 import { validateSnapshot, type Snapshot } from './validate';
@@ -259,6 +261,18 @@ async function collectVultrJobs(): Promise<Job[]> {
   }));
 }
 
+/** Hetzner — 공식 API(읽기 토큰) 한 벌로 전 위치. 가격은 계정 통화(USD) */
+async function collectHetznerJobs(): Promise<Job[]> {
+  console.log('[hetzner] API 수집 중... (pricing + server_types, 토큰 필요)');
+  const api = await fetchHetznerApi(process.env.HETZNER_API_TOKEN);
+  return regionsOf('hetzner').map((region) => ({
+    provider: 'hetzner',
+    region,
+    snap: buildHetznerSnapshot(api, region, REGION_CODES[region].hetzner!),
+    vmSamples: ['cpx22', 'cax11', 'ccx13'],
+  }));
+}
+
 async function collectOciJobs(): Promise<Job[]> {
   console.log('[oci] 가격 목록 API 수집 중...');
   const items = await fetchOciPriceList();
@@ -320,8 +334,8 @@ async function collectKtJobs(usdKrw: Meta['usdKrw']): Promise<Job[]> {
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const target = args.find((a) => !a.startsWith('--')) ?? 'all';
-if (!['gcp', 'aws', 'azure', 'oci', 'ncp', 'scp', 'nhn', 'kt', 'do', 'linode', 'vultr', 'all'].includes(target)) {
-  console.error(`알 수 없는 대상: ${target} (all | gcp | aws | azure | oci | ncp | scp | nhn | kt | do | linode | vultr)`);
+if (!['gcp', 'aws', 'azure', 'oci', 'ncp', 'scp', 'nhn', 'kt', 'do', 'linode', 'vultr', 'hetzner', 'all'].includes(target)) {
+  console.error(`알 수 없는 대상: ${target} (all | gcp | aws | azure | oci | ncp | scp | nhn | kt | do | linode | vultr | hetzner)`);
   process.exit(1);
 }
 
@@ -341,6 +355,7 @@ const COLLECTORS: [name: string, run: () => Promise<Job[]>][] = [
   ['do', collectDoJobs],
   ['linode', collectLinodeJobs],
   ['vultr', collectVultrJobs],
+  ['hetzner', collectHetznerJobs],
 ];
 /** 오류 메시지 + cause — fetch의 "fetch failed"는 진짜 원인(ETIMEDOUT·ECONNRESET 등)이 cause에만 있다 */
 function errorText(e: unknown): string {

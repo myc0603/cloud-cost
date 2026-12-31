@@ -15,10 +15,10 @@ interface Props {
   numbered: boolean;
   onChange: (next: Resource) => void;
   onRemove: () => void;
-  /** VM 카드: 인스턴스 이름으로 채우기 — 찾으면 스펙을 채우고 true. 자동완성 목록은 datalist id */
+  /** VM·DB 카드: 인스턴스 이름으로 채우기 — 찾으면 스펙을 채우고 true. 자동완성 목록은 datalist id */
   onFillSku?: (name: string) => boolean;
   skuListId?: string;
-  /** VM 카드: 이 카드에 고정된 인스턴스 ("AWS t3.medium") */
+  /** VM·DB 카드: 이 카드에 고정된 인스턴스 ("AWS t3.medium") */
   pinned?: string[];
 }
 
@@ -34,6 +34,34 @@ export default function ResourceCard({ resource: r, ordinal, numbered, onChange,
     setSkuNotFound(!found);
     if (found) setSkuName('');
   };
+  /** 인스턴스 이름 입력란 (VM·DB 카드) — onFillSku가 있을 때만 */
+  const skuInput = (placeholder: string) =>
+    onFillSku && (
+      <label className="flex basis-full flex-col gap-1 text-xs text-slate-500 dark:text-slate-400">
+        {t('vmSkuLabel')}
+        <input
+          type="text"
+          list={skuListId}
+          value={skuName}
+          placeholder={placeholder}
+          onChange={(e) => {
+            setSkuName(e.target.value);
+            setSkuNotFound(false);
+            // 자동완성 목록에서 고르면 바로 적용 (직접 타이핑은 Enter·포커스 이동 때)
+            const ne = e.nativeEvent as InputEvent;
+            if (!(ne instanceof InputEvent) || ne.inputType === 'insertReplacementText') fillSku(e.target.value);
+          }}
+          onKeyDown={(e) => e.key === 'Enter' && fillSku(skuName)}
+          onBlur={() => fillSku(skuName)}
+          className="w-full max-w-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 font-mono text-sm text-slate-900 dark:text-slate-100"
+        />
+        {skuNotFound ? (
+          <span className="text-amber-700 dark:text-amber-400">{t('vmSkuNotFound')}</span>
+        ) : pinned && pinned.length > 0 ? (
+          <span className="text-slate-600 dark:text-slate-300">{t('vmSkuPinned', { list: pinned.join(', ') })}</span>
+        ) : null}
+      </label>
+    );
   const title = t(`resourceTitle.${r.type}`) + (numbered ? ` #${ordinal}` : '');
   const Icon = RESOURCE_ICON[r.type];
   return (
@@ -59,32 +87,7 @@ export default function ResourceCard({ resource: r, ordinal, numbered, onChange,
             <NumberField label={t('vcpu')} value={r.vcpu} min={1} onChange={(vcpu) => onChange({ ...r, vcpu })} />
             <NumberField label={t('ram')} value={r.ramGb} min={1} onChange={(ramGb) => onChange({ ...r, ramGb })} />
             <NumberField label={t('count')} value={r.count} min={1} onChange={(count) => onChange({ ...r, count })} />
-            {onFillSku && (
-              <label className="flex basis-full flex-col gap-1 text-xs text-slate-500 dark:text-slate-400">
-                {t('vmSkuLabel')}
-                <input
-                  type="text"
-                  list={skuListId}
-                  value={skuName}
-                  placeholder={t('vmSkuPlaceholder')}
-                  onChange={(e) => {
-                    setSkuName(e.target.value);
-                    setSkuNotFound(false);
-                    // 자동완성 목록에서 고르면 바로 적용 (직접 타이핑은 Enter·포커스 이동 때)
-                    const ne = e.nativeEvent as InputEvent;
-                    if (!(ne instanceof InputEvent) || ne.inputType === 'insertReplacementText') fillSku(e.target.value);
-                  }}
-                  onKeyDown={(e) => e.key === 'Enter' && fillSku(skuName)}
-                  onBlur={() => fillSku(skuName)}
-                  className="w-full max-w-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 font-mono text-sm text-slate-900 dark:text-slate-100"
-                />
-                {skuNotFound ? (
-                  <span className="text-amber-700 dark:text-amber-400">{t('vmSkuNotFound')}</span>
-                ) : pinned && pinned.length > 0 ? (
-                  <span className="text-slate-600 dark:text-slate-300">{t('vmSkuPinned', { list: pinned.join(', ') })}</span>
-                ) : null}
-              </label>
-            )}
+            {skuInput(t('vmSkuPlaceholder'))}
           </>
         ) : r.type === 'k8s' ? (
           <>
@@ -114,6 +117,7 @@ export default function ResourceCard({ resource: r, ordinal, numbered, onChange,
               <input type="checkbox" checked={r.ha} onChange={(e) => onChange({ ...r, ha: e.target.checked })} />
               {t('dbHa')}
             </label>
+            {skuInput(t('dbSkuPlaceholder'))}
           </>
         ) : r.type === 'cache' ? (
           <>

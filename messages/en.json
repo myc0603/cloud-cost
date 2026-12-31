@@ -143,6 +143,8 @@
     "instanceSelect": "Choose instance (spec minimum or higher)",
     "armNotice": "ARM (Graviton · Ampere) instances require your app to be ARM (aarch64) compatible — you may need to recompile and verify dependencies.",
     "noCommit": "no commitment price",
+    "outOfStock": "out of stock",
+    "outOfStockHint": "The official data shows this type can't be ordered right now (availability changes daily). It stays in the comparison; pick another type to actually deploy.",
     "onDemandShort": "on-demand",
     "sudNote": "(sustained use discount not applied — up to {pct}% off automatically if run all month)",
     "commitNotice": "{years}-year commitment prices (no upfront) — committed charges are billed for the whole term whether or not you use them.",

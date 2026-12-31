@@ -81,6 +81,17 @@ function NoCommitBadge({ term, matched }: { term?: Term; matched: { committed: b
   return <span className="ml-1 rounded bg-amber-100 dark:bg-amber-900/50 px-1 py-0.5 align-middle text-[10px] font-medium text-amber-700 dark:text-amber-400">{t('noCommit')}</span>;
 }
 
+/** 공식 데이터상 지금 주문할 수 없는 인스턴스 (Hetzner) — 매칭에선 빼지 않고 표시만 (ARCHITECTURE §7 "재고 표시") */
+function OutOfStockBadge({ matched }: { matched: { outOfStock?: true } | null }) {
+  const t = useTranslations('estimate');
+  if (!matched?.outOfStock) return null;
+  return (
+    <span title={t('outOfStockHint')} className="ml-1 cursor-help whitespace-nowrap rounded bg-orange-100 dark:bg-orange-900/50 px-1 py-0.5 align-middle text-[10px] font-medium text-orange-700 dark:text-orange-400">
+      {t('outOfStock')}
+    </span>
+  );
+}
+
 /** 매칭 실패 표시 + 이유 (VM·K8s 노드·DB·캐시·컨테이너 공통). 아키텍처 실패는 플랫폼 이름과 해결 방법까지 */
 function NoMatchNote({ noMatch, provider }: { noMatch: NoMatchReason | null; provider: Provider }) {
   const t = useTranslations('estimate');
@@ -162,12 +173,14 @@ function LineLabel({
               <option key={c.sku} value={c.sku}>
                 {c.sku} · {c.vcpu}/{c.ramGb}GB · {money(c.perHour * HOURS_PER_MONTH * line.spec.count)}
                 {c.arch === 'arm' ? ' · ARM' : ''}
+                {c.outOfStock ? ` · ${t('outOfStock')}` : ''}
                 {odSuffix(c)}
               </option>
             ))}
           </select>
         )}
         {line.matched && <ArchBadge arch={line.matched.arch} />}
+        <OutOfStockBadge matched={line.matched} />
         <NoCommitBadge term={term} matched={line.matched} />
         {!term && line.matched && gcpSustainedUseMax(line.matched) !== null && (
           <span className="ml-1 text-slate-400">{t('sudNote', { pct: gcpSustainedUseMax(line.matched)! * 100 })}</span>

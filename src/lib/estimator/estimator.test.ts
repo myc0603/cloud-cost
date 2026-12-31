@@ -578,6 +578,14 @@ test('로그: 수집 + 포함 기간 넘는 보관(쌓인 양 × 배율), Commit
   assert.deepEqual(line, { resourceIndex: 0, kind: 'logs', gb: 100, retentionDays: 30, commitmentGbPerDay: null, plan: null, monthlyUsd: 300 });
 });
 
+test('재고 없음: 매칭에서 빼지 않고 outOfStock을 매칭 결과까지 그대로 전달 (Hetzner)', () => {
+  const skus = [sku({ sku: 'oos', pricePerHour: 0.01, outOfStock: true }), sku({ sku: 'ok', pricePerHour: 0.02 })];
+  const m = matchVm(skus, { vcpu: 2, ramGb: 4, count: 1 }, { includeBurstable: true });
+  assert.equal(m?.sku, 'oos');
+  assert.equal(m?.outOfStock, true);
+  assert.equal(qualifyingVms(skus, { vcpu: 2, ramGb: 4, count: 1 }, { includeBurstable: true })[1].outOfStock, undefined);
+});
+
 test('실데이터 스모크: 리전을 제공하는 전 플랫폼 스냅샷에서 통합 시나리오 견적 (서울·미국 동부)', () => {
   for (const region of ['seoul', 'us-east'] as const) {
     const s: Scenario = { region, resources: [vmRes(2, 4, 2), { type: 'block', gb: 100 }, { type: 'object', gb: 500 }, { type: 'egress', gb: 1024 }] };

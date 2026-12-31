@@ -35,6 +35,7 @@ export * from './types';
 export { calcEgressUsd } from './egress';
 export { CONTAINER_VCPUS, fitContainer } from './container';
 export { cdnMonthly } from './cdn';
+export { DB_NAME_EXCLUDED, findDbSku } from './db';
 export { LOG_RETENTION_DAYS, logsMonthly } from './logs';
 export { cheapestPerSize, findVmSku, gcpSustainedUseMax, matchVm, noMatchReason, qualifyingVms } from './vm';
 

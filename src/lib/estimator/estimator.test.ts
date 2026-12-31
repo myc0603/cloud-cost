@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPricing } from '../pricing';
-import { calcEgressUsd, cheapestTotal, cdnMonthly, logsMonthly, cheapestPerSize, estimate, findVmSku, fitContainer, gcpSustainedUseMax, matchVm, qualifyingVms, HOURS_PER_MONTH, type ArchFilter, type Scenario } from './index';
+import { calcEgressUsd, cheapestTotal, cdnMonthly, logsMonthly, cheapestPerSize, estimate, findDbSku, findVmSku, fitContainer, gcpSustainedUseMax, matchVm, qualifyingVms, HOURS_PER_MONTH, type ArchFilter, type Scenario } from './index';
 import { fitCloudSqlShape } from './db';
 import { offeredIn } from '../regions';
 import type { CdnPrice, LogPrice, ContainerPrice, DbInstance, EgressTier, Provider, ProviderPricing, VmSku } from '../schema';
@@ -382,6 +382,63 @@ test('estimate: DB(정해진 사이즈) — 버스트 옵션·이중화 미지�
   assert.equal(db(true, true).matched?.perHour, 0.2); // 이중화 단가
   assert.equal(db(false, true, 2, 'gp-4c16').matched?.sku, 'gp-4c16'); // 드롭다운 선택
   assert.deepEqual(db(false, true, 8).noMatch, { reason: 'size', maxVcpu: 4, maxRamGb: 16 });
+});
+
+test('estimate: DB 선택 유지 — 열등·버스트 조건 밖·스펙 미달 SKU도 유지(VM처럼), 값을 못 매기거나 없는 SKU만 self-heal', () => {
+  const inst = (sku: string, vcpu: number, ramGb: number, perHour: number, haPerHour: number | null, burstable = false): DbInstance =>
+    ({ sku, vcpu, ramGb, perHour, haPerHour, burstable });
+  const instances = [
+    inst('burst-2c8', 2, 8, 0.05, null, true),
+    inst('gp-2c8', 2, 8, 0.1, 0.2),
+    inst('old-2c8', 2, 8, 0.12, 0.24), // 같은 사이즈에 더 싼 게 있는 열등 SKU
+    inst('gp-4c16', 4, 16, 0.2, 0.4),
+  ];
+  const pricing = {
+    ...PRICING,
+    gcp: { ...PRICING.gcp, db: { provider: 'gcp' as const, region: 'seoul' as const, engines: { mysql: { instances, custom: null, storageGbMonth: 0.1, haStorageGbMonth: 0.2 }, postgres: null } } },
+  };
+  const db = (pick: string, { ha = false, includeBurstable = true, vcpu = 2 } = {}) => {
+    const s = scenario([{ type: 'db', engine: 'mysql', vcpu, ramGb: 8, storageGb: 10, ha, count: 1 }]);
+    const line = estimate(s, pricing, { includeBurstable }, { gcp: { 0: pick } }).find((e) => e.provider === 'gcp')!.lines[0];
+    assert.ok(line.kind === 'db');
+    return line;
+  };
+  const old = db('old-2c8');
+  assert.equal(old.matched?.sku, 'old-2c8');
+  assert.deepEqual(old.candidates.map((c) => c.sku), ['burst-2c8', 'old-2c8', 'gp-4c16']); // 가격순으로 끼우고 맨 앞(자동 최저가)은 유지
+  assert.equal(db('burst-2c8', { includeBurstable: false }).matched?.sku, 'burst-2c8'); // 버스트 제외 조건 밖
+  const small = db('gp-2c8', { vcpu: 4 });
+  assert.equal(small.matched?.sku, 'gp-2c8'); // 스펙 미달 (VM과 같은 규칙)
+  assert.equal(small.noMatch, null);
+  assert.equal(db('burst-2c8', { ha: true }).matched?.sku, 'gp-2c8'); // 이중화 미지원 → self-heal
+  assert.equal(db('old-2c8', { ha: true }).matched?.perHour, 0.24); // 유지할 땐 이중화 단가
+  assert.equal(db('nope').matched?.sku, 'burst-2c8'); // 없는 SKU → self-heal
+});
+
+test('findDbSku: 카드 엔진 목록에서, 대소문자 무시, Azure는 Standard_ 생략 허용, KT·없는 이름은 null', () => {
+  const inst = (sku: string): DbInstance => ({ sku, vcpu: 2, ramGb: 8, perHour: 0.1, haPerHour: 0.2, burstable: false });
+  const db = (provider: Provider, mysql: string[], postgres: string[]) => ({
+    provider,
+    region: 'seoul' as const,
+    engines: {
+      mysql: { instances: mysql.map(inst), custom: null, storageGbMonth: 0.1, haStorageGbMonth: 0.2 },
+      postgres: { instances: postgres.map(inst), custom: null, storageGbMonth: 0.1, haStorageGbMonth: 0.2 },
+    },
+  });
+  const pricing = {
+    ...PRICING,
+    aws: { ...PRICING.aws, db: db('aws', ['db.m5.large'], ['db.m5.large', 'db.r6g.large']) },
+    azure: { ...PRICING.azure, db: db('azure', ['Standard_D2ads_v5'], []) },
+    kt: { ...PRICING.kt, db: db('kt', ['2c4g'], ['2c4g']) },
+  };
+  const hit = findDbSku(pricing, 'postgres', ' DB.R6G.LARGE ');
+  assert.equal(hit?.provider, 'aws');
+  assert.equal(hit?.instance.sku, 'db.r6g.large');
+  assert.equal(findDbSku(pricing, 'mysql', 'db.r6g.large'), null); // 다른 엔진 목록엔 없음
+  assert.equal(findDbSku(pricing, 'mysql', 'd2ads_v5')?.instance.sku, 'Standard_D2ads_v5');
+  assert.equal(findDbSku(pricing, 'mysql', 'Standard_D2ads_v5')?.provider, 'azure');
+  assert.equal(findDbSku(pricing, 'mysql', '2c4g'), null); // KT 제외
+  assert.equal(findDbSku(pricing, 'mysql', ''), null);
 });
 
 test('estimate: 캐시(GB 구간) — GB 올림·최소 1GB, 용량이 속한 구간 단가 × 용량 전체, 이중화·개수·300GB 상한', () => {

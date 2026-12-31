@@ -578,12 +578,30 @@ test('로그: 수집 + 포함 기간 넘는 보관(쌓인 양 × 배율), Commit
   assert.deepEqual(line, { resourceIndex: 0, kind: 'logs', gb: 100, retentionDays: 30, commitmentGbPerDay: null, plan: null, monthlyUsd: 300 });
 });
 
-test('재고 없음: 매칭에서 빼지 않고 outOfStock을 매칭 결과까지 그대로 전달 (Hetzner)', () => {
+test('재고 없음: 자동 매칭은 재고 있는 타입 중 최저가, 전부 재고 없으면 그중 최저가 (Hetzner)', () => {
+  const spec = { vcpu: 2, ramGb: 4, count: 1 };
   const skus = [sku({ sku: 'oos', pricePerHour: 0.01, outOfStock: true }), sku({ sku: 'ok', pricePerHour: 0.02 })];
-  const m = matchVm(skus, { vcpu: 2, ramGb: 4, count: 1 }, { includeBurstable: true });
-  assert.equal(m?.sku, 'oos');
-  assert.equal(m?.outOfStock, true);
-  assert.equal(qualifyingVms(skus, { vcpu: 2, ramGb: 4, count: 1 }, { includeBurstable: true })[1].outOfStock, undefined);
+  assert.equal(matchVm(skus, spec, { includeBurstable: true })?.sku, 'ok');
+  const all = matchVm([skus[0], sku({ sku: 'oos-big', vcpu: 4, ramGb: 8, pricePerHour: 0.03, outOfStock: true })], spec, { includeBurstable: true });
+  assert.deepEqual([all?.sku, all?.outOfStock], ['oos', true]);
+});
+
+test('재고 없음: 드롭다운은 재고 있는 후보 뒤에, 같은 사이즈 열등은 빼고, 직접 고르면 그대로', () => {
+  const pricing = (vm: VmSku[]) => ({ ...PRICING, gcp: { ...PRICING.gcp, vm } });
+  const skus = [
+    sku({ sku: 'oos-cheap', vcpu: 2, ramGb: 4, pricePerHour: 0.01, outOfStock: true }), // 같은 사이즈 'ok-2-4'보다 쌈 → 남음
+    sku({ sku: 'ok-2-4', vcpu: 2, ramGb: 4, pricePerHour: 0.02 }),
+    sku({ sku: 'ok-4-8', vcpu: 4, ramGb: 8, pricePerHour: 0.04 }),
+    sku({ sku: 'oos-4-8', vcpu: 4, ramGb: 8, pricePerHour: 0.05, outOfStock: true }), // 같은 사이즈에 더 싼 재고 있음 → 뺌
+  ];
+  const line = (pick?: string) => {
+    const l = estimate(scenario([vmRes(2, 4)]), pricing(skus), { includeBurstable: true }, pick ? { gcp: { 0: pick } } : {}).find((e) => e.provider === 'gcp')!.lines[0];
+    assert.ok(l.kind === 'vm');
+    return l;
+  };
+  assert.deepEqual(line().candidates.map((c) => c.sku), ['ok-2-4', 'ok-4-8', 'oos-cheap']);
+  assert.equal(line().matched?.sku, 'ok-2-4');
+  assert.equal(line('oos-cheap').matched?.sku, 'oos-cheap');
 });
 
 test('실데이터 스모크: 리전을 제공하는 전 플랫폼 스냅샷에서 통합 시나리오 견적 (서울·미국 동부)', () => {

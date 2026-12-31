@@ -81,7 +81,7 @@ function NoCommitBadge({ term, matched }: { term?: Term; matched: { committed: b
   return <span className="ml-1 rounded bg-amber-100 dark:bg-amber-900/50 px-1 py-0.5 align-middle text-[10px] font-medium text-amber-700 dark:text-amber-400">{t('noCommit')}</span>;
 }
 
-/** 공식 데이터상 지금 주문할 수 없는 인스턴스 (Hetzner) — 매칭에선 빼지 않고 표시만 (ARCHITECTURE §7 "재고 표시") */
+/** 공식 데이터상 지금 주문할 수 없는 인스턴스 (Hetzner) — 직접 골랐거나 재고 있는 후보가 없어 대신 잡힌 경우 (ARCHITECTURE §7 "재고 표시") */
 function OutOfStockBadge({ matched }: { matched: { outOfStock?: true } | null }) {
   const t = useTranslations('estimate');
   if (!matched?.outOfStock) return null;

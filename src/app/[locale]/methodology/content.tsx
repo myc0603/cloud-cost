@@ -301,8 +301,9 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         </li>
         <li className={LI}>
           VM은 CX·CPX·CAX(공유 vCPU, 버스트, CAX는 ARM)와 CCX(전용 vCPU)입니다. 위치마다 판매 중인 타입이 달라 <b>단종 표시가 없는 타입만</b> 씁니다
-          — 미국은 구형 CPX와 CCX뿐이라 다른 위치보다 비쌉니다. 공식 데이터상 <b>지금 주문할 수 없는 타입</b>은 매칭에서 빼지 않고 결과에
-          &ldquo;재고 없음&rdquo;으로 표시합니다(재고는 매일 바뀌어서 빼면 견적이 출렁임).
+          — 미국은 구형 CPX와 CCX뿐이라 다른 위치보다 비쌉니다. 자동 매칭은 공식 데이터상 <b>지금 주문할 수 있는 타입 중
+          최저가</b>입니다. 스펙에 맞는 타입이 전부 주문 불가면 그중 최저가로 계산하고 &ldquo;재고 없음&rdquo;으로 표시합니다. 재고는 매일 바뀌므로
+          같은 구성이라도 날마다 매칭되는 타입이 달라질 수 있습니다.
         </li>
         <li className={LI}>
           트래픽 포함량은 서버 타입·위치별(EU 20TB 이상, 미국·싱가포르는 타입별 0.5~8TB)이고, 넘는 분량은 TB당 $1.20(싱가포르 $8.30)입니다.
@@ -757,8 +758,9 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         <li className={LI}>
           VMs cover CX, CPX and CAX (shared vCPU, burstable; CAX is ARM) and CCX (dedicated vCPU). Each location sells different types, so
           only <b>types without a deprecation notice</b> are used — the US has only older CPX and CCX, so it costs more than other
-          locations. Types that the official data shows as <b>currently unavailable to order</b> stay in matching but are marked
-          &ldquo;out of stock&rdquo; in the results (availability changes daily, and dropping them would make estimates jump around).
+          locations. Auto-matching picks the <b>cheapest type that can be ordered right now</b> according to the official
+          data. If every type that fits is unavailable, the cheapest of those is used and marked &ldquo;out of stock&rdquo;.
+          Availability changes daily, so the same setup may match a different type from one day to the next.
         </li>
         <li className={LI}>
           Included traffic depends on server type and location (20 TB or more in the EU, 0.5–8 TB by type in the US and Singapore); the

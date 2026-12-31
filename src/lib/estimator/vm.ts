@@ -20,7 +20,8 @@ import {
 
 /**
  * 요구 스펙을 만족하는(vCPU·RAM 최소 충족) 후보를 선택한 요금 기준(정가·약정) 가격 오름차순으로.
- * 동가면 vCPU가 작은 것 우선 → 과잉 프로비저닝 최소화. 첫 항목이 곧 최저가.
+ * 동가면 vCPU가 작은 것 우선 → 과잉 프로비저닝 최소화. 재고 없는 타입(Hetzner outOfStock)은 재고 있는 타입 뒤로
+ * → 첫 항목이 곧 지금 살 수 있는 최저가 (전부 재고 없으면 그중 최저가, ARCHITECTURE §7 "재고 표시").
  */
 export function qualifyingVms(skus: VmSku[], spec: VmSpec, opts: MatchOptions): VmMatch[] {
   return eligibleVms(skus, opts)
@@ -29,7 +30,7 @@ export function qualifyingVms(skus: VmSku[], spec: VmSpec, opts: MatchOptions): 
       const { price, committed } = priceAt(s.pricePerHour, s.commit, opts.term);
       return { ...s, perHour: price, committed };
     })
-    .sort((a, b) => a.perHour - b.perHour || a.vcpu - b.vcpu);
+    .sort((a, b) => Number(!!a.outOfStock) - Number(!!b.outOfStock) || a.perHour - b.perHour || a.vcpu - b.vcpu);
 }
 
 /** 스펙과 무관한 매칭 조건(버스트·아키텍처)만 적용한 후보 */
@@ -95,7 +96,13 @@ export function vmLine(
   pick?: string,
   role: 'vm' | 'k8s-node' = 'vm',
 ): EstimateLine {
-  const candidates = cheapestPerSize(qualifyingVms(skus, spec, opts));
+  const all = qualifyingVms(skus, spec, opts);
+  const inStock = cheapestPerSize(all.filter((c) => !c.outOfStock));
+  // 재고 없는 후보는 뒤에 — 같은 사이즈에 같거나 싼 재고 있는 타입이 있으면 열등이라 뺀다
+  const outOfStock = cheapestPerSize(all.filter((c) => c.outOfStock)).filter(
+    (o) => !inStock.some((i) => i.vcpu === o.vcpu && i.ramGb === o.ramGb && i.perHour <= o.perHour),
+  );
+  const candidates = [...inStock, ...outOfStock];
   const picked = pick === undefined || candidates.some((c) => c.sku === pick) ? undefined : skus.find((s) => s.sku === pick);
   if (picked) {
     const { price, committed } = priceAt(picked.pricePerHour, picked.commit, opts.term);

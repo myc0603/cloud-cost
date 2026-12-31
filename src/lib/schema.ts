@@ -37,7 +37,7 @@ export interface VmSku {
   commit?: CommitPrices<number>;
   /** 플랜에 포함된 월 무료 전송량(GB) — EgressTier.pooledFromVms인 플랫폼(Hetzner·DO)에서 매칭된 VM·노드만큼 합산 */
   includedEgressGb?: number;
-  /** 공식 데이터상 현재 구매 불가 (Hetzner server_types available=false) — 매칭에서는 빼지 않고 결과에 배지만 */
+  /** 공식 데이터상 현재 구매 불가 (Hetzner server_types available=false) — 자동 매칭은 재고 있는 타입 우선, 결과에 배지 */
   outOfStock?: true;
 }
 

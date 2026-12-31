@@ -5,7 +5,7 @@
  *
  * 비교 기준(ARCHITECTURE §7 "Hetzner 비교 기준"):
  * - VM: server_types에 그 위치 항목이 있고 단종(deprecation) 표시가 없는 타입만. 공유 vCPU(CX·CPX·CAX) = 버스트, CCX = 전용.
- *   월 상한 요금 ÷ 730. 위치 항목의 available=false면 outOfStock (매칭에서는 빼지 않음)
+ *   월 상한 요금 ÷ 730. 위치 항목의 available=false면 outOfStock (매칭은 재고 있는 타입 우선 — estimator/vm.ts)
  * - 트래픽: 타입·위치별 포함량을 계정 단위로 합산(pooledFromVms) + 초과 TB당. API 바이트는 이진 단위(20TB = 20×2⁴⁰)라 GB = 2³⁰바이트
  * - 오브젝트: nbg1만 (미국·싱가포르는 providers.ts NOT_OFFERED_IN)
  *

@@ -18,6 +18,8 @@ const LOGS_PRODUCT: Partial<Record<Provider, string>> = { aws: 'CloudWatch Logs'
 const CDN_PRODUCT: Partial<Record<Provider, string>> = { aws: 'CloudFront', azure: 'Front Door Standard', gcp: 'Cloud CDN', ncp: 'Global CDN', scp: 'Global CDN', nhn: 'CDN', kt: 'CDN Standard', do: 'Spaces CDN', vultr: 'Vultr CDN' };
 
 /** 서버리스 컨테이너 상품명 — 비교 대상 고정 (estimator/container.ts). 미제공 플랫폼은 없음 */
+/** 정규화 리전과 다른 도시의 위치를 매핑한 경우 — 카드에 실제 도시를 표시 (ARCHITECTURE §7 Hetzner) */
+const SUBSTITUTE_CITY: Partial<Record<Provider, Partial<Record<Region, 'nuremberg'>>>> = { hetzner: { frankfurt: 'nuremberg' } };
 const CONTAINER_PRODUCT: Partial<Record<Provider, string>> = { aws: 'Fargate', azure: 'Container Apps', gcp: 'Cloud Run', oci: 'Container Instances', nhn: 'NCS', do: 'App Platform' };
 
 /** (provider, 카드 인덱스)의 인스턴스 선택 변경. isDefault(=최저가)면 override 해제 */
@@ -435,6 +437,9 @@ export default function EstimateResult({
         >
           <span className="w-28 shrink-0 text-sm font-bold sm:w-32">
             {PROVIDER_LABEL[e.provider]}
+            {SUBSTITUTE_CITY[e.provider]?.[region] && (
+              <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{t('substituteCity', { city: t(`city.${SUBSTITUTE_CITY[e.provider]![region]!}`) })}</span>
+            )}
             {isCheapest && (
               <span className="mt-0.5 block w-fit rounded bg-emerald-100 dark:bg-emerald-900/50 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                 {t('cheapest')}

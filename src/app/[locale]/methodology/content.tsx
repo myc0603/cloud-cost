@@ -11,7 +11,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
       <h2 className={H2}>데이터 출처</h2>
       <p className={P}>
         가격은 각 클라우드의 공식 가격 API나 공식 요금 페이지가 불러오는 가격 데이터에서 자동 수집합니다. 그 데이터에 없는 일부 값(Azure·GCP
-        인스턴스 스펙, CloudFront 정액 요금제, Cloud SQL·Memorystore·Cloud Run 약정 할인율, Cloud CDN 캐시 채움 단가, Vultr 정액 부가 상품
+        인스턴스 스펙, CloudFront 정액 요금제, Cloud SQL·Memorystore·Cloud Run 약정 할인율, Cloud CDN 캐시 채움 단가, Vultr 정액 부가 상품, Hetzner 오브젝트 스토리지
         등)은 공식 문서값을 확인 날짜와 함께 코드에 기록해 씁니다.
       </p>
       <ul className="mt-2 list-disc pl-5">
@@ -22,6 +22,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         <li className={LI}>DigitalOcean — 공식 요금 페이지가 쓰는 가격 데이터 (리전과 무관한 단일가) + 공식 리전별 제공 현황</li>
         <li className={LI}>Akamai(Linode) — 공개 가격 API (리전 예외가 포함)</li>
         <li className={LI}>Vultr — 공식 API + API에 없는 정액 상품은 공식 요금 페이지 값</li>
+        <li className={LI}>Hetzner — 공식 API (USD 가격표·위치별 재고) + API에 없는 오브젝트 스토리지는 공식 콘솔 요금 안내</li>
         <li className={LI}>NCP(네이버 클라우드) — 공식 요금 계산기가 쓰는 요금 API (원화, 리전별)</li>
         <li className={LI}>삼성 SCP — 공식 요금 페이지가 쓰는 요금 데이터 파일 (원화)</li>
         <li className={LI}>NHN Cloud — 공식 요금 페이지가 서비스별로 불러오는 요금표 (원화, 리전별)</li>
@@ -40,7 +41,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
           월 비용 = 시간당 가격 × <b>730시간</b> (주요 클라우드 계산기 공통 관례). 월 요금이 따로 있는 상품은 한 달 내내 쓰는 기준이라 월
-          요금으로 계산합니다(월 상한이 있는 DigitalOcean·Linode·Vultr는 <b>월 요금 ÷ 730</b>, NCP·KT는 월 요금제).
+          요금으로 계산합니다(월 상한이 있는 DigitalOcean·Linode·Vultr·Hetzner는 <b>월 요금 ÷ 730</b>, NCP·KT는 월 요금제).
         </li>
         <li className={LI}>
           자동 매칭: 요구 vCPU·RAM을 <b>모두 만족하는 인스턴스 중 최저가</b>를 선택합니다 (동가면 vCPU가 작은 것). 선택된 인스턴스는 항상
@@ -49,21 +50,21 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         </li>
         <li className={LI}>
           <b>버스트 인스턴스</b>: CPU 크레딧 방식(AWS t계열, Azure B계열, GCP E2 공유 코어)과 CPU 성능이 보장되지 않는 공유 vCPU
-          플랜(DigitalOcean Basic, Linode Shared, Vultr Cloud Compute)을 버스트로 분류합니다. 옵션으로 포함/제외할 수 있고, Kubernetes 워커
+          플랜(DigitalOcean Basic, Linode Shared, Vultr Cloud Compute, Hetzner CX·CPX·CAX)을 버스트로 분류합니다. 옵션으로 포함/제외할 수 있고, Kubernetes 워커
           노드는 옵션과 관계없이 제외합니다(꾸준히 부하가 걸리는 노드엔 맞지 않음).
         </li>
         <li className={LI}>
-          <b>x86과 ARM</b>(AWS Graviton, Azure Dpsv6·Epsv6, GCP T2A·C4A, OCI A1)을 기본으로 함께 비교합니다. ARM은 대개 저렴하지만 앱 호환성
+          <b>x86과 ARM</b>(AWS Graviton, Azure Dpsv6·Epsv6, GCP T2A·C4A, OCI A1, Hetzner CAX)을 기본으로 함께 비교합니다. ARM은 대개 저렴하지만 앱 호환성
           확인이 필요해 결과에 배지로 표시하며, 아키텍처 토글로 x86 또는 ARM만 볼 수 있습니다.
         </li>
         <li className={LI}>
           <b>부트 디스크</b>: 다른 플랫폼은 디스크를 블록 스토리지 카드로 따로 넣으므로, 디스크가 서버 요금에 묶인 상품은 원칙적으로
-          뺐습니다(NCP 2세대, NHN u2). 묶이지 않은 대안이 없는 DigitalOcean·Linode·Vultr(VX1 제외)는 <b>부트 디스크가 포함된 가격</b>
+          뺐습니다(NCP 2세대, NHN u2). 묶이지 않은 대안이 없는 DigitalOcean·Linode·Vultr(VX1 제외)·Hetzner는 <b>부트 디스크가 포함된 가격</b>
           그대로 쓰니, 같은 디스크를 블록 스토리지로 두 번 넣지 않도록 유의하세요.
         </li>
         <li className={LI}>
           스토리지 = 용량 × GB·월 단가, 트래픽 = 무료 구간을 반영한 구간별 누적 계산. VM 플랜마다 무료 트래픽이 붙는 플랫폼(DigitalOcean·
-          Linode·Vultr·KT)은 포함량이 <b>계정 전체로 합산</b>되므로, 매칭된 VM·K8s 노드의 포함량 × 대수를 빼고 넘는 분량만 계산합니다.
+          Linode·Vultr·Hetzner·KT)은 포함량이 <b>계정 전체로 합산</b>되므로, 매칭된 VM·K8s 노드의 포함량 × 대수를 빼고 넘는 분량만 계산합니다.
         </li>
         <li className={LI}>Kubernetes 컨트롤 플레인은 제공되는 경우 <b>SLA가 있는 티어</b>끼리 비교합니다(무료 티어는 대개 SLA가 없음).</li>
         <li className={LI}>
@@ -76,7 +77,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           <b>약정</b>(요금 기준: 1년·3년 약정)은 각 플랫폼의 인스턴스 고정형 약정 기준이며(플랫폼별 내용은 아래), 약정가 기준으로 최저가
           인스턴스를 다시 찾습니다. 약정은 컴퓨트(VM·K8s 노드·DB·캐시·컨테이너)에만 적용되고 스토리지·트래픽·CDN·로그·LB·NAT·K8s 컨트롤
           플레인은 정가입니다. 약정 상품이 없는 플랫폼·SKU는 정가로 계산하고 &ldquo;약정가 없음&rdquo;으로 표시합니다 — OCI(계정 단위 연간
-          크레딧만 있음), DigitalOcean(GPU 제외), Linode, Vultr, NCP, NHN(공개 상품 없음, 고객센터 문의).
+          크레딧만 있음), DigitalOcean(GPU 제외), Linode, Vultr, Hetzner, NCP, NHN(공개 상품 없음, 고객센터 문의).
         </li>
         <li className={LI}>
           <b>무료 사용량</b>: 계정당 한 번 주어지는 상시 무료분(CloudFront 종량제 월 1TB, Container Apps·Cloud Run 월 무료분, GKE 월
@@ -287,6 +288,35 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
         </li>
       </ul>
 
+      <h2 className={H2}>Hetzner 비교 기준</h2>
+      <p className={P}>
+        싱가포르 SIN, 미국 동부 Ashburn(버지니아), 미국 서부 Hillsboro(오리건)으로 비교하고, 프랑크푸르트 칸은 같은 독일의 <b>뉘른베르크 NBG1</b>로
+        비교합니다(프랑크푸르트에는 데이터센터가 없음 — 결과 카드에 도시를 함께 표시). 서울·도쿄·런던은 미제공입니다. Kubernetes·NAT 게이트웨이·관리형 DB·캐시·
+        서버리스 컨테이너·CDN·로그는 공식 상품이 없어 미제공이고, 싱가포르·미국은 오브젝트 스토리지가 없어 미제공입니다.
+      </p>
+      <ul className="mt-2 list-disc pl-5">
+        <li className={LI}>
+          가격은 Hetzner가 유로와 별도로 두는 <b>USD 가격표</b>입니다(환율 환산이 아님). 유로로 결제하는 EU 계정의 금액과는 조금 다를 수 있습니다.
+          같은 회사라도 위치마다 요금이 달라(헬싱키가 더 싸고, 미국·싱가포르가 더 비쌈) 매핑한 위치의 값만 씁니다.
+        </li>
+        <li className={LI}>
+          VM은 CX·CPX·CAX(공유 vCPU, 버스트, CAX는 ARM)와 CCX(전용 vCPU)입니다. 위치마다 판매 중인 타입이 달라 <b>단종 표시가 없는 타입만</b> 씁니다
+          — 미국은 구형 CPX와 CCX뿐이라 다른 위치보다 비쌉니다. 공식 데이터상 <b>지금 주문할 수 없는 타입</b>은 매칭에서 빼지 않고 결과에
+          &ldquo;재고 없음&rdquo;으로 표시합니다(재고는 매일 바뀌어서 빼면 견적이 출렁임).
+        </li>
+        <li className={LI}>
+          트래픽 포함량은 서버 타입·위치별(EU 20TB 이상, 미국·싱가포르는 타입별 0.5~8TB)이고, 넘는 분량은 TB당 $1.20(싱가포르 $8.30)입니다.
+          Hetzner의 TB는 1,024GB라 GB 단위도 그에 맞춰 계산합니다. 로드밸런서(LB11)에도 자체 포함 트래픽이 있지만 반영하지 않습니다
+          (트래픽은 트래픽 카드 하나로 계산 — 실제보다 조금 비싸게 나올 수 있음).
+        </li>
+        <li className={LI}>
+          블록 스토리지는 Volume(GB당 $0.0767), 로드밸런서는 LB11 월 요금이고 처리량 요금이 없습니다. 오브젝트 스토리지는 가격 API에 없어 공식 콘솔의
+          요금 안내(2026-12-31 확인)를 씁니다: 월 $7.99(상한)에 저장 1TB·트래픽 1,095GB(시간당 1.5GB) 포함, 넘는 저장은 TB·시간당 $0.0123(TB·월 약 $8.98).
+          1TB를 1,024GB로 본 것은 트래픽 단위에 맞춘 <b>추정</b>입니다. 오브젝트 포함 트래픽은 실제로는 서버와 따로 계산되지만 초과 단가가 같아
+          계정 합산분에 더합니다.
+        </li>
+      </ul>
+
       <h2 className={H2}>NCP(네이버 클라우드) 비교 기준</h2>
       <p className={P}>
         서울·도쿄·싱가포르를 제공합니다. 미국·유럽 리전은 VPC 서버 요금이 공개돼 있지 않아 미제공입니다. 서버리스 컨테이너는 해당 상품이 없어
@@ -412,7 +442,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
       <p className={P}>
         Prices are collected automatically from each cloud&rsquo;s official pricing API or the price data its official pricing pages
         load. A few values that data doesn&rsquo;t provide (Azure and GCP instance specs, CloudFront flat-rate plans, Cloud SQL /
-        Memorystore / Cloud Run commitment discount rates, Cloud CDN cache fill rates, Vultr flat-rate add-ons, etc.) come from the
+        Memorystore / Cloud Run commitment discount rates, Cloud CDN cache fill rates, Vultr flat-rate add-ons, Hetzner object storage, etc.) come from the
         official docs and are recorded in code with the date they were checked.
       </p>
       <ul className="mt-2 list-disc pl-5">
@@ -423,6 +453,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         <li className={LI}>DigitalOcean — the pricing data behind its official pricing pages (one price for all regions), plus its official regional availability data</li>
         <li className={LI}>Akamai (Linode) — public pricing API (including regional price exceptions)</li>
         <li className={LI}>Vultr — official API, plus official pricing-page values for flat-rate products the API doesn&rsquo;t list</li>
+        <li className={LI}>Hetzner — official API (USD price list, per-location availability), plus the official console pricing notice for object storage, which the API doesn&rsquo;t list</li>
         <li className={LI}>NCP (NAVER Cloud) — the pricing API behind the official cost calculator (KRW, per region)</li>
         <li className={LI}>Samsung SCP — the price data files behind the official pricing page (KRW)</li>
         <li className={LI}>NHN Cloud — the per-service price tables loaded by the official pricing page (KRW, per region)</li>
@@ -442,7 +473,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
       <ul className="mt-2 list-disc pl-5">
         <li className={LI}>
           Monthly cost = hourly price × <b>730 hours</b> (the convention shared by the major cloud calculators). Products with a
-          separate monthly price use it, since we assume a full month (DigitalOcean, Linode and Vultr cap plans at a monthly price, so we
+          separate monthly price use it, since we assume a full month (DigitalOcean, Linode, Vultr and Hetzner cap plans at a monthly price, so we
           use <b>monthly price ÷ 730</b>; NCP and KT have monthly rates).
         </li>
         <li className={LI}>
@@ -452,22 +483,22 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         </li>
         <li className={LI}>
           <b>Burstable instances</b>: CPU-credit instances (AWS t-series, Azure B-series, GCP E2 shared-core) and shared-vCPU plans
-          without guaranteed CPU performance (DigitalOcean Basic, Linode Shared, Vultr Cloud Compute) count as burstable. They can be
+          without guaranteed CPU performance (DigitalOcean Basic, Linode Shared, Vultr Cloud Compute, Hetzner CX·CPX·CAX) count as burstable. They can be
           included or excluded as an option; Kubernetes worker nodes always exclude them (CPU credits don&rsquo;t suit nodes under
           sustained load).
         </li>
         <li className={LI}>
-          <b>x86 and ARM</b> (AWS Graviton, Azure Dpsv6·Epsv6, GCP T2A·C4A, OCI A1) are compared together by default. ARM is usually
+          <b>x86 and ARM</b> (AWS Graviton, Azure Dpsv6·Epsv6, GCP T2A·C4A, OCI A1, Hetzner CAX) are compared together by default. ARM is usually
           cheaper but needs app compatibility, so it is marked with a badge, and the architecture toggle lets you limit results to x86 or ARM.
         </li>
         <li className={LI}>
           <b>Boot disks</b>: other platforms add disks through the block storage card, so products that bundle a disk into the server
-          price are generally left out (NCP 2nd generation, NHN u2). DigitalOcean, Linode and Vultr (except VX1) have no unbundled
+          price are generally left out (NCP 2nd generation, NHN u2). DigitalOcean, Linode, Vultr (except VX1) and Hetzner have no unbundled
           alternative, so their prices <b>include a boot disk</b> — avoid adding the same disk again as block storage.
         </li>
         <li className={LI}>
           Storage = capacity × GB-month rate; traffic = cumulative tiered calculation with free allowances applied. Where each VM plan
-          includes free transfer (DigitalOcean, Linode, Vultr, KT), the allowance is <b>pooled across the account</b>: we subtract the
+          includes free transfer (DigitalOcean, Linode, Vultr, Hetzner, KT), the allowance is <b>pooled across the account</b>: we subtract the
           matched VMs&rsquo; and K8s nodes&rsquo; allowance × count and charge only the rest.
         </li>
         <li className={LI}>Kubernetes control planes are compared on their <b>SLA-backed tier</b> where one exists (free tiers usually have no SLA).</li>
@@ -482,7 +513,7 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           platform below), and the cheapest instance is re-matched at commitment prices. Commitments apply only to compute (VM, K8s node,
           DB, cache, container); storage, traffic, CDN, logs, load balancers, NAT and K8s control planes stay on-demand. Platforms and SKUs
           without a commitment offer are priced on-demand and marked &ldquo;no commitment price&rdquo; — OCI (account-level annual
-          credits only), DigitalOcean (apart from GPUs), Linode, Vultr, NCP, NHN (none published; contact sales).
+          credits only), DigitalOcean (apart from GPUs), Linode, Vultr, Hetzner, NCP, NHN (none published; contact sales).
         </li>
         <li className={LI}>
           <b>Free usage</b>: per-account always-free allowances (CloudFront pay-as-you-go 1 TB/month, Container Apps and Cloud Run monthly
@@ -707,6 +738,40 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
         <li className={LI}>
           Managed databases (MySQL, PostgreSQL) use single-node plans with <b>storage included in the plan&rsquo;s disk</b>; high
           availability uses the matching two-node plan. Caches use managed Valkey.
+        </li>
+      </ul>
+
+      <h2 className={H2}>Hetzner comparison basis</h2>
+      <p className={P}>
+        Hetzner is compared in Singapore (SIN), US East (Ashburn, Virginia) and US West (Hillsboro, Oregon); the Frankfurt column uses
+        <b> Nuremberg NBG1</b>, also in Germany (Hetzner has no Frankfurt datacenter — the result card shows the city). Seoul, Tokyo and
+        London are not offered. Kubernetes, NAT gateways, managed databases, caches, serverless containers, CDN and logs have no official
+        product and are not offered; Singapore and the US have no object storage.
+      </p>
+      <ul className="mt-2 list-disc pl-5">
+        <li className={LI}>
+          Prices come from Hetzner&rsquo;s <b>USD price list</b>, which it sets separately from euro prices (not an exchange-rate
+          conversion), so they may differ slightly from what EU accounts pay in euros. Prices vary by location (Helsinki is cheaper, the US
+          and Singapore cost more), so only the mapped location&rsquo;s prices are used.
+        </li>
+        <li className={LI}>
+          VMs cover CX, CPX and CAX (shared vCPU, burstable; CAX is ARM) and CCX (dedicated vCPU). Each location sells different types, so
+          only <b>types without a deprecation notice</b> are used — the US has only older CPX and CCX, so it costs more than other
+          locations. Types that the official data shows as <b>currently unavailable to order</b> stay in matching but are marked
+          &ldquo;out of stock&rdquo; in the results (availability changes daily, and dropping them would make estimates jump around).
+        </li>
+        <li className={LI}>
+          Included traffic depends on server type and location (20 TB or more in the EU, 0.5–8 TB by type in the US and Singapore); the
+          overage is $1.20 per TB ($8.30 in Singapore). Hetzner&rsquo;s TB is 1,024 GB, and GB figures follow suit. Load balancers (LB11)
+          include their own traffic, which is not applied (traffic is counted once, through the traffic card — this may overstate
+          slightly).
+        </li>
+        <li className={LI}>
+          Block storage is Volumes ($0.0767/GB); load balancers use LB11&rsquo;s monthly price with no processing fee. Object storage is
+          not in the pricing API, so it uses the official console pricing notice (checked 2026-12-31): $7.99/month (cap) with 1 TB of
+          storage and 1,095 GB of traffic (1.5 GB per hour) included, and extra storage at $0.0123 per TB-hour (about $8.98 per
+          TB-month). Treating 1 TB as 1,024 GB is an <b>estimate</b> matching the traffic unit. Object storage traffic is actually
+          metered separately from servers, but with the same overage rate it is added to the account pool.
         </li>
       </ul>
 

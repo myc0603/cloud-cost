@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 import Collapse from '@/components/Collapse';
-import { estimate, findVmSku, RESOURCES, type ArchFilter, type Overrides, type Resource, type ResourceType, type Scenario } from '@/lib/estimator';
+import { DB_NAME_EXCLUDED, estimate, findDbSku, findVmSku, RESOURCES, type ArchFilter, type Overrides, type Resource, type ResourceType, type Scenario } from '@/lib/estimator';
 import type { Provider, ProviderPricing, Region, Term } from '@/lib/schema';
 import {
   decodeHidden,
@@ -132,6 +132,21 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
     setOverrides((o) => {
       const cleared = prev.vcpu === vcpu && prev.ramGb === ramGb ? o : clearIndex(o, i);
       return { ...cleared, [sku.provider]: { ...(cleared[sku.provider] ?? {}), [i]: sku.sku } };
+    });
+    return true;
+  };
+  /** DB 카드를 인스턴스 이름으로 채운다 — 카드 엔진 목록에서 찾아 vCPU·RAM을 넣고 그 플랫폼은 그 인스턴스로 고정 (VM과 같은 방식) */
+  const fillDbFromSku = (i: number, name: string) => {
+    const prev = scenario.resources[i];
+    if (!pricing || prev?.type !== 'db') return false;
+    const hit = findDbSku(pricing, prev.engine, name);
+    if (!hit) return false;
+    const vcpu = Math.max(1, Math.ceil(hit.instance.vcpu));
+    const ramGb = Math.max(1, Math.ceil(hit.instance.ramGb));
+    setScenario((s) => ({ ...s, resources: s.resources.map((r, j) => (j === i ? { ...prev, vcpu, ramGb } : r)) }));
+    setOverrides((o) => {
+      const cleared = prev.vcpu === vcpu && prev.ramGb === ramGb ? o : clearIndex(o, i);
+      return { ...cleared, [hit.provider]: { ...(cleared[hit.provider] ?? {}), [i]: hit.instance.sku } };
     });
     return true;
   };
@@ -282,6 +297,7 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
         <div className="divide-y divide-slate-200 dark:divide-slate-800 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           {scenario.resources.map((r, i) => {
             const sameType = scenario.resources.filter((x) => x.type === r.type);
+            const pinned = PROVIDERS.filter((p) => overrides[p]?.[i]).map((p) => `${PROVIDER_LABEL[p]} ${overrides[p]![i]}`);
             return (
               <ResourceCard
                 key={i}
@@ -293,7 +309,12 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
                 {...(r.type === 'vm' && {
                   onFillSku: (name: string) => fillVmFromSku(i, name),
                   skuListId: 'vm-sku-names',
-                  pinned: PROVIDERS.filter((p) => overrides[p]?.[i]).map((p) => `${PROVIDER_LABEL[p]} ${overrides[p]![i]}`),
+                  pinned,
+                })}
+                {...(r.type === 'db' && {
+                  onFillSku: (name: string) => fillDbFromSku(i, name),
+                  skuListId: `db-sku-names-${r.engine}`,
+                  pinned,
                 })}
               />
             );
@@ -308,6 +329,17 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
                 )),
               )}
           </datalist>
+          {/* DB 카드 인스턴스 이름 자동완성 — 카드에 쓰인 엔진만, 이름 목록이 있는 플랫폼(GCP 커스텀·KT 제외) */}
+          {pricing &&
+            [...new Set(scenario.resources.flatMap((r) => (r.type === 'db' ? [r.engine] : [])))].map((engine) => (
+              <datalist key={engine} id={`db-sku-names-${engine}`}>
+                {PROVIDERS.filter((p) => !DB_NAME_EXCLUDED.includes(p)).flatMap((p) =>
+                  (pricing[p].db?.engines[engine]?.instances ?? []).map((s) => (
+                    <option key={`${p}/${s.sku}`} value={s.sku}>{`${PROVIDER_LABEL[p]} · ${s.vcpu}vCPU/${s.ramGb}GB`}</option>
+                  )),
+                )}
+              </datalist>
+            ))}
 
           <AddResourceMenu onAdd={addResource} canAdd={canAdd} />
         </div>

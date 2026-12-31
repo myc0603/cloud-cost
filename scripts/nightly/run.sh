@@ -152,7 +152,10 @@ PREVIEW=$HERE/preview.sh" \
 C=-; B=-
 [ "$ONLY" != backlog ] && C=$(collect | tail -1)
 [ "$ONLY" != collect ] && B=$(backlog | tail -1)
-echo "수집: $C / 백로그: $B"
+PENDING=$(git -C "$REPO" branch --list 'nightly/*' | wc -l | tr -d ' ')
+MSG="수집: $C / 백로그: $B"
+[ "$PENDING" -gt 0 ] && MSG="$MSG / 리뷰 대기 ${PENDING}개 — /nightly-review"
+echo "$MSG"
 
-notify "수집: $C / 백로그: $B"
+notify "$MSG"
 echo "=== $(date '+%F %T') 끝"

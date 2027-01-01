@@ -2,12 +2,16 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 import Collapse from '@/components/Collapse';
+import { formatMoney, type Currency, type Period } from '@/lib/display';
 import { DB_NAME_EXCLUDED, estimate, findDbSku, findVmSku, RESOURCES, type ArchFilter, type Overrides, type Resource, type ResourceType, type Scenario } from '@/lib/estimator';
+import { bestRegion, cheapestRegionEstimates, comparableTotal, compareRegions } from '@/lib/region-compare';
 import type { Provider, ProviderPricing, Region, Term } from '@/lib/schema';
 import {
+  ANY_REGION,
+  decodeAnyRegion,
   decodeHidden,
   decodeMatchOptions,
   decodeOverrides,
@@ -20,9 +24,10 @@ import {
 import { PROVIDER_LABEL, PROVIDERS } from '@/lib/providers';
 import { REGIONS } from '@/lib/regions';
 import { TEMPLATES, type TemplateId } from '@/lib/templates';
-import { useRegionPricing } from '@/lib/use-region-pricing';
+import { useAllRegionPricing, useRegionPricing } from '@/lib/use-region-pricing';
 import AddResourceMenu from './AddResourceMenu';
-import EstimateResult from './EstimateResult';
+import EstimateResult, { PERIOD_SUFFIX } from './EstimateResult';
+import RegionCompare from './RegionCompare';
 import ResourceCard from './ResourceCard';
 
 const DEFAULT_SCENARIO: Scenario = {
@@ -65,10 +70,13 @@ interface Props {
 
 export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
   const t = useTranslations('scenario');
+  const td = useTranslations('display');
   const searchParams = useSearchParams();
   const [scenario, setScenario] = useState<Scenario>(
     () => decodeScenario(searchParams) ?? DEFAULT_SCENARIO,
   );
+  // "최저가 리전 (플랫폼별)" 보기 (URL r=any) — scenario.region은 기준 리전으로 남는다(이름 입력·자동완성·표로 돌아갈 때)
+  const [anyRegion, setAnyRegion] = useState(() => decodeAnyRegion(searchParams));
   const [overrides, setOverrides] = useState<Overrides>(() => decodeOverrides(searchParams));
   const [{ arch, includeBurstable, term }, setMatchOpts] = useState(() => decodeMatchOptions(searchParams));
   // 화면에서 숨긴 플랫폼 ("다른 플랫폼"만, 대표 3사는 고정) — 공유 링크에 저장
@@ -86,19 +94,51 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
   // 현재 주소 = 현재 시나리오 + 커스텀 선택 + 매칭 옵션 유지 (주소 복사가 곧 공유)
   useEffect(() => {
     const params = new URLSearchParams(encodeScenario(scenario));
+    if (anyRegion) params.set('r', ANY_REGION);
     const pick = encodeOverrides(overrides);
     if (pick) params.set('pick', pick);
     for (const [k, v] of new URLSearchParams(encodeMatchOptions({ arch, includeBurstable, term }))) params.set(k, v);
     const hide = encodeHidden(hidden);
     if (hide) params.set('hide', hide);
     window.history.replaceState(null, '', `?${params}`);
-  }, [scenario, overrides, arch, includeBurstable, term, hidden]);
+  }, [scenario, anyRegion, overrides, arch, includeBurstable, term, hidden]);
 
   const { pricing, error: pricingError } = useRegionPricing(scenario.region, initialPricing);
   const estimates = useMemo(
     () => (pricing ? estimate(scenario, pricing, { includeBurstable, arch, term }, overrides) : null),
     [scenario, pricing, includeBurstable, arch, term, overrides],
   );
+
+  // 리전별 비교 — 나머지 리전은 화면이 뜬 뒤 받는다. 받는 중·실패해도 위 견적은 그대로
+  const { loaded: allPricing, failed: allFailed } = useAllRegionPricing(initialPricing);
+  const allLoaded = REGIONS.every((r) => allPricing[r]);
+  const regionTable = useMemo(
+    () => compareRegions(scenario, allPricing, { includeBurstable, arch, term }, overrides),
+    [scenario, allPricing, includeBurstable, arch, term, overrides],
+  );
+  // "최저가 리전" 보기는 7개 리전을 다 받아야 계산 (일부만으로 고르면 최저가가 틀린다)
+  const cheapest = anyRegion && allLoaded ? cheapestRegionEstimates(regionTable, scenario.region) : null;
+  // 리전을 고른 보기: 지금 리전보다 싼 리전이 있으면 그 리전·금액 (다 받은 뒤에만)
+  const otherBest = !anyRegion && allLoaded
+    ? Object.fromEntries(
+        PROVIDERS.flatMap((p) => {
+          const best = bestRegion(regionTable[p], scenario.region);
+          return best && best !== scenario.region ? [[p, { region: best, totalMonthlyUsd: comparableTotal(regionTable[p][best])! }]] : [];
+        }),
+      )
+    : undefined;
+  const shownEstimates = anyRegion ? (cheapest?.estimates ?? null) : estimates;
+  const shownError = anyRegion ? allFailed && !allLoaded : pricingError;
+  const selectRegion = (region: Region) => {
+    setAnyRegion(false);
+    setScenario((s) => ({ ...s, region }));
+  };
+
+  // 표시 통화·기간 — 결과와 리전별 비교표가 함께 쓴다. 한국어 화면은 원화가 기본 (환율이 없으면 원화 선택지가 없으므로 USD)
+  const locale = useLocale();
+  const [currency, setCurrency] = useState<Currency>(locale === 'ko' && usdKrwRate !== null ? 'krw' : 'usd');
+  const [period, setPeriod] = useState<Period>('month');
+  const money = (x: number) => formatMoney(x, currency, period, usdKrwRate ?? 1);
 
   const updateResource = (i: number, next: Resource) => {
     const prev = scenario.resources[i];
@@ -181,6 +221,7 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
     });
 
   return (
+    <div className="flex flex-col gap-8">
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
       <section className="flex flex-col gap-4">
         {/* 빈 화면 대신 바로 고를 수 있는 출발점 — 구성 요소를 보여줘 무엇이 들어있는지 알 수 있게.
@@ -232,10 +273,11 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
             <label className="flex items-center gap-2 text-sm">
               {t('region')}
               <select
-                value={scenario.region}
-                onChange={(e) => setScenario((s) => ({ ...s, region: e.target.value as Region }))}
+                value={anyRegion ? ANY_REGION : scenario.region}
+                onChange={(e) => (e.target.value === ANY_REGION ? setAnyRegion(true) : selectRegion(e.target.value as Region))}
                 className="rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1"
               >
+                <option value={ANY_REGION}>{t('anyRegion')}</option>
                 {REGIONS.map((r) => (
                   <option key={r} value={r}>{t(`regionLabel.${r}`)}</option>
                 ))}
@@ -348,11 +390,17 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
       {/* 데스크톱: 입력을 스크롤하며 고치는 동안 결과가 화면에 붙어 있게. 화면보다 길면 결과 칸 안에서 스크롤
           (-m-1 p-1 = 스크롤 영역이 카드 테두리·그림자를 자르지 않게) */}
       <section className="lg:sticky lg:top-4 lg:-m-1 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto lg:p-1 lg:scrollbar-hover">
-        {estimates ? (
+        {shownEstimates ? (
           <EstimateResult
-            estimates={estimates}
+            estimates={shownEstimates}
             region={scenario.region}
+            regionOf={cheapest?.regionOf}
+            otherBest={otherBest}
             rate={usdKrwRate}
+            currency={currency}
+            onCurrencyChange={setCurrency}
+            period={period}
+            onPeriodChange={setPeriod}
             term={term}
             includeBurstable={includeBurstable}
             arch={arch}
@@ -362,10 +410,21 @@ export default function ScenarioBuilder({ initialPricing, usdKrwRate }: Props) {
           />
         ) : (
           <p className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-sm text-slate-400">
-            {t(pricingError ? 'pricingLoadError' : 'pricingLoading')}
+            {t(shownError ? 'pricingLoadError' : 'pricingLoading')}
           </p>
         )}
       </section>
+    </div>
+    {/* 그리드 밖에 둔다 — 안에 두면 sticky 결과 칸이 표 위로 내려와 덮는다 */}
+    <RegionCompare
+      table={regionTable}
+      region={anyRegion ? null : scenario.region}
+      hidden={hidden}
+      money={money}
+      unit={td(PERIOD_SUFFIX[period])}
+      failed={allFailed}
+      onSelectRegion={selectRegion}
+    />
     </div>
   );
 }

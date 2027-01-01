@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Check, ChevronDown, Info, Link2 } from 'lucide-react';
 import Collapse from '@/components/Collapse';
 import { Link } from '@/i18n/navigation';
@@ -26,7 +26,7 @@ const CONTAINER_PRODUCT: Partial<Record<Provider, string>> = { aws: 'Fargate', a
 type SelectInstance = (provider: Provider, resourceIndex: number, sku: string, isDefault: boolean) => void;
 
 const PERIODS: Period[] = ['hour', 'day', 'week', 'month'];
-const PERIOD_SUFFIX: Record<Period, string> = { hour: 'perHour', day: 'perDay', week: 'perWeek', month: 'perMonth' };
+export const PERIOD_SUFFIX: Record<Period, string> = { hour: 'perHour', day: 'perDay', week: 'perWeek', month: 'perMonth' };
 // 플랫폼 줄들을 카드마다 따로 두지 않고 구분선 있는 목록 하나로
 const LIST_BOX = 'divide-y divide-slate-200 dark:divide-slate-800 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
 
@@ -354,7 +354,13 @@ function LineLabel({
 export default function EstimateResult({
   estimates,
   region,
+  regionOf,
+  otherBest,
   rate,
+  currency,
+  onCurrencyChange,
+  period,
+  onPeriodChange,
   term,
   includeBurstable,
   arch,
@@ -364,7 +370,16 @@ export default function EstimateResult({
 }: {
   estimates: ProviderEstimate[];
   region: Region;
+  /** "최저가 리전" 보기 — 플랫폼마다 견적을 계산한 리전 (이름 밑·최저가 요약에 표시). 생략 = 모두 region */
+  regionOf?: Partial<Record<Provider, Region>>;
+  /** 리전을 고른 보기 — 지금 리전보다 싼 리전이 있는 플랫폼의 최저 리전·월 USD (금액 밑에 작게) */
+  otherBest?: Partial<Record<Provider, { region: Region; totalMonthlyUsd: number }>>;
   rate: number | null;
+  /** 표시 통화·기간 — 리전별 비교표와 함께 쓰려고 ScenarioBuilder가 가진다 */
+  currency: Currency;
+  onCurrencyChange: (c: Currency) => void;
+  period: Period;
+  onPeriodChange: (p: Period) => void;
   /** 약정 기간 — 생략 = 정가 */
   term?: Term;
   /** 매칭 옵션 — 매칭 규칙 안내 문구용 */
@@ -377,10 +392,6 @@ export default function EstimateResult({
 }) {
   const t = useTranslations('estimate');
   const td = useTranslations('display');
-  // 한국어 화면은 원화가 기본 (환율이 없으면 원화 선택지가 없으므로 USD)
-  const locale = useLocale();
-  const [currency, setCurrency] = useState<Currency>(locale === 'ko' && rate !== null ? 'krw' : 'usd');
-  const [period, setPeriod] = useState<Period>('month');
   // 주소에 현재 시나리오가 들어 있으므로 주소 복사가 곧 공유 (ScenarioBuilder가 주소를 갱신)
   const ts = useTranslations('scenario');
   const [copied, setCopied] = useState(false);
@@ -393,6 +404,7 @@ export default function EstimateResult({
 
   const canKrw = rate !== null;
   const money = (x: number) => formatMoney(x, currency, period, rate ?? 1);
+  const regionName = (r: Region) => ts(`regionLabel.${r}`).split(' (')[0];
 
   const visible = estimates.filter((e) => !hidden.includes(e.provider));
   // 최저가는 화면에 보이는 플랫폼 중 구성 요소를 전부 제공하는 것끼리만 (미제공 줄을 뺀 합계끼리 비교하면 오해)
@@ -430,6 +442,8 @@ export default function EstimateResult({
     const expandable = e.available && e.lines.length > 0;
     const open = expandable && openList.includes(e.provider);
     const total = e.available ? e.totalMonthlyUsd : null;
+    const r = regionOf?.[e.provider] ?? region;
+    const best = otherBest?.[e.provider];
     // 최저가 대비 % — 합계 비교가 가능한 플랫폼끼리만
     const diffPct =
       !isCheapest && !e.partial && total !== null && cheapest !== null && cheapest > 0
@@ -450,8 +464,9 @@ export default function EstimateResult({
         >
           <span className="w-28 shrink-0 text-sm font-bold sm:w-32">
             {PROVIDER_LABEL[e.provider]}
-            {SUBSTITUTE_CITY[e.provider]?.[region] && (
-              <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{t('substituteCity', { city: t(`city.${SUBSTITUTE_CITY[e.provider]![region]!}`) })}</span>
+            {regionOf && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{regionName(r)}</span>}
+            {SUBSTITUTE_CITY[e.provider]?.[r] && (
+              <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{t('substituteCity', { city: t(`city.${SUBSTITUTE_CITY[e.provider]![r]!}`) })}</span>
             )}
             {isCheapest && (
               <span className="mt-0.5 block w-fit rounded bg-emerald-100 dark:bg-emerald-900/50 px-1.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
@@ -475,7 +490,7 @@ export default function EstimateResult({
           </span>
           <span className="ml-auto shrink-0 text-right text-base font-bold tabular-nums sm:text-lg">
             {!e.available ? (
-              <span className="text-sm font-normal text-slate-400">{t(offeredIn(region, e.provider) ? 'dataPending' : 'notOffered')}</span>
+              <span className="text-sm font-normal text-slate-400">{t(offeredIn(r, e.provider) ? 'dataPending' : 'notOffered')}</span>
             ) : e.totalMonthlyUsd === null ? (
               <span className="text-sm font-normal text-slate-400">{t('unavailable')}</span>
             ) : (
@@ -484,6 +499,11 @@ export default function EstimateResult({
                 <span className="text-xs font-normal text-slate-500 dark:text-slate-400">{td(PERIOD_SUFFIX[period])}</span>
                 {e.partial && <span className="block text-xs font-normal text-amber-700 dark:text-amber-400">{t('partialTotal')}</span>}
               </>
+            )}
+            {best && (
+              <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">
+                {t('otherRegionBest', { region: regionName(best.region), price: money(best.totalMonthlyUsd) })}
+              </span>
             )}
           </span>
           <span aria-hidden className={`w-3 shrink-0 text-slate-400 transition-transform ${open ? 'rotate-90' : ''} ${expandable ? '' : 'invisible'}`}>
@@ -518,7 +538,7 @@ export default function EstimateResult({
           <Segmented
             ariaLabel={td('currency')}
             value={currency}
-            onChange={setCurrency}
+            onChange={onCurrencyChange}
             options={[
               { value: 'usd', label: td('usd') },
               { value: 'krw', label: td('krw') },
@@ -528,7 +548,7 @@ export default function EstimateResult({
         <Segmented
           ariaLabel={td('period')}
           value={period}
-          onChange={setPeriod}
+          onChange={onPeriodChange}
           options={PERIODS.map((p) => ({ value: p, label: td(p) }))}
         />
         <button
@@ -555,6 +575,9 @@ export default function EstimateResult({
           <span className="min-w-0">
             <span className="block text-xs font-medium text-emerald-700 dark:text-emerald-400">{t('cheapestSummary', { count: comparable.length })}</span>
             <span className="block font-serif text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{PROVIDER_LABEL[winner.provider]}</span>
+            {regionOf?.[winner.provider] && (
+              <span className="block text-sm text-slate-600 dark:text-slate-300">{ts(`regionLabel.${regionOf[winner.provider]!}`)}</span>
+            )}
           </span>
           <span className="shrink-0 text-right">
             <span className="block font-serif text-4xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-slate-100 group-hover:underline">

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  decodeAnyRegion,
   decodeHidden,
   decodeMatchOptions,
   decodeOverrides,
@@ -159,4 +160,13 @@ test('hide: 다른 플랫폼만 숨길 수 있고 대표 3사·모르는 값은 
   assert.deepEqual(decodeHidden(''), []);
   assert.equal(encodeHidden(['kt', 'oci']), 'oci,kt');
   assert.equal(encodeHidden([]), '');
+});
+
+test('최저가 리전 보기: r=any만 켜지고 시나리오는 기준 리전(서울)으로 열린다, 기존 r= 링크는 그대로', () => {
+  assert.equal(decodeAnyRegion('r=any&res=vm:2c4g:1'), true);
+  assert.equal(decodeScenario('r=any&res=vm:2c4g:1')?.region, 'seoul');
+  assert.deepEqual(decodeScenario('r=any&res=vm:2c4g:1')?.resources, [{ type: 'vm', vcpu: 2, ramGb: 4, count: 1 }]);
+  assert.equal(decodeAnyRegion('r=tokyo&res=vm:2c4g:1'), false);
+  assert.equal(decodeScenario('r=tokyo&res=vm:2c4g:1')?.region, 'tokyo');
+  assert.equal(decodeAnyRegion(''), false);
 });

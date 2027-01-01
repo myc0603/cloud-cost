@@ -1,11 +1,39 @@
 import { NextResponse } from 'next/server';
 
-// 피드백을 GitHub 이슈로 전달한다.
+// 피드백을 GitHub 이슈로 만들고, 제출자 이메일까지 담아 운영자에게 메일로 알린다.
+// 이슈 레포가 public이라 제출자 이메일은 이슈에 쓰지 않고 메일에만 넣는다.
 // - FEEDBACK_GITHUB_TOKEN: 대상 레포에 이슈 쓰기 권한이 있는 fine-grained PAT (필수)
 // - FEEDBACK_GITHUB_REPO: 이슈를 만들 레포 (기본: myc0603/cloud-cost)
-//   ⚠ public 레포면 제출자 이메일이 공개되므로 private 레포 사용을 권장
+// - RESEND_API_KEY, FEEDBACK_EMAIL_TO: 알림 메일용. 없거나 발송에 실패해도 이슈가 만들어졌으면 성공으로 응답
+//   도메인 인증 없이 resend.dev 발신 주소를 쓰므로 FEEDBACK_EMAIL_TO는 Resend 가입 주소여야 한다
 const REPO = process.env.FEEDBACK_GITHUB_REPO ?? 'myc0603/cloud-cost';
 const MAX_MESSAGE = 2000;
+
+async function sendMail(subject: string, text: string, replyTo?: string) {
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.FEEDBACK_EMAIL_TO;
+  if (!key || !to) {
+    console.error('feedback: RESEND_API_KEY or FEEDBACK_EMAIL_TO not set');
+    return;
+  }
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'Cloud Cost <onboarding@resend.dev>',
+        to,
+        subject,
+        text,
+        ...(replyTo && { reply_to: replyTo }),
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) console.error('feedback: mail failed', res.status, await res.text());
+  } catch (e) {
+    console.error('feedback: mail failed', e);
+  }
+}
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -36,14 +64,12 @@ export async function POST(req: Request) {
   const trimmed = message.trim();
   const firstLine = trimmed.split('\n')[0];
   const title = `[피드백] ${firstLine.length > 60 ? `${firstLine.slice(0, 60)}…` : firstLine}`;
-  const issueBody = [
-    trimmed,
-    '',
-    '---',
-    `- 이메일: ${typeof email === 'string' && email ? email : '(미기재)'}`,
+  const meta = [
     `- 페이지: ${typeof page === 'string' ? page.slice(0, 300) : '(unknown)'}`,
     `- 언어: ${typeof locale === 'string' ? locale.slice(0, 10) : '(unknown)'}`,
-  ].join('\n');
+  ];
+  // 아무나 쓰는 본문이라 @이름이 실제 멘션 알림으로 이어지지 않게 끊는다
+  const issueBody = [trimmed, '', '---', ...meta].join('\n').replaceAll('@', '@\u200b');
 
   const res = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
     method: 'POST',
@@ -58,5 +84,12 @@ export async function POST(req: Request) {
     console.error('feedback: GitHub issue creation failed', res.status, await res.text());
     return NextResponse.json({ error: 'upstream error' }, { status: 502 });
   }
+  const issue = await res.json();
+
+  const sender = typeof email === 'string' ? email.trim() : '';
+  const mailBody = [trimmed, '', '---', `- 이메일: ${sender || '(미기재)'}`, ...meta, `- 이슈: ${issue.html_url}`].join('\n');
+  // 형식이 틀린 주소를 답장 주소로 넣으면 발송이 거부될 수 있어 본문에만 남긴다
+  await sendMail(title, mailBody, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender) ? sender : undefined);
+
   return NextResponse.json({ ok: true });
 }

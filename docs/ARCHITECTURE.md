@@ -129,7 +129,7 @@ src/
 │   │   ├── instances/page.tsx    # `/instances` 비교표
 │   │   └── methodology/          # `/methodology` 데이터 안내 (content.tsx = 로케일별 본문 JSX)
 │   ├── pricing/[file]/route.ts   # `/pricing/{region}.json` — 리전별 요금 스냅샷 (빌드 시 정적 생성)
-│   └── api/feedback/route.ts     # POST — 피드백 → GitHub 이슈 생성
+│   └── api/feedback/route.ts     # POST — 피드백 → GitHub 이슈 생성 + 알림 메일
 ├── components/
 │   ├── scenario/
 │   │   ├── ScenarioBuilder.tsx   # 'use client' — 시나리오 상태 + URL 동기화
@@ -332,7 +332,7 @@ flowchart TD
 | `/instances` | SSG | 인스턴스 단품 비교표 — SEO 랜딩 |
 | `/methodology` | SSG | 데이터 출처·수집 시각·계산 방식·한계 고지 |
 | `/pricing/{region}.json` | 정적 생성 (route handler, `force-static`) | 리전별 요금 스냅샷 — 화면이 고른 리전만 받아온다. 경로에 점이 있어 로케일 미들웨어 제외 |
-| `/api/feedback` | 서버리스 함수 (POST) | 피드백 폼 → GitHub 이슈 생성 (허니팟 스팸 방어). Vercel env `FEEDBACK_GITHUB_TOKEN` 필요 |
+| `/api/feedback` | 서버리스 함수 (POST) | 피드백 폼 → GitHub 이슈 생성 + 알림 메일(Resend) (허니팟 스팸 방어). Vercel env `FEEDBACK_GITHUB_TOKEN`·`RESEND_API_KEY`·`FEEDBACK_EMAIL_TO` 필요 |
 | `/sitemap.xml` · `/robots.txt` | 정적 생성 | 검색 엔진용 페이지 목록(페이지 × 언어 + hreflang, lastmod = 가격 수집 시각) · 크롤링 규칙(/api 제외). 기준 도메인은 www (`seo.ts` SITE_URL) |
 
 - 페이지는 모두 영어가 기본(프리픽스 없음), 한국어는 `/ko` 프리픽스 (`/ko/instances` 등). hreflang·canonical은 `seo.ts`
@@ -351,7 +351,7 @@ flowchart TD
 | VM 범위 | x86 + ARM, 기본은 둘 다 통틀어 최저가 (2026-07-20, 이전 결정 "x86만" 대체) | ARM이 대개 더 싸서 빼면 실제 최저가를 놓침. 앱 호환성 문제는 아키텍처 토글(둘 다/x86/ARM) + ARM 배지·안내로 사용자에게 맡김 |
 | 버스트 인스턴스 | 기본 포함, 체크박스로 제외 (끄면 URL에 `burst=0`) | 기획 §10-1 미결정 사항을 구현으로 확정 |
 | 국제화 | 영어 기본(`/`) + 한국어(`/ko`), next-intl `as-needed` | 언어 스위처는 일반 `<a>` — `Link` 프리페치가 `/`→`/ko` 리다이렉트를 캐시해 전환이 깨지는 문제 회피 |
-| 피드백 창구 | 폼 → `/api/feedback` → GitHub 이슈 | DB 없는 구조 유지 |
+| 피드백 창구 | 폼 → `/api/feedback` → 원본 레포 GitHub 이슈 + 운영자 메일(Resend) | DB 없는 구조 유지. 레포가 public이라 제출자 이메일은 메일에만. 메일이 실패해도 이슈가 만들어졌으면 성공 |
 | 블록 스토리지 지표 | 범용 SSD: gp3 / Balanced PD / **Premium SSD v2** | Azure 관리 디스크는 고정 크기 과금이라 per-GB 모델과 불일치 → 유일한 per-GB 디스크인 SSD v2 사용 |
 | egress 지표 | 3사 모두 **인터넷 라우팅** 기준 | GCP Premium 티어는 목적지별 SKU라 단일 가격이 없음 → GCP Standard 티어 / Azure Routing Preference: Internet / AWS 기본으로 통일 |
 | K8s 컨트롤 플레인 지표 (2026-10-11) | **표준(SLA 포함) 티어**: EKS 기본 / AKS Standard / GKE Regional (수집 시점 3사 모두 $0.10/h) | 운영 서비스 기준 + 기존 "프리티어 미반영" 원칙. AKS Free 티어·GKE 월 크레딧은 고지만. 연장 지원·Provisioned·AKS Automatic·GKE Autopilot(파드 단위 과금)은 제외 |

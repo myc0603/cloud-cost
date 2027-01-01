@@ -9,7 +9,8 @@
     "arch": "arm",
     "generation": "cax1",
     "pricePerHour": 0.009575,
-    "includedEgressGb": 20480
+    "includedEgressGb": 20480,
+    "outOfStock": true
   },
   {
     "provider": "hetzner",
@@ -21,7 +22,8 @@
     "arch": "arm",
     "generation": "cax1",
     "pricePerHour": 0.01711,
-    "includedEgressGb": 20480
+    "includedEgressGb": 20480,
+    "outOfStock": true
   },
   {
     "provider": "hetzner",
@@ -203,8 +205,7 @@
     "arch": "x86",
     "generation": "cx3",
     "pricePerHour": 0.00889,
-    "includedEgressGb": 20480,
-    "outOfStock": true
+    "includedEgressGb": 20480
   },
   {
     "provider": "hetzner",

@@ -602,18 +602,6 @@
   {
     "provider": "vultr",
     "region": "us-west",
-    "sku": "voc-c-16c-32gb-300s-amd",
-    "vcpu": 16,
-    "ramGb": 32,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 0.438356,
-    "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
     "sku": "voc-s-2c-16gb-320s-amd",
     "vcpu": 2,
     "ramGb": 16,
@@ -622,18 +610,6 @@
     "generation": "voc",
     "pricePerHour": 0.171233,
     "includedEgressGb": 6144
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "voc-g-16c-64gb-320s-amd",
-    "vcpu": 16,
-    "ramGb": 64,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 0.657534,
-    "includedEgressGb": 8192
   },
   {
     "provider": "vultr",
@@ -686,18 +662,6 @@
   {
     "provider": "vultr",
     "region": "us-west",
-    "sku": "voc-c-16c-32gb-500s-amd",
-    "vcpu": 16,
-    "ramGb": 32,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 0.493151,
-    "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
     "sku": "voc-s-4c-32gb-640s-amd",
     "vcpu": 4,
     "ramGb": 32,
@@ -730,18 +694,6 @@
     "generation": "voc",
     "pricePerHour": 0.534247,
     "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "voc-m-16c-128gb-800s-amd",
-    "vcpu": 16,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 0.876712,
-    "includedEgressGb": 10240
   },
   {
     "provider": "vultr",
@@ -782,18 +734,6 @@
   {
     "provider": "vultr",
     "region": "us-west",
-    "sku": "voc-m-16c-128gb-1600s-amd",
-    "vcpu": 16,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 1.075342,
-    "includedEgressGb": 10240
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
     "sku": "voc-s-8c-64gb-1920s-amd",
     "vcpu": 8,
     "ramGb": 64,
@@ -802,42 +742,6 @@
     "generation": "voc",
     "pricePerHour": 0.849315,
     "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "voc-s-16c-128gb-2560s-amd",
-    "vcpu": 16,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 1.369863,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "voc-m-16c-128gb-3200s-amd",
-    "vcpu": 16,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 1.369863,
-    "includedEgressGb": 10240
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "voc-s-16c-128gb-3840s-amd",
-    "vcpu": 16,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 1.69863,
-    "includedEgressGb": 9216
   },
   {
     "provider": "vultr",

@@ -167,6 +167,15 @@
           "maxStorageGb": 320
         },
         {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-4-384-16",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.394521,
+          "haPerHour": 0.657534,
+          "maxStorageGb": 384
+        },
+        {
           "sku": "vultr-dbaas-startup-cc-hp-intel-4-384-16",
           "vcpu": 4,
           "ramGb": 16,
@@ -388,6 +397,15 @@
           "perHour": 0.328767,
           "haPerHour": 0.547945,
           "maxStorageGb": 320
+        },
+        {
+          "sku": "vultr-dbaas-startup-cc-hp-amd-4-384-16",
+          "vcpu": 4,
+          "ramGb": 16,
+          "burstable": true,
+          "perHour": 0.394521,
+          "haPerHour": 0.657534,
+          "maxStorageGb": 384
         },
         {
           "sku": "vultr-dbaas-startup-cc-hp-intel-4-384-16",

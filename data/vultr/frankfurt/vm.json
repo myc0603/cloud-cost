@@ -86,18 +86,6 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
-    "sku": "vc2-16c-64gb",
-    "vcpu": 16,
-    "ramGb": 64,
-    "burstable": true,
-    "arch": "x86",
-    "generation": "vc2",
-    "pricePerHour": 0.438356,
-    "includedEgressGb": 10240
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
     "sku": "vhf-1c-1gb",
     "vcpu": 1,
     "ramGb": 1,
@@ -154,6 +142,18 @@
     "generation": "vhf",
     "pricePerHour": 0.065753,
     "includedEgressGb": 4096
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "vhf-4c-16gb",
+    "vcpu": 4,
+    "ramGb": 16,
+    "burstable": true,
+    "arch": "x86",
+    "generation": "vhf",
+    "pricePerHour": 0.131507,
+    "includedEgressGb": 5120
   },
   {
     "provider": "vultr",
@@ -626,18 +626,6 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
-    "sku": "voc-g-24c-96gb-480s-amd",
-    "vcpu": 24,
-    "ramGb": 96,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 0.986301,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
     "sku": "voc-c-16c-32gb-500s-amd",
     "vcpu": 16,
     "ramGb": 32,
@@ -710,18 +698,6 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
-    "sku": "voc-m-24c-192gb-1200s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 1.315068,
-    "includedEgressGb": 11264
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
     "sku": "voc-s-8c-64gb-1280s-amd",
     "vcpu": 8,
     "ramGb": 64,
@@ -770,18 +746,6 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
-    "sku": "voc-m-24c-192gb-2400s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 1.609589,
-    "includedEgressGb": 11264
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
     "sku": "voc-s-16c-128gb-2560s-amd",
     "vcpu": 16,
     "ramGb": 128,
@@ -814,30 +778,6 @@
     "generation": "voc",
     "pricePerHour": 1.69863,
     "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
-    "sku": "voc-s-24c-192gb-3840s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 2.054795,
-    "includedEgressGb": 10240
-  },
-  {
-    "provider": "vultr",
-    "region": "frankfurt",
-    "sku": "voc-m-24c-192gb-4800s-amd",
-    "vcpu": 24,
-    "ramGb": 192,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "voc",
-    "pricePerHour": 2.054795,
-    "includedEgressGb": 11264
   },
   {
     "provider": "vultr",

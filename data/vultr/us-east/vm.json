@@ -1426,29 +1426,5 @@
     "generation": "vx1",
     "pricePerHour": 0.452,
     "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "us-east",
-    "sku": "vx1-g-16c-64g-960s",
-    "vcpu": 16,
-    "ramGb": 64,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.612,
-    "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "us-east",
-    "sku": "vx1-m-16c-128g-960s",
-    "vcpu": 16,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.772,
-    "includedEgressGb": 8192
   }
 ]

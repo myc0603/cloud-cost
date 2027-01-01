@@ -77,7 +77,7 @@ export function MethodologyKo({ meta }: { meta: Meta | null }) {
           <b>리전별 비교</b>: 같은 구성을 7개 리전에서 같은 규칙으로 계산합니다. 플랫폼별 최저가 리전(리전 선택의 &ldquo;최저가 리전
           (플랫폼별)&rdquo;, 금액 밑 &ldquo;최저&rdquo; 표시, 리전별 비교표 강조)은 구성 요소를 전부 제공하는 리전 중에서만 고릅니다 —{' '}
           <b>일부 미제공</b> 리전은 위와 같은 이유로 제외합니다. 고정한 인스턴스가 그 리전에 없으면 자동 최저가로 계산하고 &ldquo;다른
-          타입으로 계산&rdquo;으로 표시합니다.
+          타입으로 계산&rdquo;으로 표시하며, 고정한 타입과 다른 인스턴스 값이라 최저가 리전 후보에서도 뺍니다.
         </li>
         <li className={LI}>
           <b>약정</b>(요금 기준: 1년·3년 약정)은 각 플랫폼의 인스턴스 고정형 약정 기준이며(플랫폼별 내용은 아래), 약정가 기준으로 최저가
@@ -520,7 +520,8 @@ export function MethodologyEn({ meta }: { meta: Meta | null }) {
           (the &ldquo;Cheapest region (per platform)&rdquo; option, the &ldquo;Lowest&rdquo; line under each price, and the highlight in the
           region table) only counts regions where every component is offered — a region <b>partly not offered</b> is left out for the
           same reason as above. If an instance you pinned doesn&rsquo;t exist in a region, that region is priced with the cheapest match
-          and marked &ldquo;priced with another type&rdquo;.
+          and marked &ldquo;priced with another type&rdquo; — it&rsquo;s a different instance from the one you pinned, so it&rsquo;s also
+          left out of the cheapest-region pick.
         </li>
         <li className={LI}>
           <b>Commitments</b> (Pricing: 1-year or 3-year commitment) use each platform&rsquo;s instance-specific commitment (details per

@@ -54,13 +54,18 @@ test('compareRegions: 고정한 인스턴스가 없는 리전은 자동 최저�
   const seoulAws = estimate(s, ALL.seoul, OPTS).find((e) => e.provider === 'aws')!;
   const vmLine = seoulAws.lines.find((l) => l.kind === 'vm')!;
   assert.ok(vmLine.kind === 'vm' && vmLine.candidates.length > 1);
-  const pick = vmLine.candidates[1].sku; // 자동 최저가가 아닌 타입을 고정
+  // 자동 최저가가 아닌 타입을 고정 — 일부 리전에 없는 타입이 있으면 그걸로 (없으면 otherType은 전부 false로 검증)
+  const pick = vmLine.candidates.find((c) => REGIONS.some((r) => !ALL[r].aws.vm.some((v) => v.sku === c.sku)))?.sku ?? vmLine.candidates[1].sku;
   const table = compareRegions(s, ALL, OPTS, { aws: { 0: pick } });
   for (const r of REGIONS) {
     const exists = ALL[r].aws.vm.some((v) => v.sku === pick);
     assert.equal(table.aws[r]!.otherType, !exists, r);
   }
   assert.equal(table.aws.seoul!.otherType, false);
+  // 다른 타입으로 계산한 칸은 최저가 리전 후보가 아니다 (고정한 타입끼리만 비교)
+  const best = bestRegion(table.aws);
+  assert.ok(best !== null && !table.aws[best]!.otherType);
+  for (const r of REGIONS) if (table.aws[r]!.otherType) assert.equal(comparableTotal(table.aws[r]), null);
   // 없는 이름을 고정하면 모든 리전에서 다른 타입
   const missing = compareRegions(s, ALL, OPTS, { aws: { 0: 'no-such-type' } });
   assert.ok(REGIONS.every((r) => missing.aws[r]!.otherType));

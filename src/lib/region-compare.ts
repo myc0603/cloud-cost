@@ -1,6 +1,7 @@
 /**
  * 리전별 비교 — 같은 구성을 리전마다 estimate()로 계산해 플랫폼 × 리전 표를 만든다. 순수 함수.
- * 최저가 후보 = 그 리전에서 구성 요소를 전부 제공하고 총액이 나온 칸만 ("일부 미제공"은 빠진 만큼 싸 보이는 착시라 제외).
+ * 최저가 후보 = 그 리전에서 구성 요소를 전부 제공하고 총액이 나온 칸만 ("일부 미제공"은 빠진 만큼 싸 보이는 착시라 제외,
+ * 고정한 인스턴스가 없어 "다른 타입으로 계산"한 칸도 같은 이유로 제외).
  * 상세: docs/ARCHITECTURE.md §5
  */
 
@@ -46,11 +47,14 @@ export function compareRegions(
   return table;
 }
 
-/** 최저가 비교에 쓸 수 있는 총액 — 제공·전부 제공·금액 있음일 때만 */
+/**
+ * 최저가 비교에 쓸 수 있는 총액 — 제공·전부 제공·금액 있음·고정한 타입 그대로일 때만.
+ * 다른 타입으로 계산한 칸은 고정한 타입과 다른 인스턴스 값이라, 넣으면 "그 리전이 싸다"로 잘못 읽힌다
+ */
 export const comparableTotal = (cell: RegionCell | undefined): number | null =>
-  cell && cell.estimate.available && !cell.estimate.partial ? cell.estimate.totalMonthlyUsd : null;
+  cell && cell.estimate.available && !cell.estimate.partial && !cell.otherType ? cell.estimate.totalMonthlyUsd : null;
 
-/** 그 플랫폼에서 제일 싼 리전 (일부 미제공 제외). 동률이면 prefer(지금 리전) 우선, 그다음 리전 목록 순. 후보가 없으면 null */
+/** 그 플랫폼에서 제일 싼 리전 (일부 미제공·다른 타입으로 계산 제외). 동률이면 prefer(지금 리전) 우선, 그다음 리전 목록 순. 후보가 없으면 null */
 export function bestRegion(row: Partial<Record<Region, RegionCell>>, prefer?: Region): Region | null {
   let best: Region | null = null;
   for (const r of prefer ? [prefer, ...REGIONS.filter((x) => x !== prefer)] : REGIONS) {

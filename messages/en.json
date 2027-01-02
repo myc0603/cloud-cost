@@ -34,6 +34,7 @@
       "frankfurt": "Frankfurt",
       "london": "London"
     },
+    "anyRegion": "Cheapest region (per platform)",
     "pricingLoading": "Loading pricing data…",
     "pricingLoadError": "Couldn't load pricing data. Please refresh.",
     "includeBurstable": "Include burstable instances",
@@ -193,8 +194,25 @@
     "matchArch": { "both": "x86 and ARM", "x86": "x86 only", "arm": "ARM only" },
     "matchRuleLink": "Methodology",
     "partialTotal": "excludes items not offered",
+    "otherRegionBest": "Lowest: {region} {price}",
     "otherPlatforms": "Other platforms",
     "free": "Free"
+  },
+  "regionCompare": {
+    "title": "Compare regions",
+    "subtitle": "The same setup priced in {count} regions ({unit})",
+    "highlight": "Highlight",
+    "highlightLabel": "Highlight the cheapest by",
+    "mode": { "region": "Cheapest region per platform", "provider": "Cheapest platform per region" },
+    "provider": "Platform",
+    "current": "Current region",
+    "notOffered": "Not offered",
+    "unavailable": "No estimate",
+    "partial": "Partly not offered",
+    "otherType": "Priced with another type",
+    "select": "View {region} details",
+    "loadError": "Couldn't load some regions' pricing.",
+    "note": "Click a price to switch to that region's detailed estimate. \"Partly not offered\" means some components are missing there, so it's left out of the cheapest comparison. \"Priced with another type\" means the instance you pinned isn't available in that region, so the cheapest match is used instead — also left out of the cheapest comparison."
   },
   "display": {
     "currency": "Currency",

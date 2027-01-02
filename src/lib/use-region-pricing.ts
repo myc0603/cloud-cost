@@ -6,6 +6,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { REGIONS } from './regions';
 import type { Provider, ProviderPricing, Region } from './schema';
 
 type RegionPricing = Record<Provider, ProviderPricing>;
@@ -47,4 +48,31 @@ export function useRegionPricing(
 
   if (!region) return { pricing: null, error: false };
   return { pricing: loaded[region] ?? null, error: failed === region && !loaded[region] };
+}
+
+/**
+ * 리전별 비교용 — 화면이 뜬 뒤 나머지 리전 요금을 전부 받는다 (같은 모듈 캐시라 고른 리전을 두 번 받지 않음).
+ * loaded = 받은 리전만, failed = 하나라도 실패 (받은 리전은 그대로 쓴다)
+ */
+export function useAllRegionPricing(
+  initial: Partial<Record<Region, RegionPricing>>,
+): { loaded: Partial<Record<Region, RegionPricing>>; failed: boolean } {
+  const [loaded, setLoaded] = useState(initial);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    for (const region of REGIONS) {
+      if (initial[region]) continue;
+      fetchRegion(region).then(
+        (p) => alive && setLoaded((l) => ({ ...l, [region]: p })),
+        () => alive && setFailed(true),
+      );
+    }
+    return () => {
+      alive = false;
+    };
+  }, [initial]);
+
+  return { loaded, failed };
 }

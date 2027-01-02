@@ -34,6 +34,7 @@
       "frankfurt": "프랑크푸르트",
       "london": "런던"
     },
+    "anyRegion": "최저가 리전 (플랫폼별)",
     "pricingLoading": "요금 데이터를 불러오는 중…",
     "pricingLoadError": "요금 데이터를 불러오지 못했습니다. 새로고침해 주세요.",
     "includeBurstable": "버스트 인스턴스 포함",
@@ -193,8 +194,25 @@
     "matchArch": { "both": "x86·ARM 모두", "x86": "x86만", "arm": "ARM만" },
     "matchRuleLink": "산정 방식",
     "partialTotal": "미제공 항목 제외",
+    "otherRegionBest": "최저 {region} {price}",
     "otherPlatforms": "다른 플랫폼",
     "free": "무료"
+  },
+  "regionCompare": {
+    "title": "리전별 비교",
+    "subtitle": "같은 구성을 {count}개 리전에서 계산한 비용 ({unit})",
+    "highlight": "강조",
+    "highlightLabel": "최저가 강조 기준",
+    "mode": { "region": "플랫폼별 제일 싼 리전", "provider": "리전별 제일 싼 플랫폼" },
+    "provider": "플랫폼",
+    "current": "지금 보는 리전",
+    "notOffered": "미제공",
+    "unavailable": "견적 불가",
+    "partial": "일부 미제공",
+    "otherType": "다른 타입으로 계산",
+    "select": "{region} 상세 보기",
+    "loadError": "일부 리전 요금을 불러오지 못했습니다.",
+    "note": "금액을 누르면 그 리전의 상세 견적으로 바뀝니다. “일부 미제공”은 빠진 구성 요소가 있어 최저가 비교에서 제외하고, “다른 타입으로 계산”은 고정한 인스턴스가 그 리전에 없어 자동 최저가로 계산한 금액이라 역시 최저가 비교에서 제외합니다."
   },
   "display": {
     "currency": "통화",

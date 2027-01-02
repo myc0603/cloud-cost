@@ -49,6 +49,17 @@ export function decodeScenario(query: string | URLSearchParams): Scenario | null
 }
 
 /**
+ * "최저가 리전 (플랫폼별)" 보기 = r=any. decodeScenario는 모르는 리전이라 서울로 읽으므로(기준 리전),
+ * 보기 여부만 따로 읽는다. 인코딩은 호출부가 r을 any로 바꿔 쓴다
+ */
+export const ANY_REGION = 'any';
+
+export function decodeAnyRegion(query: string | URLSearchParams): boolean {
+  const params = typeof query === 'string' ? new URLSearchParams(query) : query;
+  return params.get('r') === ANY_REGION;
+}
+
+/**
  * 커스텀 인스턴스 선택 ↔ pick 파라미터. 형식: pick=aws:0:t3.large,gcp:1:n2-standard-2
  * (provider:리소스 인덱스:sku). 자동(최저가) 선택은 저장 안 함 → 비지 않은 override만 담긴다.
  */

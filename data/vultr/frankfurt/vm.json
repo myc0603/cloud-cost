@@ -158,6 +158,18 @@
   {
     "provider": "vultr",
     "region": "frankfurt",
+    "sku": "vhf-6c-24gb",
+    "vcpu": 6,
+    "ramGb": 24,
+    "burstable": true,
+    "arch": "x86",
+    "generation": "vhf",
+    "pricePerHour": 0.19726,
+    "includedEgressGb": 6144
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
     "sku": "vhp-1c-1gb-amd",
     "vcpu": 1,
     "ramGb": 1,
@@ -922,5 +934,41 @@
     "generation": "vx1",
     "pricePerHour": 0.772,
     "includedEgressGb": 8192
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "vx1-c-32c-64g-1920s",
+    "vcpu": 32,
+    "ramGb": 64,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "vx1",
+    "pricePerHour": 0.903,
+    "includedEgressGb": 9216
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "vx1-g-32c-128g-1920s",
+    "vcpu": 32,
+    "ramGb": 128,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "vx1",
+    "pricePerHour": 1.223,
+    "includedEgressGb": 9216
+  },
+  {
+    "provider": "vultr",
+    "region": "frankfurt",
+    "sku": "vx1-m-32c-256g-1920s",
+    "vcpu": 32,
+    "ramGb": 256,
+    "burstable": false,
+    "arch": "x86",
+    "generation": "vx1",
+    "pricePerHour": 1.543,
+    "includedEgressGb": 9216
   }
 ]

@@ -890,42 +890,6 @@
   {
     "provider": "vultr",
     "region": "us-west",
-    "sku": "vx1-c-32c-64g",
-    "vcpu": 32,
-    "ramGb": 64,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.64,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "vx1-g-32c-128g",
-    "vcpu": 32,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.96,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "vx1-m-32c-256gb",
-    "vcpu": 32,
-    "ramGb": 256,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 1.28,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
     "sku": "vx1-c-2c-4g-120s",
     "vcpu": 2,
     "ramGb": 4,
@@ -1066,41 +1030,5 @@
     "generation": "vx1",
     "pricePerHour": 0.772,
     "includedEgressGb": 8192
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "vx1-c-32c-64g-1920s",
-    "vcpu": 32,
-    "ramGb": 64,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 0.903,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "vx1-g-32c-128g-1920s",
-    "vcpu": 32,
-    "ramGb": 128,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 1.223,
-    "includedEgressGb": 9216
-  },
-  {
-    "provider": "vultr",
-    "region": "us-west",
-    "sku": "vx1-m-32c-256g-1920s",
-    "vcpu": 32,
-    "ramGb": 256,
-    "burstable": false,
-    "arch": "x86",
-    "generation": "vx1",
-    "pricePerHour": 1.543,
-    "includedEgressGb": 9216
   }
 ]

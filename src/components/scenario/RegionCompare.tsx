@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { ChevronDown, Globe } from 'lucide-react';
 import Collapse from '@/components/Collapse';
 import { PROVIDER_LABEL, PROVIDERS } from '@/lib/providers';
-import { bestRegion, comparableTotal, type RegionTable } from '@/lib/region-compare';
+import { comparableTotal, type RegionTable } from '@/lib/region-compare';
 import { offeredIn, REGIONS } from '@/lib/regions';
 import type { Provider, Region } from '@/lib/schema';
 
@@ -49,13 +49,9 @@ export default function RegionCompare({
   const isBest = (p: Provider, r: Region) => {
     const total = comparableTotal(table[p][r]);
     if (total === null) return false;
-    if (mode === 'region') {
-      return REGIONS.filter((x) => comparableTotal(table[p][x]) !== null).length > 1 && bestRegion(table[p], region ?? undefined) === r;
-    }
-    const totals = providers.flatMap((x) => {
-      const v = comparableTotal(table[x][r]);
-      return v === null ? [] : [v];
-    });
+    // 동률이면 전부 강조 (한 곳만 칠하면 거기만 싼 것처럼 보인다)
+    const row = mode === 'region' ? REGIONS.map((x) => table[p][x]) : providers.map((x) => table[x][r]);
+    const totals = row.map(comparableTotal).filter((v) => v !== null);
     return totals.length > 1 && total === Math.min(...totals);
   };
 
